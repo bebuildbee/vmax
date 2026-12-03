@@ -8,12 +8,25 @@ document.getElementById('foot').innerHTML=`<img src="assets/allobank.png" alt="A
 document.querySelectorAll('.vid').forEach(v=>{const m=v.querySelector('.media'),h=m.innerHTML;
 const play=()=>{const im=m.querySelector('img');if(im&&im.naturalWidth)m.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight;m.innerHTML=`<iframe src="https://drive.google.com/file/d/${v.dataset.drive}/preview" allow="autoplay" allowfullscreen title="VMax video"></iframe>`};
 v.shut=()=>{v.classList.remove('open');m.innerHTML=h;m.style.aspectRatio=''};
-v.addEventListener('click',e=>{if(v.classList.contains('open')){if(e.target.closest('.x'))v.shut();return}
+v.addEventListener('click',e=>{if(v.hasAttribute('data-lb')){openLB(v);return}if(v.classList.contains('open')){if(e.target.closest('.x'))v.shut();return}
 if(m.querySelector('iframe'))return;
 document.querySelectorAll('.vid.open').forEach(o=>o.shut());
 const bp=v.querySelector('.bp');if(bp)v.classList.add('open');play();if(bp)v.scrollIntoView({behavior:'smooth',block:'start'})})});
 
-(()=>{const b=document.querySelector('.toc .par');if(!b)return;const s=document.getElementById(b.getAttribute('aria-controls'));
+document.querySelectorAll('.toc .par').forEach(b=>{const s=document.getElementById(b.getAttribute('aria-controls'));if(!s)return;
 const set=o=>{b.setAttribute('aria-expanded',o);s.hidden=!o};
-b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';set(o);if(o)location.hash='production'});
-const chk=()=>{if(/^#(production|playground)$/.test(location.hash))set(true)};chk();addEventListener('hashchange',chk)})();
+b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';set(o);if(o&&b.dataset.go)location.hash=b.dataset.go});
+const chk=()=>{const h=location.hash;if(h&&(s.querySelector('a[href="'+h+'"]')||h==='#'+b.dataset.go||(b.dataset.also||'').split(' ').indexOf(h.slice(1))>-1))set(true)};chk();addEventListener('hashchange',chk)});
+
+/* group toggles (Discover) */
+document.querySelectorAll('.gt').forEach(b=>{const s=document.getElementById(b.getAttribute('aria-controls'));
+b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);s.hidden=!o})});
+/* full-screen lightbox over a blurred page */
+function openLB(v){const im=v.querySelector('img'),r=im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:9/16;
+const o=document.createElement('div');o.className='lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',v.dataset.title||'Video');
+o.innerHTML=`<button class="lbx" type="button" aria-label="Close">&times;</button><div class="lbf"><iframe src="https://drive.google.com/file/d/${v.dataset.drive}/preview" allow="autoplay" allowfullscreen title="${v.dataset.title||'VMax video'}"></iframe></div>`;
+const f=o.querySelector('.lbf'),fit=()=>{const w=Math.min(innerWidth*.96,innerHeight*.92*r);f.style.width=w+'px';f.style.height=(w/r)+'px'};fit();
+const prev=document.activeElement,close=()=>{removeEventListener('resize',fit);removeEventListener('keydown',key);o.remove();document.documentElement.classList.remove('lb-on');if(prev&&prev.focus)prev.focus()},
+key=e=>{if(e.key==='Escape')close()};
+o.addEventListener('click',e=>{if(!e.target.closest('.lbf'))close()});addEventListener('resize',fit);addEventListener('keydown',key);
+document.body.appendChild(o);document.documentElement.classList.add('lb-on');o.querySelector('.lbx').focus()}
