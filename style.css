@@ -127,3 +127,7 @@ summary{cursor:pointer;font-weight:700}
 @media(max-width:600px){.lbn{width:2.6rem;height:2.6rem;font-size:1.8rem}}
 .sub{margin:1.6rem 0 0}.sh{margin:0 0 .2rem;font-size:1.25rem;color:var(--navy);letter-spacing:-.01em}.sh small{font-size:.85rem;font-weight:500;opacity:.65;margin-left:.4rem}
 .sub .wall{margin:.8rem 0 1.2rem}.empty{margin:.4rem 0 1.2rem;padding:1.1rem 1.3rem;border:2px dashed var(--sage);border-radius:12px;color:var(--navy);opacity:.75}
+
+/* full-screen button, next to Sign in */
+.fs{flex:none;display:inline-grid;place-items:center;width:2.9rem;height:2.9rem;padding:0;border:2px solid rgba(255,255,255,.55);border-radius:10px;background:transparent;color:#fff;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.fs:hover{background:var(--amber);border-color:var(--amber);color:var(--navy)}.fs:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.fs[hidden]{display:none}

@@ -1,8 +1,8 @@
-const LOGIN='https://vmax-d-production.up.railway.app/login';
+const LOGIN='https://vmaxads.com/';
 const I='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#ffaf03"/><circle cx="20" cy="20" r="11" fill="none" stroke="#023047" stroke-width="3.5"/><path d="M14.5 16.5l5.5 8.5 5.5-8.5" fill="none" stroke="#023047" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const L=[['index.html','What is VMax','home'],['docs.html','Documentation','docs'],['support.html','Support','support'],['discover.html','Discover','discover']];
 const p=document.body.dataset.page,n=document.getElementById('nav');
-n.innerHTML=`<a class="logo" href="index.html">${I}<b>VMax</b></a><ul>${L.map(l=>`<li><a href="${l[0]}"${l[2]==p?' aria-current="page"':''}>${l[1]}</a></li>`).join('')}</ul><a class="btn" href="${LOGIN}">Sign in</a>`;
+n.innerHTML=`<a class="logo" href="index.html">${I}<b>VMax</b></a><ul>${L.map(l=>`<li><a href="${l[0]}"${l[2]==p?' aria-current="page"':''}>${l[1]}</a></li>`).join('')}</ul><a class="btn" href="${LOGIN}">Sign in</a><button class="fs" id="fs" type="button" aria-label="Enter full screen" title="Full screen"></button>`;
 const sc=()=>n.classList.toggle('solid',p!=='home'||scrollY>40);sc();addEventListener('scroll',sc,{passive:true});
 document.getElementById('foot').innerHTML=`<img src="assets/allobank.png" alt="Allo Bank"><span>VMax is in use at Allo Bank.</span><nav><a href="${LOGIN}">Sign in</a><a href="support.html">Support</a></nav>`;
 document.querySelectorAll('.vid').forEach(v=>{const m=v.querySelector('.media'),h=m.innerHTML;
@@ -46,3 +46,12 @@ o.addEventListener('click',e=>{if(e.target.closest('.lbn,.lbf,.lbx'))return;clos
 o.querySelector('.lbx').onclick=close;P.onclick=()=>go(-1);N.onclick=()=>go(1);
 addEventListener('resize',fit);addEventListener('keydown',key);
 document.body.appendChild(o);document.documentElement.classList.add('lb-on');show(k);o.querySelector('.lbx').focus()}
+
+/* full-screen toggle (nav) */
+(()=>{const b=document.getElementById('fs'),d=document,de=d.documentElement;if(!b)return;
+const can=!!(d.fullscreenEnabled||d.webkitFullscreenEnabled);if(!can){b.hidden=true;return}
+const IN='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+OUT='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const on=()=>!!(d.fullscreenElement||d.webkitFullscreenElement),sync=()=>{const o=on();b.innerHTML=o?OUT:IN;b.setAttribute('aria-label',o?'Exit full screen':'Enter full screen');b.title=o?'Exit full screen':'Full screen'};sync();
+b.addEventListener('click',()=>{if(on()){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=de.requestFullscreen||de.webkitRequestFullscreen;if(r){const p=r.call(de);if(p&&p.catch)p.catch(()=>{})}}});
+d.addEventListener('fullscreenchange',sync);d.addEventListener('webkitfullscreenchange',sync)})();
