@@ -26,12 +26,23 @@ if(s._a)s._a.cancel();
 if(o){s.hidden=false;if(!quiet){const h=s.scrollHeight;s._a=s.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:280,easing:'ease-out'});s._a.onfinish=()=>{s._a=null}}}
 else if(quiet){s.hidden=true}
 else{const h=s.offsetHeight;s._a=s.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:220,easing:'ease-in'});s._a.onfinish=()=>{s.hidden=true;s._a=null}}})});
-/* full-screen lightbox over a blurred page */
-function openLB(v){const im=v.querySelector('img'),r=im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:9/16;
-const o=document.createElement('div');o.className='lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',v.dataset.title||'Video');
-o.innerHTML=`<button class="lbx" type="button" aria-label="Close">&times;</button><div class="lbf"><iframe src="https://drive.google.com/file/d/${v.dataset.drive}/preview" allow="autoplay" allowfullscreen title="${v.dataset.title||'VMax video'}"></iframe></div>`;
-const f=o.querySelector('.lbf'),fit=()=>{const w=Math.min(innerWidth*.96,innerHeight*.92*r);f.style.width=w+'px';f.style.height=(w/r)+'px'};fit();
+/* video counts */
+const cnt=(el,n)=>{el.textContent=n?n+(n>1?' videos':' video'):'Coming soon'};
+document.querySelectorAll('.gt small').forEach(sm=>{const b=document.getElementById(sm.closest('.gt').getAttribute('aria-controls'));cnt(sm,b?b.querySelectorAll('.vid').length:0)});
+document.querySelectorAll('.sh small').forEach(sm=>cnt(sm,sm.closest('.sub').querySelectorAll('.vid').length));
+/* full-screen lightbox over a blurred page, with previous / next in page order */
+function openLB(v){const list=[...document.querySelectorAll('.vid[data-lb]')];let k=list.indexOf(v);
+const o=document.createElement('div');o.className='lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+o.innerHTML='<button class="lbx" type="button" aria-label="Close">&times;</button><button class="lbn lbp" type="button" aria-label="Previous video">&#8249;</button><div class="lbf"><iframe allow="autoplay" allowfullscreen></iframe></div><button class="lbn lbq" type="button" aria-label="Next video">&#8250;</button><div class="lbc" aria-live="polite"></div>';
+const f=o.querySelector('.lbf'),fr=o.querySelector('iframe'),P=o.querySelector('.lbp'),N=o.querySelector('.lbq'),C=o.querySelector('.lbc');let r=9/16;
+const fit=()=>{const w=Math.min(innerWidth*.86,innerHeight*.92*r);f.style.width=w+'px';f.style.height=(w/r)+'px'};
+const show=i=>{k=i;const e=list[k],im=e.querySelector('img');r=im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:9/16;
+fr.title=e.dataset.title||'VMax video';o.setAttribute('aria-label',fr.title);fr.src='https://drive.google.com/file/d/'+e.dataset.drive+'/preview';
+P.disabled=k===0;N.disabled=k===list.length-1;C.textContent=fr.title+'  ·  '+(k+1)+' / '+list.length;fit()};
 const prev=document.activeElement,close=()=>{removeEventListener('resize',fit);removeEventListener('keydown',key);o.remove();document.documentElement.classList.remove('lb-on');if(prev&&prev.focus)prev.focus()},
-key=e=>{if(e.key==='Escape')close()};
-o.addEventListener('click',e=>{if(!e.target.closest('.lbf'))close()});addEventListener('resize',fit);addEventListener('keydown',key);
-document.body.appendChild(o);document.documentElement.classList.add('lb-on');o.querySelector('.lbx').focus()}
+go=d=>{const i=k+d;if(i>=0&&i<list.length)show(i)},
+key=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1)};
+o.addEventListener('click',e=>{if(e.target.closest('.lbn,.lbf,.lbx'))return;close()});
+o.querySelector('.lbx').onclick=close;P.onclick=()=>go(-1);N.onclick=()=>go(1);
+addEventListener('resize',fit);addEventListener('keydown',key);
+document.body.appendChild(o);document.documentElement.classList.add('lb-on');show(k);o.querySelector('.lbx').focus()}
