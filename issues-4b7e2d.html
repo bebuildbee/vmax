@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>VMax issue tracker</title>
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-<link rel="stylesheet" href="style.css?v=20261204l">
+<link rel="stylesheet" href="style.css?v=20261204m">
 <style>
 .trk{padding:48px 4vw 90px;max-width:1280px;margin:0 auto}
 .trk h1{font-size:clamp(2.4rem,6vw,4.6rem);color:var(--navy);margin-bottom:.6rem}
@@ -31,7 +31,19 @@
 .noimg{display:grid;place-items:center;min-height:110px;border:2px dashed #c9d3cf;border-radius:8px;color:#8a948f;font-size:14px;text-align:center;padding:.8rem}
 .rel{font-size:14px;color:#555}
 @media(max-width:860px){.it{grid-template-columns:1fr}}
+
+.side{position:fixed;left:0;top:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--sage);padding:28px 14px;overflow-y:auto;z-index:20}
+.side h4{font:700 12px Satoshi,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777;margin:0 8px 10px}
+.side a{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;padding:.55rem .7rem;border-radius:8px;border-left:4px solid transparent;color:var(--navy);text-decoration:none;font:600 15px/1.3 Satoshi,system-ui,sans-serif;margin-bottom:2px}
+.side a:hover{background:#f1f5f3}
+.side a.on{background:#eef8f1;border-left-color:var(--orange);font-weight:700}
+.side a b{font-size:13px;color:var(--orange);flex:none}
+.side a[hidden]{display:none}
+.trk{margin-left:250px;max-width:1100px}
+html{scroll-behavior:smooth}.sec{scroll-margin-top:24px}
+@media(max-width:1000px){.side{position:sticky;top:0;bottom:auto;width:auto;display:flex;gap:.4rem;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--sage)}.side h4{display:none}.side a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;margin:0}.side a.on{border-bottom-color:var(--orange)}.trk{margin-left:0}.sec{scroll-margin-top:70px}}
 </style></head><body>
+<nav class="side" id="side" aria-label="Sections"><h4>Sections</h4></nav>
 <main class="trk">
 <h1>VMax issue tracker</h1>
 <p class="meta">Last updated <b id="upd">Fri 4 Dec 2026</b> · Working page, not linked from the site · <span id="tot"></span></p>
@@ -120,7 +132,7 @@ var DATA=[
  GROUPS.forEach(function(G){
   var items=DATA.filter(function(d){return d.g===G.k});
   if(!items.length)return;
-  html+='<section class="sec" data-g="'+G.k+'"><h2>'+esc(G.t)+'</h2><p class="n">'+esc(G.n)+'</p>';
+  html+='<section class="sec" id="s-'+G.k+'" data-g="'+G.k+'"><h2>'+esc(G.t)+'</h2><p class="n">'+esc(G.n)+'</p>';
   if(G.rows){html+='<div class="mapw"><table class="map"><thead><tr><th>#</th><th>Concept</th><th>Exists now</th><th>We want</th></tr></thead><tbody>'+G.rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td><td class="want">'+esc(r[3])+'</td></tr>'}).join('')+'</tbody></table></div>'}
   items.forEach(function(d){
    var img=(d.img&&d.img.length)?d.img.map(function(s){return '<a class="shot" href="'+esc(s)+'" target="_blank" rel="noopener"><img src="'+esc(s)+'" alt="" loading="lazy"><span>'+esc(d.cap||'Open full size')+'</span></a>'}).join(''):'<div class="noimg">Screenshot to be added</div>';
@@ -135,6 +147,12 @@ var DATA=[
  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b)});
   [].forEach.call(out.querySelectorAll('.it'),function(a){a.hidden=!(cur==='all'||a.dataset.s===cur)});
   [].forEach.call(out.querySelectorAll('.sec'),function(s){s.hidden=!s.querySelector('.it:not([hidden])')})});
+ var side=document.getElementById('side');
+ var links=GROUPS.filter(function(G){return DATA.some(function(d){return d.g===G.k})}).map(function(G){var a=document.createElement('a');a.href='#s-'+G.k;a.dataset.g=G.k;a.innerHTML='<span>'+esc(G.t)+'</span><b></b>';side.appendChild(a);return a});
+ function syncSide(){links.forEach(function(a){var sec=document.getElementById('s-'+a.dataset.g);a.hidden=sec.hidden;a.querySelector('b').textContent=sec.querySelectorAll('.it:not([hidden])').length})}
+ function spy(){var y=window.scrollY+120,best=null;links.forEach(function(a){var sec=document.getElementById('s-'+a.dataset.g);if(!sec.hidden&&sec.offsetTop<=y)best=a});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){var v=links.filter(function(a){return !a.hidden});best=v[v.length-1]||best}links.forEach(function(a){a.classList.toggle('on',a===best)})}
+ window.addEventListener('scroll',spy,{passive:true});syncSide();spy();
+ chips.addEventListener('click',function(){syncSide();spy()});
  document.getElementById('upd').textContent=UPDATED;
  document.getElementById('tot').textContent=counts.solved+' fixed, '+counts.pending+' not fixed, '+counts.testing+' pending test, '+counts.unconfirmed+' not confirmed';
 })();
