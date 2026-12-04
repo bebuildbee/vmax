@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>VMax issue tracker</title>
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-<link rel="stylesheet" href="style.css?v=20261204m">
+<link rel="stylesheet" href="style.css?v=20261204n">
 <style>
 .trk{padding:48px 4vw 90px;max-width:1280px;margin:0 auto}
 .trk h1{font-size:clamp(2.4rem,6vw,4.6rem);color:var(--navy);margin-bottom:.6rem}
@@ -42,6 +42,15 @@
 .trk{margin-left:250px;max-width:1100px}
 html{scroll-behavior:smooth}.sec{scroll-margin-top:24px}
 @media(max-width:1000px){.side{position:sticky;top:0;bottom:auto;width:auto;display:flex;gap:.4rem;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--sage)}.side h4{display:none}.side a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;margin:0}.side a.on{border-bottom-color:var(--orange)}.trk{margin-left:0}.sec{scroll-margin-top:70px}}
+
+.vwr{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(10,25,35,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.vwr.open{display:flex}
+.vwr img{max-width:92vw;max-height:88vh;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.45);background:#fff}
+.vwr button{position:absolute;border:0;border-radius:99px;background:#fff;color:var(--navy);font:700 22px/1 Satoshi,system-ui,sans-serif;width:46px;height:46px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.vwr .vx{top:18px;right:18px}.vwr .vp{left:18px;top:50%}.vwr .vn{right:18px;top:50%}
+.vwr .vc{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font:600 14px Satoshi,system-ui,sans-serif}
+body.lbo{overflow:hidden}
+.shot{cursor:zoom-in}
 </style></head><body>
 <nav class="side" id="side" aria-label="Sections"><h4>Sections</h4></nav>
 <main class="trk">
@@ -50,6 +59,8 @@ html{scroll-behavior:smooth}.sec{scroll-margin-top:24px}
 <div class="sum" id="chips" role="group" aria-label="Filter by status"></div>
 <div id="out"></div>
 </main>
+<div class="vwr" id="vwr" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="vx" aria-label="Close">×</button><button class="vp" aria-label="Previous">‹</button><img alt=""><button class="vn" aria-label="Next">›</button><div class="vc"></div></div>
+
 <!--
 HOW TO UPDATE
 Edit the DATA array below. One object per issue.
@@ -153,6 +164,12 @@ var DATA=[
  function spy(){var y=window.scrollY+120,best=null;links.forEach(function(a){var sec=document.getElementById('s-'+a.dataset.g);if(!sec.hidden&&sec.offsetTop<=y)best=a});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){var v=links.filter(function(a){return !a.hidden});best=v[v.length-1]||best}links.forEach(function(a){a.classList.toggle('on',a===best)})}
  window.addEventListener('scroll',spy,{passive:true});syncSide();spy();
  chips.addEventListener('click',function(){syncSide();spy()});
+ var lb=document.getElementById('vwr'),li=lb.querySelector('img'),lc=lb.querySelector('.vc'),set=[],ix=0;
+ function show(){li.src=set[ix];lc.textContent=set.length>1?(ix+1)+' / '+set.length:'';lb.querySelector('.vp').style.display=lb.querySelector('.vn').style.display=set.length>1?'':'none'}
+ function close(){lb.classList.remove('open');document.body.classList.remove('lbo')}
+ out.addEventListener('click',function(e){var a=e.target.closest('.shot');if(!a)return;e.preventDefault();set=[].map.call(a.closest('.imgs,.it').querySelectorAll('.shot'),function(x){return x.getAttribute('href')});ix=set.indexOf(a.getAttribute('href'));if(ix<0)ix=0;show();lb.classList.add('open');document.body.classList.add('lbo')});
+ lb.addEventListener('click',function(e){if(e.target.classList.contains('vx')||e.target===lb)close();else if(e.target.classList.contains('vp')){ix=(ix+set.length-1)%set.length;show()}else if(e.target.classList.contains('vn')){ix=(ix+1)%set.length;show()}});
+ document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft'&&set.length>1){ix=(ix+set.length-1)%set.length;show()}else if(e.key==='ArrowRight'&&set.length>1){ix=(ix+1)%set.length;show()}});
  document.getElementById('upd').textContent=UPDATED;
  document.getElementById('tot').textContent=counts.solved+' fixed, '+counts.pending+' not fixed, '+counts.testing+' pending test, '+counts.unconfirmed+' not confirmed';
 })();
