@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>VMax issue tracker</title>
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-<link rel="stylesheet" href="style.css?v=20261204r">
+<link rel="stylesheet" href="style.css?v=20261204t">
 <style>
 .trk{padding:48px 4vw 90px;max-width:1280px;margin:0 auto}
 .trk h1{font-size:clamp(2.4rem,6vw,4.6rem);color:var(--navy);margin-bottom:.6rem}
@@ -34,29 +34,42 @@
 
 
 :root{--mh:130px}
-html{scroll-behavior:smooth}
+
 .mega{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--sage);box-shadow:0 4px 18px rgba(0,50,70,.08);padding:10px 2vw 10px}
 .mega .row1{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap}
 .mega h1{font-size:1.7rem;line-height:1.1;margin:0;color:var(--navy)}
 .mega .meta{margin:0;font-size:13px;color:#555}
 .mega .row2{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:8px;flex-wrap:wrap}
-.side{display:flex;gap:.3rem;flex-wrap:wrap}
-.side a{display:flex;gap:.5rem;align-items:baseline;padding:.4rem .9rem;border-radius:99px;color:var(--navy);text-decoration:none;font:700 15px/1.2 Satoshi,system-ui,sans-serif;background:#f1f5f3;white-space:nowrap}
-.side a:hover{background:#e3ece8}
-.side a.on{background:var(--navy);color:#fff}
-.side a b{font-size:13px;color:var(--orange)}.side a.on b{color:var(--sun)}
+.side{position:fixed;left:0;top:var(--mh);bottom:0;width:260px;background:#fff;border-right:1px solid var(--sage);padding:18px 12px;overflow-y:auto;z-index:20}
+.side h4{font:700 12px Satoshi,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777;margin:0 8px 8px}
+.side a{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;padding:.5rem .7rem;border-radius:8px;border-left:4px solid transparent;color:var(--navy);text-decoration:none;font:600 15px/1.3 Satoshi,system-ui,sans-serif;margin-bottom:2px}
+.side a:hover{background:#f1f5f3}
+.side a.on{background:#eef8f1;border-left-color:var(--orange);font-weight:700}
+.side a b{font-size:13px;color:var(--orange);flex:none}
+.side a.ssub{margin-left:16px;font-weight:600;font-size:14px}
+.side a.shd{margin-top:10px;font-weight:700}
 .side a[hidden]{display:none}
 .mega .sum{margin:0;gap:.4rem}
 .mega .chip{font-size:13px;padding:.3em .9em;border-width:2px}
-.trk{padding:18px 2vw 90px;max-width:none;margin:0}
+.trk{padding:18px 2vw 90px;max-width:none;margin:0 0 0 260px}
 .sec{scroll-margin-top:calc(var(--mh) + 12px)}
 .sec:first-of-type{margin-top:1rem}
 .it{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .shot img{max-height:78vh;object-fit:contain;object-position:left top}
 @media(max-width:860px){.it{grid-template-columns:1fr}}
-@media(max-width:700px){.mega .sum{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.mega .chip{white-space:nowrap;flex:none}.mega h1{font-size:1.3rem}.mega .meta{display:none}.side{flex-wrap:nowrap;overflow-x:auto;width:100%}.mega .row2{gap:.5rem}}
+@media(max-width:900px){.trk{margin-left:0}.side{position:sticky;top:var(--mh);bottom:auto;width:auto;display:flex;gap:.3rem;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--sage)}.side h4{display:none}.side a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;margin:0;border-radius:6px}.side a.sub,.side a.shd{margin:0;font-size:15px}.side a.on{border-bottom-color:var(--orange)}.sec{scroll-margin-top:calc(var(--mh) + 60px)}}
+@media(max-width:700px){.mega .sum{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.mega .chip{white-space:nowrap;flex:none}.mega h1{font-size:1.3rem}.mega .meta{display:none}}
+
+.sec.head>h2{font-size:clamp(2rem,3.4vw,2.8rem)}
+.sec.sub{margin-top:2rem}.sec.sub>h2{font-size:clamp(1.4rem,2.4vw,1.9rem);border-top-color:var(--sage)}
+.flow{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1rem;counter-reset:st}
+.flow li{counter-increment:st;background:#fff;border:1px solid var(--sage);border-radius:12px;padding:1rem 1.2rem 1.1rem 4rem;position:relative}
+.flow li:before{content:counter(st);position:absolute;left:1rem;top:1rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 16px Satoshi,system-ui,sans-serif}
+.flow h3{font-size:1.1rem;margin:.1rem 0 .3rem;color:var(--navy)}.flow p{margin:.2rem 0;font-size:15.5px;line-height:1.5}
+.flow .vm{color:#14532d}.flow .vm b,.flow .us b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#777;margin-right:.4em}
 </style></head><body>
-<header class="mega" id="mega"><div class="row1"><h1>VMax issue tracker</h1><p class="meta">Last updated <b id="upd">Fri 4 Dec 2026</b> · Working page, not linked from the site · <span id="tot"></span></p></div><div class="row2"><nav class="side" id="side" aria-label="Sections"></nav><div class="sum" id="chips" role="group" aria-label="Filter by status"></div></div></header>
+<header class="mega" id="mega"><div class="row1"><h1>VMax issue tracker</h1><p class="meta">Last updated <b id="upd">Fri 4 Dec 2026</b> · Working page, not linked from the site · <span id="tot"></span></p></div><div class="row2"><div class="sum" id="chips" role="group" aria-label="Filter by status"></div></div></header>
+<nav class="side" id="side" aria-label="Sections"><h4>Sections</h4></nav>
 <main class="trk">
 <div id="out"></div>
 </main>
@@ -79,11 +92,14 @@ Section: group  tracker | eval | found | coming
 <script>
 var UPDATED='Fri 4 Dec 2026';
 var STATUS={solved:'Fixed',pending:'Not fixed',testing:'Pending test',unconfirmed:'Not confirmed',design:'In design'};
+var STEPS=[["Choose a video template", "The user picks a video template and sees a preview of the video together with the VMax parsed prompt (shot by shot).", "VMax shows the template: preview, shot list and prompt."], ["Set the similarity level", "The user moves a slider from 1 to 100. 1 to 20 is Inspired by, 21 to 50 is Same structure, new story, 51 to 80 is Same story, new details, 81 to 100 is Near copy.", "VMax shows what the chosen band will keep and what it will change."], ["See 5 storyline options", "VMax writes 5 alternative storylines for the chosen level, each shown as a short storyline summary.", "VMax generates the 5 storyline summaries."], ["Pick one, or write your own idea", "The user picks one of the 5 storylines, or types the idea they have in mind.", "VMax keeps the choice and moves on."], ["VMax adjusts the prompt", "The user can read the result.", "VMax creates the adjusted VMax prompt: shots, shot types, lines and overlay text, following the chosen storyline and level."], ["Play with the details", "The user changes Characters, Locations, Props, Screen UIs and Promo banners for the shots.", "VMax updates the prompt and the reference images to match."], ["Generate the visual storyboard", "The user starts the storyboard.", "VMax generates the first frame of every shot so the user can check the look before spending on video."], ["Approve and Create", "If the storyboard is okay, the user clicks Create. If not, they go back to step 5 or 6.", "VMax starts generating the video shot by shot."], ["Get the video", "The user sees the progress (Not started, In progress, Ready, Failed) and the finished video once it is generated.", "VMax joins the shots and delivers the video in My Videos."]];
 var GROUPS=[
  {k:'director',t:'Director mode',n:'Script, Character, Scene Studio, AI Voice and Compose. The tag on each card shows where it came from: the Allo Bank tracker, the evaluation test of 3 Dec 2026, or our own 5% Discount production.'},
  {k:'beginner',t:'Beginner mode',n:'Templates, Products and Review. #1 to #3 come from the Allo Bank tracker; B1 to B4 are from the live app review of 4 Dec 2026 (so far only Step 1 Templates and the batch progress panel).'},
- {k:'naming',t:'Naming consistency',n:'The same thing has several names across the app. The table shows what exists now and what we want; the cards below show where each one appears.',rows:[["N1", "Digital character", "Avatar, Actors, Character, Persona, Person, People", "Character (roles: Lead character, Supporting character)"], ["N2", "Place", "Scenes, Location, {{scene}}", "Location (Library tab: Locations, token: {{location}})"], ["N3", "Generated picture of a shot", "Scene image, First frame", "First frame"], ["N4", "Template", "Video templates, Template, reference template, reference film", "Template (\"Reference film\" only for the upload action)"], ["N5", "Video model", "Quality tier, Model", "Model"], ["N6","Promo banner","Campaign, Promo banner","Promo banner: an image placed inside the video, usually replacing a standing banner or neon banner placeholder"],["N6b","Overlay","Overlays, Overlay text","Overlay: a .mov file placed on top of the video at the end, supplied in 3 ratios (16:9, 1:1, 9:16)"],["N7", "Final action", "Start now, Pick products, Make one, Pick, Make the video, Create video, Generate", "Create"], ["N8", "Status", "Not started, Video ready, Video failed / Done, In progress, Failed / Finished, Pending review, Published", "Not started, In progress, Ready, Failed, Published"], ["N9", "Transitions tab", "One tab for end tags, while Compose uses Transitions for clips between shots", "Transitions and end tags (or two tabs)"], ["N10","Voice and Music","AI Voice, Voice-over, Change voice, Model audio; Chinese labels in the English app","Voice (spoken lines) and Music (background track) as two separate things, each with its own label and setting; labels in the app language"],["N11","Screen UI","Product, Product name","Screen UI (the phone or laptop screen shown in the video; image and name together)"]]},
- {k:'others',t:'Others',n:'Not tied to one mode: Library, uploads and general Create screens.'}
+ {k:'others',t:'Others',n:'Not tied to one mode: Library, uploads and general Create screens.'},
+ {k:'sugg',head:true,t:'Suggestions',n:'Changes we propose to the developer, as opposed to problems found in the current build.'},
+ {k:'naming',sub:true,t:'Naming consistency',n:'The same thing has several names across the app. The table shows what exists now and what we want; the cards below show where each one appears.',rows:[["N1", "Digital character", "Avatar, Actors, Character, Persona, Person, People", "Character (roles: Lead character, Supporting character)"], ["N2", "Place", "Scenes, Location, {{scene}}", "Location (Library tab: Locations, token: {{location}})"], ["N3", "Generated picture of a shot", "Scene image, First frame", "First frame"], ["N4", "Template", "Video templates, Template, reference template, reference film", "Template (\"Reference film\" only for the upload action)"], ["N5", "Video model", "Quality tier, Model", "Model"], ["N6","Promo banner","Campaign, Promo banner","Promo banner: an image placed inside the video, usually replacing a standing banner or neon banner placeholder"],["N6b","Overlay","Overlays, Overlay text","Overlay: a .mov file placed on top of the video at the end, supplied in 3 ratios (16:9, 1:1, 9:16)"],["N7", "Final action", "Start now, Pick products, Make one, Pick, Make the video, Create video, Generate", "Create"], ["N8", "Status", "Not started, Video ready, Video failed / Done, In progress, Failed / Finished, Pending review, Published", "Not started, In progress, Ready, Failed, Published"], ["N9", "Transitions tab", "One tab for end tags, while Compose uses Transitions for clips between shots", "Transitions and end tags (or two tabs)"], ["N10","Voice and Music","AI Voice, Voice-over, Change voice, Model audio; Chinese labels in the English app","Voice (spoken lines) and Music (background track) as two separate things, each with its own label and setting; labels in the app language"],["N11","Screen UI","Product, Product name","Screen UI (the phone or laptop screen shown in the video; image and name together)"]]},
+ {k:'bux',sub:true,steps:STEPS,t:'Beginner mode UX',n:'Proposed flow for copying a reference video at a chosen similarity level. The full spec, with the similarity bands, model limits and acceptance criteria, is in the Claude Doc \u201cBeginner mode: Similarity level\u201d.'}
 ];
 var DATA=[
  {g:'beginner',src:'Allo Bank tracker',id:'#1',mode:'Beginner',area:'Create',status:'unconfirmed',title:'Too many entry points for uploading a reference film',note:'The "From a Reference Film" button under Beginner Mode does not respond, so users must scroll down to a separate upload section. Suggestion: make the button open an upload pop-up directly.',img:['assets/img/tracker/t1-1.jpg']},
@@ -142,8 +158,9 @@ var DATA=[
  var html='';
  GROUPS.forEach(function(G){
   var items=DATA.filter(function(d){return d.g===G.k});
-  if(!items.length)return;
-  html+='<section class="sec" id="s-'+G.k+'" data-g="'+G.k+'"><h2>'+esc(G.t)+'</h2><p class="n">'+esc(G.n)+'</p>';
+  if(!items.length&&!G.head&&!G.steps)return;
+  html+='<section class="sec'+(G.head?' head':'')+(G.sub?' sub':'')+'" id="s-'+G.k+'" data-g="'+G.k+'"'+(G.steps?' data-static="1"':'')+'><h2>'+esc(G.t)+'</h2><p class="n">'+esc(G.n)+'</p>';
+  if(G.steps){html+='<ol class="flow">'+G.steps.map(function(t){return '<li><h3>'+esc(t[0])+'</h3><p class="us"><b>User</b>'+esc(t[1])+'</p><p class="vm"><b>VMax</b>'+esc(t[2])+'</p></li>'}).join('')+'</ol>'}
   if(G.rows){html+='<div class="mapw"><table class="map"><thead><tr><th>#</th><th>Concept</th><th>Exists now</th><th>We want</th></tr></thead><tbody>'+G.rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td><td class="want">'+esc(r[3])+'</td></tr>'}).join('')+'</tbody></table></div>'}
   items.forEach(function(d){
    var img=(d.img&&d.img.length)?d.img.map(function(s){return '<a class="shot" href="'+esc(s)+'" target="_blank" rel="noopener"><img src="'+esc(s)+'" alt="" loading="lazy"><span>'+esc(d.cap||'Open full size')+'</span></a>'}).join(''):'<div class="noimg">Screenshot to be added</div>';
@@ -157,12 +174,15 @@ var DATA=[
  order.forEach(function(k){if(!counts[k]&&k!=='all')return;var b=document.createElement('button');b.className='chip';b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');b.innerHTML=(k==='all'?'All':STATUS[k])+'<b>'+counts[k]+'</b>';chips.appendChild(b)});
  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b)});
   [].forEach.call(out.querySelectorAll('.it'),function(a){a.hidden=!(cur==='all'||a.dataset.s===cur)});
-  [].forEach.call(out.querySelectorAll('.sec'),function(s){s.hidden=!s.querySelector('.it:not([hidden])')})});
+  [].forEach.call(out.querySelectorAll('.sec'),function(s){if(s.dataset.static)s.hidden=cur!=='all';else if(!s.classList.contains('head'))s.hidden=!s.querySelector('.it:not([hidden])')});
+  var hd=document.getElementById('s-sugg');if(hd)hd.hidden=['naming','bux'].every(function(k){return document.getElementById('s-'+k).hidden})});
  var side=document.getElementById('side');
- var links=GROUPS.filter(function(G){return DATA.some(function(d){return d.g===G.k})}).map(function(G){var a=document.createElement('a');a.href='#s-'+G.k;a.dataset.g=G.k;a.innerHTML='<span>'+esc(G.t)+'</span><b></b>';side.appendChild(a);return a});
- function syncSide(){links.forEach(function(a){var sec=document.getElementById('s-'+a.dataset.g);a.hidden=sec.hidden;a.querySelector('b').textContent=sec.querySelectorAll('.it:not([hidden])').length})}
+ var links=GROUPS.filter(function(G){return G.head||G.steps||DATA.some(function(d){return d.g===G.k})}).map(function(G){var a=document.createElement('a');a.href='#s-'+G.k;a.dataset.g=G.k;a.className=G.sub?'ssub':(G.head?'shd':'');a.innerHTML='<span>'+esc(G.t)+'</span><b></b>';side.appendChild(a);return a});
+ function cnt(sec){return sec.dataset.static?sec.querySelectorAll('.flow li').length:sec.querySelectorAll('.it:not([hidden])').length}
+ function syncSide(){links.forEach(function(a){var sec=document.getElementById('s-'+a.dataset.g);a.hidden=sec.hidden;var n=0;if(sec.classList.contains('head')){['naming','bux'].forEach(function(k){var c=document.getElementById('s-'+k);if(!c.hidden)n+=cnt(c)})}else n=cnt(sec);a.querySelector('b').textContent=n})}
  function spy(){var y=window.scrollY+(document.getElementById('mega').offsetHeight)+30,best=null;links.forEach(function(a){var sec=document.getElementById('s-'+a.dataset.g);if(!sec.hidden&&sec.offsetTop<=y)best=a});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){var v=links.filter(function(a){return !a.hidden});best=v[v.length-1]||best}links.forEach(function(a){a.classList.toggle('on',a===best)})}
  function mh(){document.documentElement.style.setProperty('--mh',document.getElementById('mega').offsetHeight+'px')}mh();window.addEventListener('resize',function(){mh();spy()});window.addEventListener('scroll',spy,{passive:true});syncSide();spy();
+ side.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var t=document.getElementById('s-'+a.dataset.g),moved=false;function go(){var h=document.getElementById('mega').offsetHeight+(window.innerWidth<=900?side.offsetHeight:0)+12;window.scrollTo(0,t.getBoundingClientRect().top+window.scrollY-h)}function stop(){moved=true}window.addEventListener('wheel',stop,{once:true,passive:true});window.addEventListener('touchstart',stop,{once:true,passive:true});go();[250,700,1500].forEach(function(ms){setTimeout(function(){if(!moved)go()},ms)});history.replaceState(null,'','#s-'+a.dataset.g)});
  chips.addEventListener('click',function(){syncSide();mh();spy()});
  var lb=document.getElementById('vwr'),li=lb.querySelector('img'),lc=lb.querySelector('.vc'),set=[],ix=0;
  function show(){li.src=set[ix];lc.textContent=set.length>1?(ix+1)+' / '+set.length:'';lb.querySelector('.vp').style.display=lb.querySelector('.vn').style.display=set.length>1?'':'none'}
