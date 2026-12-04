@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>VMax issue tracker</title>
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-<link rel="stylesheet" href="style.css?v=20261204g">
+<link rel="stylesheet" href="style.css?v=20261204i">
 <style>
 .trk{padding:48px 4vw 90px;max-width:1280px;margin:0 auto}
 .trk h1{font-size:clamp(2.4rem,6vw,4.6rem);color:var(--navy);margin-bottom:.6rem}
@@ -26,6 +26,7 @@
 .it.solved{--c:#1f9d55}.it.pending{--c:#d9480f}.it.testing{--c:#b7791f}.it.unconfirmed{--c:#6b7280}.it.design{--c:#2b6cb0}
 .shot{display:block}.shot img{width:100%;display:block;border:1px solid var(--sage);border-radius:8px}
 .shot span{display:block;font-size:13px;color:#666;margin-top:.3rem}
+.imgs{display:grid;gap:.6rem}.imgs.many{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.imgs.many .shot span{display:none}
 .noimg{display:grid;place-items:center;min-height:110px;border:2px dashed #c9d3cf;border-radius:8px;color:#8a948f;font-size:14px;text-align:center;padding:.8rem}
 .rel{font-size:14px;color:#555}
 @media(max-width:860px){.it{grid-template-columns:1fr}}
@@ -107,7 +108,7 @@ var DATA=[
   html+='<section class="sec" data-g="'+G.k+'"><h2>'+esc(G.t)+'</h2><p class="n">'+esc(G.n)+'</p>';
   items.forEach(function(d){
    var img=(d.img&&d.img.length)?d.img.map(function(s){return '<a class="shot" href="'+esc(s)+'" target="_blank" rel="noopener"><img src="'+esc(s)+'" alt="" loading="lazy"><span>'+esc(d.cap||'Open full size')+'</span></a>'}).join(''):'<div class="noimg">Screenshot to be added</div>';
-   html+='<article class="it '+d.status+'" data-s="'+d.status+'"><div><div class="tags"><span class="num">'+esc(d.id)+'</span><span class="st">'+STATUS[d.status]+'</span>'+(d.mode?'<span class="tag">'+esc(d.mode)+' mode</span>':'')+(d.area?'<span class="tag">'+esc(d.area)+'</span>':'')+'</div><h3>'+esc(d.title)+'</h3>'+(d.note?'<p>'+esc(d.note)+'</p>':'')+(d.rel?'<p class="rel">'+esc(d.rel)+'</p>':'')+'</div><div>'+img+'</div></article>';
+   html+='<article class="it '+d.status+'" data-s="'+d.status+'"><div><div class="tags"><span class="num">'+esc(d.id)+'</span><span class="st">'+STATUS[d.status]+'</span>'+(d.mode?'<span class="tag">'+esc(d.mode)+' mode</span>':'')+(d.area?'<span class="tag">'+esc(d.area)+'</span>':'')+'</div><h3>'+esc(d.title)+'</h3>'+(d.note?'<p>'+esc(d.note)+'</p>':'')+(d.rel?'<p class="rel">'+esc(d.rel)+'</p>':'')+'</div><div class="imgs'+((d.img&&d.img.length>2)?' many':'')+'">'+img+'</div></article>';
   });
   html+='</section>';
  });
