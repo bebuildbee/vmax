@@ -15,7 +15,7 @@
 .sec{margin-top:3rem}
 .sec>h2{font-size:clamp(1.6rem,3vw,2.3rem);padding-top:1rem;border-top:3px solid var(--amber);color:var(--navy)}
 .sec>p.n{color:#555;max-width:70ch;margin-bottom:1rem;font-size:16px}
-.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:1.4rem;background:#fff;border:1px solid var(--sage);border-left:8px solid var(--c,#999);border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0}
+.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:1.4rem;background:#fff;border:1px solid var(--sage);border-left:8px solid var(--c,#999);border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0}
 .it[hidden]{display:none}
 .it h3{font-size:1.15rem;line-height:1.3;margin:.3rem 0 .4rem;color:var(--navy)}
 .it p{font-size:16px;line-height:1.55;margin:.3rem 0}
@@ -60,21 +60,21 @@ var GROUPS=[
  {k:'coming',t:'Coming soon',n:'Proposed by the developer. Not shipped.'}
 ];
 var DATA=[
- {g:'tracker',id:'#1',mode:'Beginner',area:'Create',status:'unconfirmed',title:'Too many entry points for uploading a reference film',note:'The "From a Reference Film" button under Beginner Mode does not respond, so users must scroll down to a separate upload section. Suggestion: make the button open an upload pop-up directly.',img:[]},
- {g:'tracker',id:'#2',mode:'Beginner',area:'Create',status:'unconfirmed',title:'No character selection when using a reference template',note:'All library characters are added automatically. Suggestion: let users pick the characters before creating the project.',rel:'The Beginner mode wizard in development has a product and actor step, which may cover this.',img:[]},
- {g:'tracker',id:'#3',mode:'Beginner',area:'Create',status:'unconfirmed',title:'Error when creating a project directly from a reference video',img:[]},
- {g:'tracker',id:'#4',mode:'',area:'Create',status:'unconfirmed',title:'After logging out and in, a new script shows the previous project’s videos',note:'A new script is not counted as a new project unless New project is clicked.',img:[]},
- {g:'tracker',id:'#5a',mode:'',area:'Create',status:'unconfirmed',title:'Price shown for images (Rp3,000) but not for video',img:[]},
- {g:'tracker',id:'#5b',mode:'Director',area:'Create › Scene Studio',status:'unconfirmed',title:'Wrong project name, and no first-frame or video previews in any shot',note:'The tracker’s "after" screenshot shows previews and every shot reading "Video ready", but the item is not marked solved.',img:[]},
- {g:'tracker',id:'#5c',mode:'',area:'Create',status:'solved',title:'Missing campaign draft: could not pick up where we left',img:[]},
- {g:'tracker',id:'#6',mode:'',area:'Library › Brands › Overlays',status:'solved',title:'Overlay upload rejected for large files ("200 MB max")',note:'The same upload now goes through and transcodes.',img:[]},
- {g:'tracker',id:'#7',mode:'Director',area:'Compose',status:'solved',title:'ProRes 4444 alpha overlay rendered incorrectly',img:[]},
- {g:'tracker',id:'#8',mode:'Director',area:'Scene Studio settings',status:'pending',title:'Saving a draft resets Source ratio, Quality tier, Source resolution and CRF to defaults',img:[]},
- {g:'tracker',id:'#9',mode:'',area:'Library › Brands › Transitions',status:'solved',title:'No thumbnail previews for end tags (transitions)',note:'Fixed in a later build.',img:[]},
- {g:'tracker',id:'#10',mode:'Director',area:'AI Voice',status:'pending',title:'AI Voice still sounds robotic',img:[]},
- {g:'tracker',id:'#11',mode:'Director',area:'Compose',status:'solved',title:'Overlays could not be added in Compose, only end tags',img:[]},
- {g:'tracker',id:'#12',mode:'Director',area:'AI Voice',status:'pending',title:'ElevenLabs voices now show, but the speech is babble that ignores the script',img:[]},
- {g:'tracker',id:'#13',mode:'Director',area:'Scene Studio',status:'testing',title:'Only the lead character is shown per shot, so a supporting character cannot be locked',note:'On Seedance 2.0 the supporting slot is unavailable; Seedance 2.5 is needed.',rel:'See E5 and the Beginner mode wizard.',img:[]},
+ {g:'tracker',id:'#1',mode:'Beginner',area:'Create',status:'unconfirmed',title:'Too many entry points for uploading a reference film',note:'The "From a Reference Film" button under Beginner Mode does not respond, so users must scroll down to a separate upload section. Suggestion: make the button open an upload pop-up directly.',img:['assets/img/tracker/t1-1.jpg']},
+ {g:'tracker',id:'#2',mode:'Beginner',area:'Create',status:'unconfirmed',title:'No character selection when using a reference template',note:'All library characters are added automatically. Suggestion: let users pick the characters before creating the project.',rel:'The Beginner mode wizard in development has a product and actor step, which may cover this.',img:['assets/img/tracker/t2-1.jpg']},
+ {g:'tracker',id:'#3',mode:'Beginner',area:'Create',status:'unconfirmed',title:'Error when creating a project directly from a reference video',img:['assets/img/tracker/t3-1.jpg']},
+ {g:'tracker',id:'#4',mode:'',area:'Create',status:'unconfirmed',title:'After logging out and in, a new script shows the previous project’s videos',note:'A new script is not counted as a new project unless New project is clicked.',img:['assets/img/tracker/t4-1.jpg','assets/img/tracker/t4-2.jpg']},
+ {g:'tracker',id:'#5a',mode:'',area:'Create',status:'unconfirmed',title:'Price shown for images (Rp3,000) but not for video',img:['assets/img/tracker/t5a-1.jpg']},
+ {g:'tracker',id:'#5b',mode:'Director',area:'Create › Scene Studio',status:'unconfirmed',title:'Wrong project name, and no first-frame or video previews in any shot',note:'The tracker’s "after" screenshot shows previews and every shot reading "Video ready", but the item is not marked solved.',img:['assets/img/tracker/t5b-1.jpg','assets/img/tracker/t5b-2.jpg']},
+ {g:'tracker',id:'#5c',mode:'',area:'Create',status:'solved',title:'Missing campaign draft: could not pick up where we left',img:['assets/img/tracker/t5c-1.jpg']},
+ {g:'tracker',id:'#6',mode:'',area:'Library › Brands › Overlays',status:'solved',title:'Overlay upload rejected for large files ("200 MB max")',note:'The same upload now goes through and transcodes.',img:['assets/img/tracker/t6-1.jpg','assets/img/tracker/t6-2.jpg']},
+ {g:'tracker',id:'#7',mode:'Director',area:'Compose',status:'solved',title:'ProRes 4444 alpha overlay rendered incorrectly',img:['assets/img/tracker/t7-1.jpg']},
+ {g:'tracker',id:'#8',mode:'Director',area:'Scene Studio settings',status:'pending',title:'Saving a draft resets Source ratio, Quality tier, Source resolution and CRF to defaults',img:['assets/img/tracker/t8-1.jpg']},
+ {g:'tracker',id:'#9',mode:'',area:'Library › Brands › Transitions',status:'solved',title:'No thumbnail previews for end tags (transitions)',note:'Fixed in a later build.',img:['assets/img/tracker/t9-1.jpg','assets/img/tracker/t9-2.jpg']},
+ {g:'tracker',id:'#10',mode:'Director',area:'AI Voice',status:'pending',title:'AI Voice still sounds robotic',img:['assets/img/tracker/t10-1.jpg']},
+ {g:'tracker',id:'#11',mode:'Director',area:'Compose',status:'solved',title:'Overlays could not be added in Compose, only end tags',img:['assets/img/tracker/t11-1.jpg']},
+ {g:'tracker',id:'#12',mode:'Director',area:'AI Voice',status:'pending',title:'ElevenLabs voices now show, but the speech is babble that ignores the script',img:['assets/img/tracker/t12-1.jpg','assets/img/tracker/t12-2.jpg']},
+ {g:'tracker',id:'#13',mode:'Director',area:'Scene Studio',status:'testing',title:'Only the lead character is shown per shot, so a supporting character cannot be locked',note:'On Seedance 2.0 the supporting slot is unavailable; Seedance 2.5 is needed.',rel:'See E5 and the Beginner mode wizard.',img:['assets/img/tracker/t13-1.jpg']},
  {g:'tracker',id:'#14',mode:'Director',area:'Scene Studio / Compose',status:'pending',title:'No option to mute the sound of each generated shot video',img:[]},
  {g:'tracker',id:'#15',mode:'Director',area:'Compose',status:'pending',title:'Subtitle editing exists in a later build, but no control over cropping and no subtitle bar on the timeline',img:[]},
  {g:'tracker',id:'#16',mode:'Director',area:'Compose',status:'pending',title:'Compose draft goes missing again, although the Scene Studio assets still exist',img:[]},
