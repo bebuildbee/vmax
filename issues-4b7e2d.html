@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>VMax issue tracker</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="stylesheet" href="style.css?v=20261204a">
+<style>
+.trk{padding:48px 4vw 90px;max-width:1280px;margin:0 auto}
+.trk h1{font-size:clamp(2.4rem,6vw,4.6rem);color:var(--navy);margin-bottom:.6rem}
+.trk .meta{color:#555;font-size:15px;margin-bottom:2rem}
+.sum{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0 2.2rem}
+.chip{font:700 15px Satoshi,system-ui,sans-serif;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:.45em 1.1em;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff}
+.chip b{margin-left:.4em;color:var(--orange)}.chip[aria-pressed=true] b{color:var(--sun)}
+.sec{margin-top:3rem}
+.sec>h2{font-size:clamp(1.6rem,3vw,2.3rem);padding-top:1rem;border-top:3px solid var(--amber);color:var(--navy)}
+.sec>p.n{color:#555;max-width:70ch;margin-bottom:1rem;font-size:16px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:1.4rem;background:#fff;border:1px solid var(--sage);border-left:8px solid var(--c,#999);border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0}
+.it[hidden]{display:none}
+.it h3{font-size:1.15rem;line-height:1.3;margin:.3rem 0 .4rem;color:var(--navy)}
+.it p{font-size:16px;line-height:1.55;margin:.3rem 0}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:13px}
+.tag{border-radius:99px;padding:.15em .8em;background:var(--sage);color:var(--navy);font-weight:700}
+.st{border-radius:99px;padding:.15em .8em;color:#fff;font-weight:700;background:var(--c)}
+.num{font-weight:700;color:#777}
+.it.solved{--c:#1f9d55}.it.pending{--c:#d9480f}.it.testing{--c:#b7791f}.it.unconfirmed{--c:#6b7280}.it.design{--c:#2b6cb0}
+.shot{display:block}.shot img{width:100%;display:block;border:1px solid var(--sage);border-radius:8px}
+.shot span{display:block;font-size:13px;color:#666;margin-top:.3rem}
+.noimg{display:grid;place-items:center;min-height:110px;border:2px dashed #c9d3cf;border-radius:8px;color:#8a948f;font-size:14px;text-align:center;padding:.8rem}
+.rel{font-size:14px;color:#555}
+@media(max-width:860px){.it{grid-template-columns:1fr}}
+</style></head><body>
+<main class="trk">
+<h1>VMax issue tracker</h1>
+<p class="meta">Last updated <b id="upd">Fri 4 Dec 2026</b> · Working page, not linked from the site · <span id="tot"></span></p>
+<div class="sum" id="chips" role="group" aria-label="Filter by status"></div>
+<div id="out"></div>
+</main>
+<!--
+HOW TO UPDATE
+Edit the DATA array below. One object per issue.
+  id      label shown on the card
+  mode    "Director", "Beginner" or "" (blank)
+  area    where in VMax
+  status  solved | pending | testing | unconfirmed | design
+  title   short title
+  note    one or two sentences (optional)
+  rel     related items (optional)
+  img     array of image paths, e.g. ["assets/img/tracker/12.png"]; leave [] if none yet
+  cap     caption for the image (optional)
+Section: group  tracker | eval | found | coming
+-->
+<script>
+var UPDATED='Fri 4 Dec 2026';
+var STATUS={solved:'Fixed',pending:'Not fixed',testing:'Pending test',unconfirmed:'Not confirmed',design:'In design'};
+var GROUPS=[
+ {k:'tracker',t:'Allo Bank team tracker',n:'From the shared Issues Tracker. Status is as written in the tracker; items without a status are shown as Not confirmed.'},
+ {k:'eval',t:'Evaluation test findings (Director mode)',n:'Found during a 15-second production test on 3 Dec 2026. Screenshots are from the evaluation deck.'},
+ {k:'found',t:'Found during our own production',n:'Limits we hit while making the 5% Discount videos.'},
+ {k:'coming',t:'Coming soon',n:'Proposed by the developer. Not shipped.'}
+];
+var DATA=[
+ {g:'tracker',id:'#1',mode:'Beginner',area:'Create',status:'unconfirmed',title:'Too many entry points for uploading a reference film',note:'The "From a Reference Film" button under Beginner Mode does not respond, so users must scroll down to a separate upload section. Suggestion: make the button open an upload pop-up directly.',img:[]},
+ {g:'tracker',id:'#2',mode:'Beginner',area:'Create',status:'unconfirmed',title:'No character selection when using a reference template',note:'All library characters are added automatically. Suggestion: let users pick the characters before creating the project.',rel:'The Beginner mode wizard in development has a product and actor step, which may cover this.',img:[]},
+ {g:'tracker',id:'#3',mode:'Beginner',area:'Create',status:'unconfirmed',title:'Error when creating a project directly from a reference video',img:[]},
+ {g:'tracker',id:'#4',mode:'',area:'Create',status:'unconfirmed',title:'After logging out and in, a new script shows the previous project’s videos',note:'A new script is not counted as a new project unless New project is clicked.',img:[]},
+ {g:'tracker',id:'#5a',mode:'',area:'Create',status:'unconfirmed',title:'Price shown for images (Rp3,000) but not for video',img:[]},
+ {g:'tracker',id:'#5b',mode:'Director',area:'Create › Scene Studio',status:'unconfirmed',title:'Wrong project name, and no first-frame or video previews in any shot',note:'The tracker’s "after" screenshot shows previews and every shot reading "Video ready", but the item is not marked solved.',img:[]},
+ {g:'tracker',id:'#5c',mode:'',area:'Create',status:'solved',title:'Missing campaign draft: could not pick up where we left',img:[]},
+ {g:'tracker',id:'#6',mode:'',area:'Library › Brands › Overlays',status:'solved',title:'Overlay upload rejected for large files ("200 MB max")',note:'The same upload now goes through and transcodes.',img:[]},
+ {g:'tracker',id:'#7',mode:'Director',area:'Compose',status:'solved',title:'ProRes 4444 alpha overlay rendered incorrectly',img:[]},
+ {g:'tracker',id:'#8',mode:'Director',area:'Scene Studio settings',status:'pending',title:'Saving a draft resets Source ratio, Quality tier, Source resolution and CRF to defaults',img:[]},
+ {g:'tracker',id:'#9',mode:'',area:'Library › Brands › Transitions',status:'solved',title:'No thumbnail previews for end tags (transitions)',note:'Fixed in a later build.',img:[]},
+ {g:'tracker',id:'#10',mode:'Director',area:'AI Voice',status:'pending',title:'AI Voice still sounds robotic',img:[]},
+ {g:'tracker',id:'#11',mode:'Director',area:'Compose',status:'solved',title:'Overlays could not be added in Compose, only end tags',img:[]},
+ {g:'tracker',id:'#12',mode:'Director',area:'AI Voice',status:'pending',title:'ElevenLabs voices now show, but the speech is babble that ignores the script',img:[]},
+ {g:'tracker',id:'#13',mode:'Director',area:'Scene Studio',status:'testing',title:'Only the lead character is shown per shot, so a supporting character cannot be locked',note:'On Seedance 2.0 the supporting slot is unavailable; Seedance 2.5 is needed.',rel:'See E5 and the Beginner mode wizard.',img:[]},
+ {g:'tracker',id:'#14',mode:'Director',area:'Scene Studio / Compose',status:'pending',title:'No option to mute the sound of each generated shot video',img:[]},
+ {g:'tracker',id:'#15',mode:'Director',area:'Compose',status:'pending',title:'Subtitle editing exists in a later build, but no control over cropping and no subtitle bar on the timeline',img:[]},
+ {g:'tracker',id:'#16',mode:'Director',area:'Compose',status:'pending',title:'Compose draft goes missing again, although the Scene Studio assets still exist',img:[]},
+ {g:'tracker',id:'#17',mode:'Director',area:'Scene Studio',status:'unconfirmed',title:'Generated video missing',rel:'See E2.',img:[]},
+ {g:'tracker',id:'#18',mode:'',area:'Library',status:'unconfirmed',title:'Uploaded promotion images missing',img:[]},
+ {g:'tracker',id:'#19',mode:'Director',area:'Scene Studio',status:'unconfirmed',title:'Cannot show the app’s UX journey: {{product}} takes only one reference and it must be an image',note:'The flow needed is a sequence of app screens; today only one image can be locked.',rel:'See E4 and F1.',img:[]},
+ {g:'tracker',id:'#20',mode:'',area:'',status:'unconfirmed',title:'Request and expectation (shown as images in the tracker)',img:[]},
+ {g:'tracker',id:'#21',mode:'Director',area:'Scene Studio',status:'unconfirmed',title:'Unable to generate video even with no Product or Campaign locked',rel:'See E1.',img:[]},
+ {g:'tracker',id:'#22',mode:'',area:'Library / Create',status:'unconfirmed',title:'Asset previews load slowly',note:'Suggestion: use lower-resolution preview renders so the page loads faster.',img:[]},
+
+ {g:'eval',id:'E1',mode:'Director',area:'Scene Studio',status:'pending',title:'"AI exhausted" (task_attempts_exhausted) and frequent video generation failures',img:['assets/img/tracker/eval-09.jpg'],cap:'Shot 1 AI exhausted; shots 2 and 3 video failed'},
+ {g:'eval',id:'E2',mode:'Director',area:'Compose',status:'pending',title:'Videos already generated for shots 2, 3 and 4 disappear; the user must go back to step 3 and regenerate',note:'Error: "The video files for shot #2, 3, 4 are gone (possibly cleaned up)."',rel:'Related to #17.',img:['assets/img/tracker/eval-10.jpg']},
+ {g:'eval',id:'E3',mode:'Director',area:'Scene Studio',status:'pending',title:'Video model rejects an image with aspect ratio 4.00 (allowed 0.39 to 2.50)',note:'HTTP 400, InvalidParameter, on a character shot whose scene image was a tall promo collage.',img:['assets/img/tracker/eval-11.jpg']},
+ {g:'eval',id:'E4',mode:'Director',area:'Scene Studio',status:'pending',title:'The Allo Bank orange UI changes colour in the generated video, although the generated image was correct',img:['assets/img/tracker/eval-12.jpg']},
+ {g:'eval',id:'E5',mode:'Director',area:'Scene Studio',status:'pending',title:'Supporting character not available on Seedance 2.0 ("switch to Seedance 2.5")',rel:'Same limit as #13.',img:[]},
+
+ {g:'found',id:'F1',mode:'Director',area:'Scene Studio',status:'pending',title:'Small phone screens and fine print are repainted by the video model',note:'Real logos and promotion banners cannot be placed exactly. Workaround: add the real overlay in Compose.',img:[]},
+ {g:'found',id:'F2',mode:'Director',area:'Scene Studio',status:'pending',title:'Image side over 6000 px is rejected (HTTP 400)',note:'Workaround: resize to 1080x1920 or smaller before using it as a first frame or product lock.',img:[]},
+ {g:'found',id:'F3',mode:'Director',area:'Script',status:'pending',title:'No montage shot type',note:'The list is Not set, Establishing, Character, UI close-up and CTA. A montage has to be set as Not set.',img:[]},
+
+ {g:'coming',id:'B1',mode:'Beginner',area:'Create',status:'design',title:'Beginner mode wizard: Templates, Products, Review',note:'Adds a supporting actor per lead, a Location, a default Campaign for the batch, an editable body per row and the price in the footer. Not shipped; date to be confirmed.',img:[]}
+];
+(function(){
+ var out=document.getElementById('out'),chips=document.getElementById('chips'),cur='all';
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ var html='';
+ GROUPS.forEach(function(G){
+  var items=DATA.filter(function(d){return d.g===G.k});
+  if(!items.length)return;
+  html+='<section class="sec" data-g="'+G.k+'"><h2>'+esc(G.t)+'</h2><p class="n">'+esc(G.n)+'</p>';
+  items.forEach(function(d){
+   var img=(d.img&&d.img.length)?d.img.map(function(s){return '<a class="shot" href="'+esc(s)+'" target="_blank" rel="noopener"><img src="'+esc(s)+'" alt="" loading="lazy"><span>'+esc(d.cap||'Open full size')+'</span></a>'}).join(''):'<div class="noimg">Screenshot to be added</div>';
+   html+='<article class="it '+d.status+'" data-s="'+d.status+'"><div><div class="tags"><span class="num">'+esc(d.id)+'</span><span class="st">'+STATUS[d.status]+'</span>'+(d.mode?'<span class="tag">'+esc(d.mode)+' mode</span>':'')+(d.area?'<span class="tag">'+esc(d.area)+'</span>':'')+'</div><h3>'+esc(d.title)+'</h3>'+(d.note?'<p>'+esc(d.note)+'</p>':'')+(d.rel?'<p class="rel">'+esc(d.rel)+'</p>':'')+'</div><div>'+img+'</div></article>';
+  });
+  html+='</section>';
+ });
+ out.innerHTML=html;
+ var counts={all:DATA.length};Object.keys(STATUS).forEach(function(k){counts[k]=DATA.filter(function(d){return d.status===k}).length});
+ var order=['all','solved','pending','testing','unconfirmed','design'];
+ order.forEach(function(k){if(!counts[k]&&k!=='all')return;var b=document.createElement('button');b.className='chip';b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');b.innerHTML=(k==='all'?'All':STATUS[k])+'<b>'+counts[k]+'</b>';chips.appendChild(b)});
+ chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b)});
+  [].forEach.call(out.querySelectorAll('.it'),function(a){a.hidden=!(cur==='all'||a.dataset.s===cur)});
+  [].forEach.call(out.querySelectorAll('.sec'),function(s){s.hidden=!s.querySelector('.it:not([hidden])')})});
+ document.getElementById('upd').textContent=UPDATED;
+ document.getElementById('tot').textContent=counts.solved+' fixed, '+counts.pending+' not fixed, '+counts.testing+' pending test, '+counts.unconfirmed+' not confirmed';
+})();
+</script>
+</body></html>
