@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>VMax issue tracker</title>
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-<link rel="stylesheet" href="style.css?v=20261204k">
+<link rel="stylesheet" href="style.css?v=20261204l">
 <style>
 .trk{padding:48px 4vw 90px;max-width:1280px;margin:0 auto}
 .trk h1{font-size:clamp(2.4rem,6vw,4.6rem);color:var(--navy);margin-bottom:.6rem}
@@ -27,6 +27,7 @@
 .shot{display:block}.shot img{width:100%;display:block;border:1px solid var(--sage);border-radius:8px}
 .shot span{display:block;font-size:13px;color:#666;margin-top:.3rem}
 .imgs{display:grid;gap:.6rem}.imgs.many{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.imgs.many .shot span{display:none}
+.mapw{overflow-x:auto;margin:1rem 0 1.4rem}.map{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--sage);border-radius:10px;font-size:15px;line-height:1.45}.map th{text-align:left;background:var(--navy);color:#fff;padding:.6rem .8rem;font-size:14px}.map td{padding:.6rem .8rem;border-top:1px solid var(--sage);vertical-align:top}.map td:first-child{font-weight:700;color:#777;white-space:nowrap}.map .want{background:#eef8f1;font-weight:600;color:#14532d}
 .noimg{display:grid;place-items:center;min-height:110px;border:2px dashed #c9d3cf;border-radius:8px;color:#8a948f;font-size:14px;text-align:center;padding:.8rem}
 .rel{font-size:14px;color:#555}
 @media(max-width:860px){.it{grid-template-columns:1fr}}
@@ -59,7 +60,7 @@ var GROUPS=[
  {k:'eval',t:'Evaluation test findings (Director mode)',n:'Found during a 15-second production test on 3 Dec 2026. Screenshots are from the evaluation deck.'},
  {k:'found',t:'Found during our own production',n:'Limits we hit while making the 5% Discount videos.'},
  {k:'beginner',t:'Beginner mode: live review',n:'Reviewed on 4 Dec 2026 from the live app. So far only Step 1 (Templates) and the batch progress panel.'},
- {k:'naming',t:'Naming consistency',n:'The same thing has several names across the app. Names come from the screens in this tracker; the suggested name is a proposal for the developer.'}
+ {k:'naming',t:'Naming consistency',n:'The same thing has several names across the app. The table shows what exists now and what we want; the cards below show where each one appears.',rows:[["N1", "Digital character", "Avatar, Actors, Character, Persona, Person, People", "Character (roles: Lead character, Supporting character)"], ["N2", "Place", "Scenes, Location, {{scene}}", "Location (Library tab: Locations, token: {{location}})"], ["N3", "Generated picture of a shot", "Scene image, First frame", "First frame"], ["N4", "Template", "Video templates, Template, reference template, reference film", "Template (\"Reference film\" only for the upload action)"], ["N5", "Video model", "Quality tier, Model", "Model"], ["N6", "Promo banner", "Campaign, Overlays, Overlay text, Promo banner", "Promo banner (one clear split: reference image for the model, real overlay added at the end)"], ["N7", "Final action", "Start now, Pick products, Make one, Pick, Make the video, Create video, Generate", "Create"], ["N8", "Status", "Not started, Video ready, Video failed / Done, In progress, Failed / Finished, Pending review, Published", "Not started, In progress, Ready, Failed, Published"], ["N9", "Transitions tab", "One tab for end tags, while Compose uses Transitions for clips between shots", "Transitions and end tags (or two tabs)"], ["N10", "Voice", "AI Voice, Voice-over, Change voice, Model audio; Chinese labels in the English app", "Voice (step), Voice-over (result), labels in the app language"], ["N11", "Product columns", "Product, Product name", "Product (image and name together)"]]}
 ];
 var DATA=[
  {g:'tracker',id:'#1',mode:'Beginner',area:'Create',status:'unconfirmed',title:'Too many entry points for uploading a reference film',note:'The "From a Reference Film" button under Beginner Mode does not respond, so users must scroll down to a separate upload section. Suggestion: make the button open an upload pop-up directly.',img:['assets/img/tracker/t1-1.jpg']},
@@ -120,6 +121,7 @@ var DATA=[
   var items=DATA.filter(function(d){return d.g===G.k});
   if(!items.length)return;
   html+='<section class="sec" data-g="'+G.k+'"><h2>'+esc(G.t)+'</h2><p class="n">'+esc(G.n)+'</p>';
+  if(G.rows){html+='<div class="mapw"><table class="map"><thead><tr><th>#</th><th>Concept</th><th>Exists now</th><th>We want</th></tr></thead><tbody>'+G.rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td><td class="want">'+esc(r[3])+'</td></tr>'}).join('')+'</tbody></table></div>'}
   items.forEach(function(d){
    var img=(d.img&&d.img.length)?d.img.map(function(s){return '<a class="shot" href="'+esc(s)+'" target="_blank" rel="noopener"><img src="'+esc(s)+'" alt="" loading="lazy"><span>'+esc(d.cap||'Open full size')+'</span></a>'}).join(''):'<div class="noimg">Screenshot to be added</div>';
    html+='<article class="it '+d.status+'" data-s="'+d.status+'"><div><div class="tags"><span class="num">'+esc(d.id)+'</span><span class="st">'+STATUS[d.status]+'</span>'+(d.mode?'<span class="tag">'+esc(d.mode)+' mode</span>':'')+(d.area?'<span class="tag">'+esc(d.area)+'</span>':'')+'</div><h3>'+esc(d.title)+'</h3>'+(d.note?'<p>'+esc(d.note)+'</p>':'')+(d.rel?'<p class="rel">'+esc(d.rel)+'</p>':'')+'</div><div class="imgs'+((d.img&&d.img.length>2)?' many':'')+'">'+img+'</div></article>';
