@@ -27,16 +27,18 @@ if(s._a)s._a.cancel();
 if(o){s.hidden=false;if(!quiet){const h=s.scrollHeight;s._a=s.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:280,easing:'ease-out'});s._a.onfinish=()=>{s._a=null}}}
 else if(quiet){s.hidden=true}
 else{const h=s.offsetHeight;s._a=s.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:220,easing:'ease-in'});s._a.onfinish=()=>{s.hidden=true;s._a=null}}})});
+/* Thai Style Commercial: collapsed until its heading is clicked; hidden items are skipped by next/previous */
+document.querySelectorAll('.thb').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.thb').forEach(x=>{x.setAttribute('aria-expanded',o);x.querySelector('.thl').textContent=o?'Hide':'Show';x.closest('.sub').querySelector('.wall').hidden=!o})}));
 /* video counts */
 const cnt=(el,n,w)=>{w=w||'video';el.textContent=n?n+' '+w+(n>1?'s':''):'Coming soon'};
-document.querySelectorAll('.gt small').forEach(sm=>{const b=document.getElementById(sm.closest('.gt').getAttribute('aria-controls'));cnt(sm,b?b.querySelectorAll('.vid').length:0)});
+document.querySelectorAll('.gt small').forEach(sm=>{const b=document.getElementById(sm.closest('.gt').getAttribute('aria-controls'));cnt(sm,b?b.querySelectorAll('.vid:not(.thai .vid)').length:0)});
 document.querySelectorAll('.sh small').forEach(sm=>{const sb=sm.closest('.sub');cnt(sm,sb.querySelectorAll('.vid,.pic').length,sb.closest('.pane[data-pane=image]')?'image':'video')});
 /* Video / Image switch inside a group */
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});const gb=g.parentNode;gb.querySelectorAll(':scope>.pane').forEach(pn=>{pn.hidden=pn.dataset.pane!==b.dataset.pane})}));
 /* image thumbnails: a missing file shows a placeholder */
 document.querySelectorAll('.pic').forEach(v=>{const im=v.querySelector('img'),soon=()=>v.classList.add('soon');im.addEventListener('error',soon);if(im.complete&&!im.naturalWidth)soon();v.addEventListener('click',()=>{if(!v.classList.contains('soon'))openLB(v)})});
 /* full-screen lightbox over a blurred page, with previous / next in page order */
-function openLB(v){const isImg=v.classList.contains('pic'),list=[...document.querySelectorAll(isImg?'.pic[data-lbi]:not(.soon)':'.vid[data-lb]')];let k=list.indexOf(v);
+function openLB(v){const isImg=v.classList.contains('pic'),list=[...document.querySelectorAll(isImg?'.pic[data-lbi]:not(.soon)':'.vid[data-lb]')].filter(e=>!e.closest('[hidden]'));let k=list.indexOf(v);
 const o=document.createElement('div');o.className='lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
 const nm=isImg?'image':'video';
 o.innerHTML='<button class="lbx" type="button" aria-label="Close">&times;</button><button class="lbn lbp" type="button" aria-label="Previous '+nm+'">&#8249;</button><div class="lbf'+(isImg?' lbi':'')+'"></div><button class="lbn lbq" type="button" aria-label="Next '+nm+'">&#8250;</button><div class="lbc" aria-live="polite"></div>';
