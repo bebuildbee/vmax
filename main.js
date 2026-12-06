@@ -2,7 +2,7 @@ const LOGIN='https://vmaxads.com/';
 const I='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#ffaf03"/><circle cx="20" cy="20" r="11" fill="none" stroke="#023047" stroke-width="3.5"/><path d="M14.5 16.5l5.5 8.5 5.5-8.5" fill="none" stroke="#023047" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const L=[['index.html','What is VMax','home'],['docs.html','Documentation','docs'],['support.html','Support','support'],['discover.html','Discover','discover']];
 const p=document.body.dataset.page,n=document.getElementById('nav');
-const B=location.protocol==='file:'?'https://vmax-6o0.pages.dev/':'';
+const B='';
 n.innerHTML=`<a class="logo" href="${B}index.html">${I}<b>VMax</b></a><ul>${L.map(l=>`<li><a href="${B}${l[0]}"${l[2]==p?' aria-current="page"':''}>${l[1]}</a></li>`).join('')}</ul><a class="btn" href="${LOGIN}">Sign in</a><button class="fs" id="fs" type="button" aria-label="Enter full screen" title="Full screen"></button>`;
 const sc=()=>n.classList.toggle('solid',p!=='home'||scrollY>40);sc();addEventListener('scroll',sc,{passive:true});
 document.getElementById('foot').innerHTML=`<img src="assets/allobank.png" alt="Allo Bank"><span>VMax is in use at Allo Bank.</span><nav><a href="${LOGIN}">Sign in</a><a href="support.html">Support</a></nav>`;
@@ -56,33 +56,40 @@ o.querySelector('.lbx').onclick=close;P.onclick=()=>go(-1);N.onclick=()=>go(1);
 addEventListener('resize',fit);addEventListener('keydown',key);
 document.body.appendChild(o);document.documentElement.classList.add('lb-on');show(k);o.querySelector('.lbx').focus()}
 
-/* hidden dots button (Discover): offline copy as .zip, built in the browser from this site's own files */
+/* hidden dots button (Discover): offline copy of the whole site as .zip, built in the browser from this site's own files */
 (()=>{const b=document.getElementById('offl');if(!b)return;if(location.protocol==='file:'){b.parentNode.hidden=true;return}
+const PAGES=['index.html','docs.html','support.html','discover.html','issues-4b7e2d.html'];
 const st=document.getElementById('offs'),say=t=>{if(st)st.textContent=t};let busy=false;
 const local=u=>u&&!/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(u),clean=u=>u.split('#')[0].split('?')[0];
 const has=async u=>{try{const r=await fetch(u,{method:'HEAD',cache:'no-store'});return r.ok}catch(e){return false}};
 const get=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(u);return r.arrayBuffer()};
+const txt=async u=>{const r=await fetch(u,{cache:'no-store'});return r.ok?r.text():''};
+const RX=/assets\/[A-Za-z0-9_.\-\/]+\.(?:jpe?g|png|gif|webp|svg|mp4|webm|txt|pdf|otf|ttf|woff2?|ico)/g;
 b.addEventListener('click',async()=>{if(busy)return;busy=true;b.classList.add('busy');
-try{say('Preparing\u2026');
+try{say('Preparing…');
 if(!window.JSZip)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='assets/vendor/jszip.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('zip library'));document.head.appendChild(sc)});
-const doc=new DOMParser().parseFromString(await (await fetch(location.pathname.split('/').pop()||'discover.html',{cache:'no-store'})).text(),'text/html');
-const need=new Set(),add=u=>{if(local(u))need.add(clean(u))};
+const need=new Set(),pages=[],code=new Map();let nv=0,ni=0,skipV=[];
+const add=u=>{if(local(u)){const c=clean(u);if(c&&!/\.html?$/i.test(c))need.add(c)}};
+for(const pg of PAGES){say('Reading '+pg+'…');const t=await txt(pg);if(!t)continue;
+const doc=new DOMParser().parseFromString(t,'text/html');
 doc.querySelectorAll('[src],link[href],a[href]').forEach(el=>{const a=el.hasAttribute('src')?'src':'href',u=el.getAttribute(a);if(local(u)&&!/\.html?$/i.test(clean(u))){el.setAttribute(a,clean(u));need.add(clean(u))}});
-const css=await (await fetch('style.css',{cache:'no-store'})).text();[...css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].forEach(m=>add(m[1]));
-let nv=0,ni=0,skipV=[];
+(t.match(RX)||[]).forEach(u=>need.add(u));
 for(const a of doc.querySelectorAll('.vid[data-lb]')){const sl=a.dataset.slug,vp='assets/discover/videos/'+sl+'.mp4',pp='assets/discover/posters/'+sl+'.jpg';
 if(sl&&await has(vp)){a.setAttribute('data-video',vp);need.add(vp);nv++;if(await has(pp)){const im=a.querySelector('img');if(im)im.setAttribute('src',pp);need.add(pp)}}else skipV.push(a.dataset.title||sl)}
 for(const a of doc.querySelectorAll('.pic[data-img]')){if(await has(a.dataset.img)){need.add(a.dataset.img);ni++}}
 const btn=doc.getElementById('offl');if(btn&&btn.parentNode)btn.parentNode.remove();
-doc.documentElement.setAttribute('data-offline','1');
-const zip=new JSZip(),list=[...need];let done=0,miss=[];
-for(const u of list){try{const buf=await get(u);zip.file(u,buf,{compression:/\.(mp4|jpe?g|png|woff2?|otf|ttf|gif|webp)$/i.test(u)?'STORE':'DEFLATE'})}catch(e){miss.push(u)}done++;say('Collecting files '+done+' / '+list.length)}
-zip.file('discover.html','<!doctype html>\n'+doc.documentElement.outerHTML);
-zip.file('README.txt','VMax Discover, offline copy\n\nOpen discover.html in a browser. No internet needed for the files in this folder.\nVideos packaged: '+nv+'. Image versions packaged: '+ni+'.\n'+(skipV.length?'Videos not packaged (they play from Google Drive when online): '+skipV.join(', ')+'.\n':'')+'Early Production videos and the navigation links need internet.\nCreated '+new Date().toISOString().slice(0,10)+'.\n');
-say('Building zip\u2026');
+doc.documentElement.setAttribute('data-offline','1');pages.push([pg,'<!doctype html>\n'+doc.documentElement.outerHTML])}
+for(const f of ['style.css','main.js']){const c=await txt(f);code.set(f,c);(c.match(RX)||[]).forEach(u=>need.add(u));[...c.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].forEach(m=>add(m[1]))}
+need.add('favicon.ico');
+const zip=new JSZip(),list=[...need];let done=0;
+for(const u of list){try{const buf=await get(u);zip.file(u,buf,{compression:/\.(mp4|webm|jpe?g|png|woff2?|otf|ttf|gif|webp|ico)$/i.test(u)?'STORE':'DEFLATE'})}catch(e){}done++;if(done%10===0||done===list.length)say('Collecting files '+done+' / '+list.length)}
+for(const [n,h] of pages)zip.file(n,h);
+for(const [n,c] of code)zip.file(n,c);
+zip.file('README.txt','VMax, offline copy of the whole site\n\nOpen index.html in a browser. No internet is needed for the pages, images, prompts and the videos packaged here.\nPages: '+pages.map(p=>p[0]).join(', ')+'.\nVideos packaged: '+nv+'. Image versions packaged: '+ni+'.\n'+(skipV.length?'Videos not packaged (they play from Google Drive when online): '+skipV.join(', ')+'.\n':'')+'Videos in Early Production, and the Sign in link, need internet.\nCreated '+new Date().toISOString().slice(0,10)+'.\n');
+say('Building zip…');
 const blob=await zip.generateAsync({type:'blob',streamFiles:true},m=>say('Building zip '+Math.round(m.percent)+'%'));
-const url=URL.createObjectURL(blob),dl=document.createElement('a');dl.href=url;dl.download='vmax-discover-offline.zip';document.body.appendChild(dl);dl.click();dl.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-say('Downloaded '+(blob.size/1048576).toFixed(1)+' MB \u00b7 '+nv+' videos, '+ni+' images'+(skipV.length?' \u00b7 '+skipV.length+' videos stay online':''))
+const url=URL.createObjectURL(blob),dl=document.createElement('a');dl.href=url;dl.download='vmax-offline.zip';document.body.appendChild(dl);dl.click();dl.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+say('Downloaded '+(blob.size/1048576).toFixed(1)+' MB · '+pages.length+' pages, '+list.length+' files · '+nv+' videos, '+ni+' images'+(skipV.length?' · '+skipV.length+' videos stay online':''))
 }catch(e){say('Could not build the zip: '+e.message)}
 finally{busy=false;b.classList.remove('busy')}})})();
 
