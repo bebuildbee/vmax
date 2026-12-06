@@ -131,3 +131,20 @@ summary{cursor:pointer;font-weight:700}
 /* full-screen button, next to Sign in */
 .fs{flex:none;display:inline-grid;place-items:center;width:2.9rem;height:2.9rem;padding:0;border:2px solid rgba(255,255,255,.55);border-radius:10px;background:transparent;color:#fff;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
 .fs:hover{background:var(--amber);border-color:var(--amber);color:var(--navy)}.fs:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.fs[hidden]{display:none}
+
+/* Discover: Video / Image switch, image thumbnails, hidden offline button */
+.seg{display:inline-flex;gap:.3rem;margin:1.2rem 0 .2rem;padding:.3rem;background:var(--sage);border-radius:99px}
+.seg button{border:0;border-radius:99px;padding:.55em 1.5em;font:inherit;font-size:1.05rem;font-weight:700;color:var(--navy);background:transparent;cursor:pointer;transition:background .15s,color .15s}
+.seg button:hover{background:#fff}.seg button.on{background:var(--navy);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.pane[hidden]{display:none}
+.pic{margin-bottom:1.2rem;break-inside:avoid;cursor:pointer}.pic .media{aspect-ratio:9/16;min-height:0}.pic .media img{height:100%;object-fit:cover}
+.pic .media em{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:1rem;color:#fff;opacity:.8;font-style:normal;font-weight:600}
+.pic.soon{cursor:default}.pic.soon .media img,.pic.soon .media span{display:none}.pic.soon .media em{display:flex}
+.lbf.lbi{background:transparent;box-shadow:none;border-radius:0;width:auto;height:auto}.lbf.lbi img{display:block;max-width:90vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 80px rgba(0,0,0,.5);background:#fff}
+.lbf video{width:100%;height:100%;display:block;background:#000}
+.offl{margin:.2rem 0 0;display:flex;align-items:center;gap:.8rem;min-height:1.6rem}
+#offl{display:inline-flex;gap:4px;align-items:center;border:0;background:transparent;padding:.35rem .5rem;border-radius:99px;cursor:pointer;opacity:.28;transition:opacity .15s}
+#offl i{width:5px;height:5px;border-radius:50%;background:var(--navy)}
+#offl:hover,#offl:focus-visible{opacity:.9;background:var(--sage)}#offl.busy{opacity:.9;cursor:progress}
+#offs{font-size:.85rem;color:var(--navy);opacity:.75}
