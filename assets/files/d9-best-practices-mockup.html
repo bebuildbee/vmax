@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D9 mockup: Best Practices panel in Scene Studio</title>
+<style>
+:root{--ink:#1f2340;--mut:#6b7094;--line:#e3e5f2;--pri:#4f46e5;--soft:#eef0ff;--bg:#f4f5fb;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.notice{position:sticky;top:0;z-index:30;background:var(--red);color:#fff;padding:8px 16px;font-weight:600;text-align:center}
+.notice small{font-weight:400;opacity:.9;margin-left:6px}
+.app{display:flex;min-height:calc(100vh - 37px)}
+.side{width:220px;padding:14px;flex:none}.side .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;position:sticky;top:50px}
+.logo{display:flex;gap:8px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:8px}.logo b{background:var(--pri);color:#fff;border-radius:8px;width:30px;height:30px;display:grid;place-items:center}
+.side a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink)}.side a.on{background:var(--soft);color:var(--pri);font-weight:600}
+main{flex:1;padding:18px 24px 90px;min-width:0;transition:margin-right .25s}
+body.open main{margin-right:400px}
+h1{font-size:20px;margin:0 0 4px}.crumb{color:var(--mut);margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;display:grid;grid-template-columns:90px 1fr;gap:14px}
+.thumb{height:140px;border-radius:10px;background:linear-gradient(#1b2250,#0e1230);color:#fff;font-size:11px;padding:6px}
+.row{display:flex;gap:10px;margin:8px 0;flex-wrap:wrap}.f{flex:1;min-width:150px}.f label{display:block;font-size:11px;color:var(--mut);font-weight:600;margin-bottom:3px}
+.f div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.pill{display:inline-block;font-size:11px;background:#e8f7ee;color:#157a3c;border-radius:99px;padding:2px 8px;margin-left:8px}
+.desc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fafbff;color:#444;height:54px;overflow:hidden}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600}.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+
+/* ===== Best Practices (D9) ===== */
+.bptab{position:fixed;right:0;top:38%;z-index:20;background:var(--pri);color:#fff;border:0;border-radius:10px 0 0 10px;padding:14px 9px;cursor:pointer;
+ writing-mode:vertical-rl;font:700 13px system-ui;letter-spacing:.04em;box-shadow:-2px 2px 10px rgba(79,70,229,.3);transition:right .25s}
+body.open .bptab{right:400px}
+.bptab:focus-visible,.bp button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.bp{position:fixed;top:37px;right:0;bottom:0;width:400px;background:#fff;border-left:1px solid var(--line);z-index:15;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s;box-shadow:-6px 0 24px rgba(31,35,64,.08)}
+body.open .bp{transform:none}
+.bp header{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.bp h2{margin:0;font-size:16px}.bp header p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
+.x{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;cursor:pointer;font-weight:600;color:var(--mut)}
+.bp .body{overflow:auto;padding:6px 16px 20px;flex:1}
+.bp details{border-bottom:1px solid var(--line);padding:9px 0}
+.bp summary{cursor:pointer;font-weight:650;list-style:none;display:flex;gap:8px;align-items:flex-start}
+.bp summary::-webkit-details-marker{display:none}
+.bp summary i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-size:12px}
+.bp details[open] summary i{background:var(--pri);color:#fff}
+.bp details p{margin:6px 0 0 30px;color:#3a3f63;font-size:13.5px}
+.tag{display:inline-block;font-size:10.5px;background:#fff3d6;color:#8a5a00;border-radius:99px;padding:1px 7px;margin-left:6px;font-weight:600}
+.tpl{margin:12px 0 0;background:var(--soft);border:1px solid #d5d9fb;border-radius:10px;padding:10px 12px}
+.tpl h3{margin:0 0 6px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+.tpl pre{margin:0;white-space:pre-wrap;font:12px/1.45 ui-monospace,Consolas,monospace;color:#2a2f55;max-height:230px;overflow:auto}
+.copy{border:1px solid #c3c8f5;background:#fff;color:var(--pri);border-radius:8px;padding:4px 10px;font-weight:600;cursor:pointer;font-size:12px}
+.hint{font-size:12px;color:var(--mut);margin-top:10px}
+@media(max-width:900px){.side{display:none}body.open main{margin-right:0}.bp{width:100%}body.open .bptab{right:0;display:none}}
+</style></head><body>
+<div class="notice">When a shot uses a Product and a Campaign, set its Model to Omni.<small>(D8 sticky notice, shown for context)</small></div>
+<div class="app">
+ <aside class="side"><div class="box"><div class="logo"><b>V</b><div><b style="background:none;color:var(--ink);display:block;width:auto;height:auto;text-align:left">VMAX</b><small style="color:var(--mut)">Ad Video Studio</small></div></div>
+  <a class="on">Create</a><a>My Videos</a><a>Library</a><a>Account</a><a>Settings</a><a>Getting started</a></div></aside>
+ <main>
+  <h1>Scene Studio</h1><div class="crumb">Script &rsaquo; Character &rsaquo; <b>Scene Studio</b> &rsaquo; AI Voice &rsaquo; Compose</div>
+
+  <div class="card"><div class="thumb">Scene image</div><div>
+    <b>Shot 12</b> <span class="pill">Video ready</span>
+    <div class="desc" style="margin-top:8px">SCENE 11 — THE PINK KAMEN RIDER: ALLO BANK PAYLATER REVEAL …</div>
+    <div class="row"><div class="f"><label>Lead</label><div>Same: character001-male-pet-groomer</div></div><div class="f"><label>Supporting</label><div>None</div></div></div>
+    <div class="row"><div class="f"><label>Location</label><div>20261204-ThaiCom-Scene06.png</div></div><div class="f"><label>Product</label><div>20261204-ThaiCom-Product01.png</div></div><div class="f"><label>Campaign</label><div>None</div></div></div>
+    <div class="row"><div class="f"><label>Model</label><div>Omni</div></div><div class="f"><label>Shot type</label><div>Not set</div></div></div>
+  </div></div>
+  <div class="card"><div class="thumb">Scene image</div><div><b>Shot 13</b> <span class="pill" style="background:#fde8e8;color:#b42318">Video failed</span>
+    <div class="desc" style="margin-top:8px">SCENE 12 — COMPLETELY SPEECHLESS …</div>
+    <div class="row"><div class="f"><label>Lead</label><div>Same: character001-male-pet-groomer</div></div><div class="f"><label>Shot type</label><div>Not set</div></div></div></div></div>
+ </main>
+</div>
+<div class="bar"><div><button class="btn g">Save draft</button> <span style="color:var(--mut);margin-left:8px">Auto-saved</span></div><button class="btn">Confirm &amp; next &rarr;</button></div>
+
+<button class="bptab" id="tab" aria-expanded="false" aria-controls="bp">Best Practices</button>
+<aside class="bp" id="bp" aria-label="Best Practices" aria-hidden="true">
+ <header><div><h2>Best Practices</h2><p>How to get the best video out of Scene Studio. Based on prompts that worked well.</p></div><button class="x" id="hide">Hide</button></header>
+ <div class="body">
+  <details open><summary><i>1</i>Same blocks, same order, every shot</summary><p>Start with a short title (SCENE 2 — FUEL ALSO GETS 5%), then the blocks in the template below. A fixed order is easy to read and easy to fix.</p></details>
+  <details><summary><i>2</i>Lock people and place with tokens</summary><p>Write <code>{{character}}</code> (Lead), <code>{{character2}}</code> (Supporting), <code>{{scene}}</code> (Location), <code>{{product}}</code> (Product) and add “preserve face, hairstyle, body proportions, clothing and identity”. Pick the same items in the dropdowns, otherwise the token is sent as-is.</p></details>
+  <details><summary><i>3</i>Describe the Location in words too</summary><p>Say what must stay (colours, counter, shelves, signage) and what must not appear (a luxury house, other brand names).</p></details>
+  <details><summary><i>4</i>Write the action in order</summary><p>Who does what, step by step. For several beats use time blocks: 0–3 s, 3–6 s, 6–9 s.</p></details>
+  <details><summary><i>5</i>Put the exact words in DIALOGUE</summary><p>Name the speaker on every line and add “Speak the exact dialogue. Do not paraphrase or add lines.”</p></details>
+  <details><summary><i>6</i>Give each speaker a voice direction</summary><p>For example: wife mildly concerned, husband relaxed, protagonist whispering. Add “Scene-specific delivery takes priority over the generic Copy tone setting.” For a silent character write “completely silent, no gasp, laugh or vocal reaction”.</p></details>
+  <details><summary><i>7</i>Write the camera</summary><p>Shot size (medium two-shot, close-up), movement (slow push-in, fast zoom) and who stays in frame.</p></details>
+  <details><summary><i>8</i>Add Continuity</summary><p>“The protagonist must match <code>{{character}}</code> exactly”, plus what stays the same (outfit, props, seating, environment from <code>{{scene}}</code>).</p></details>
+  <details><summary><i>9</i>End with Negative constraints</summary><p>List what must not appear: extra characters, wrong store branding, subtitles, promotional graphics. Mention the brand only in the reveal shot and the end card; elsewhere write “no Allo Bank mention”. On-screen text goes in Overlay text.</p></details>
+  <details><summary><i>10</i>Product or Campaign? Use Omni <span class="tag">Required</span></summary><p>Set the shot’s Model to Omni. For a phone screen write “Display <code>{{product}}</code> exactly on the phone screen, flat and front-facing, keep the original layout, do not invent text” and state the artwork ratio (for example 9:16).</p></details>
+  <details><summary><i>11</i>The Lead is not in every shot</summary><p>In a shot without the protagonist write “No <code>{{character}}</code>” and “The protagonist is not visible in this shot”.</p></details>
+  <details><summary><i>12</i>You can ignore Shot type</summary><p>Leave it on <b>Not set</b> when your description has its own CAMERA and PERFORMANCE blocks. A chosen type (for example Character (story)) adds fixed camera wording and can override your own angles and story perspective.</p></details>
+  <details><summary><i>13</i>Fix the first frame before the video</summary><p>Redo first frame costs Rp 874. Redo video costs Rp 30.578. Check the Scene image first. History keeps earlier takes.</p></details>
+
+  <div class="tpl"><h3>Shot description template <button class="copy" id="copy">Copy</button></h3>
+<pre id="tpl">SCENE N — SHORT NAME
+
+CHARACTER LOCK:
+{{character}} is the recurring protagonist. Preserve face, hairstyle, body proportions, clothing and identity.
+{{character2}} is [who, age, clothing].
+
+LOCATION:
+Use {{scene}} as the exact [place]. Preserve [details that must stay]. [What must not appear.]
+
+ACTION:
+[What happens, in order. Time blocks for longer shots.]
+
+DIALOGUE:
+[Speaker]: "[exact line]"
+
+DIALOGUE AND VOICE DIRECTION — PRIORITY INSTRUCTION:
+The platform Copy tone setting is "[tone]". Scene-specific delivery takes priority over it.
+[Speaker]: [how the line is said]. Speak the exact dialogue.
+[Silent character]: completely silent, no vocal reaction.
+
+CAMERA:
+[Shot size, movement, who stays in frame.]
+
+CONTINUITY:
+The protagonist must match {{character}} exactly. [Same outfit, props, environment from {{scene}}.]
+
+NEGATIVE CONSTRAINTS:
+No [extra characters], no [wrong branding], no subtitles, no promotional graphics.</pre></div>
+  <p class="hint">Tip: the panel remembers whether you left it open or hidden.</p>
+ </div>
+</aside>
+<script>
+var tab=document.getElementById('tab'),bp=document.getElementById('bp'),K='vmaxBestPractices';
+function set(o,save){document.body.classList.toggle('open',o);tab.setAttribute('aria-expanded',o);bp.setAttribute('aria-hidden',!o);if(save){try{localStorage.setItem(K,o?'1':'0')}catch(e){}}}
+var s=null;try{s=localStorage.getItem(K)}catch(e){}
+set(s!=='0',false);
+tab.onclick=function(){set(!document.body.classList.contains('open'),true)};
+document.getElementById('hide').onclick=function(){set(false,true);tab.focus()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('open'))set(false,true)});
+document.getElementById('copy').onclick=function(){var b=this,t=document.getElementById('tpl').textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var r=document.createRange();r.selectNodeContents(document.getElementById('tpl'));var g=getSelection();g.removeAllRanges();g.addRange(r)}).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})};
+</script></body></html>
