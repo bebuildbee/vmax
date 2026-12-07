@@ -3,7 +3,10 @@ const I='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40
 const L=[['index.html','What is VMax','home'],['docs.html','Documentation','docs'],['support.html','Support','support'],['discover.html','Discover','discover']];
 const p=document.body.dataset.page,n=document.getElementById('nav');
 const B='';
-n.innerHTML=`<a class="logo" href="${B}index.html">${I}<b>VMax</b></a><ul>${L.map(l=>`<li><a href="${B}${l[0]}"${l[2]==p?' aria-current="page"':''}>${l[1]}</a></li>`).join('')}</ul><a class="btn" href="${LOGIN}">Sign in</a><button class="fs" id="fs" type="button" aria-label="Enter full screen" title="Full screen"></button>`;
+n.innerHTML=`<a class="logo" href="${B}index.html">${I}<b>VMax</b></a><button class="dotb" id="dotb" type="button" aria-label="Show Issues" aria-pressed="false"></button><ul><li class="iss" hidden><a href="${B}issues-4b7e2d.html">Issues</a></li>${L.map(l=>`<li><a href="${B}${l[0]}"${l[2]==p?' aria-current="page"':''}>${l[1]}</a></li>`).join('')}</ul><a class="btn" href="${LOGIN}">Sign in</a><button class="fs" id="fs" type="button" aria-label="Enter full screen" title="Full screen"></button>`;
+{const db=document.getElementById('dotb'),is=n.querySelector('.iss');let on=false;try{on=localStorage.getItem('vmaxIssues')==='1'}catch(e){}
+const ap=()=>{is.hidden=!on;db.setAttribute('aria-pressed',on);db.setAttribute('aria-label',on?'Hide Issues':'Show Issues')};ap();
+db.addEventListener('click',()=>{on=!on;ap();try{localStorage.setItem('vmaxIssues',on?'1':'0')}catch(e){}})}
 const sc=()=>n.classList.toggle('solid',p!=='home'||scrollY>40);sc();addEventListener('scroll',sc,{passive:true});
 document.getElementById('foot').innerHTML=`<img src="assets/allobank.png" alt="Allo Bank"><span>VMax is in use at Allo Bank.</span><nav><a href="${LOGIN}">Sign in</a><a href="support.html">Support</a></nav>`;
 document.querySelectorAll('.vid').forEach(v=>{const m=v.querySelector('.media'),h=m.innerHTML;
