@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 mockup: Shot type with Camera angle</title>
+<style>
+:root{--ink:#1f2340;--mut:#6b7094;--line:#dfe2f3;--pri:#4f46e5;--soft:#eef0ff;--bg:#fff}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);padding:14px;min-height:560px}
+.cap{margin:0 0 10px;color:var(--mut);font-size:12.5px}
+.lbl{display:block;font-size:12px;font-weight:700;color:#3b4070;margin-bottom:4px}
+.field{position:relative;width:min(320px,100%)}
+.trig{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 36px 10px 12px;font:inherit;cursor:pointer;position:relative}
+.trig:after{content:"";position:absolute;right:13px;top:50%;margin-top:-3px;border:5px solid transparent;border-top-color:#555}
+.trig:focus-visible,.mi:focus-visible,.ai:focus-visible{outline:3px solid #f59e0b;outline-offset:-2px}
+.trig[aria-expanded=true]{border-color:var(--pri)}
+.menu{position:absolute;z-index:10;top:calc(100% + 4px);left:0;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(31,35,64,.16);padding:6px}
+.menu[hidden],.fly[hidden]{display:none}
+.mi{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;font:inherit;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.mi:hover,.mi.on,.mi[aria-expanded=true]{background:var(--soft)}
+.mi .tick{color:var(--pri);font-weight:700}
+.sep{height:1px;background:var(--line);margin:5px 4px}
+.mi.ca{font-weight:650}.mi.ca .arr{color:var(--pri)}
+.mi.sel{color:var(--pri);font-weight:650}
+.fly{position:absolute;z-index:11;top:0;left:calc(100% + 6px);width:min(470px,calc(100vw - 360px));min-width:300px;max-height:420px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(31,35,64,.16);padding:8px 10px 10px}
+.fly h4{margin:8px 4px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.fly h4:first-child{margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.ai{border:0;background:none;font:inherit;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.ai:hover,.ai.on{background:var(--soft)}
+.ai.sel{background:var(--pri);color:#fff}
+.demo{margin-top:16px;max-width:640px}
+.desc{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fafbff;color:#444;font-size:13px;min-height:58px}
+.sent{margin-top:10px;border:1px dashed #b9bff0;background:var(--soft);border-radius:10px;padding:9px 12px}
+.sent b{font-size:12px;color:#3b34b4}.sent .tag{display:inline-block;margin-left:6px;font-size:11px;background:#dfe3ff;color:#3b34b4;border-radius:99px;padding:1px 8px;font-weight:600}
+.sent pre{margin:6px 0 0;white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:#2a2f55}
+.hint{margin-top:10px;color:var(--mut);font-size:12.5px}
+@media(max-width:700px){.fly{left:128px;top:6px;width:calc(100vw - 150px);min-width:0;max-height:400px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<p class="cap">Mockup for F3: Shot type list with the new <b>Camera angle</b> option. Hover (or press &rarr;) on Camera angle to open the angle list.</p>
+<div class="field" id="field">
+ <span class="lbl" id="lbl">Shot type</span>
+ <button class="trig" id="trig" aria-haspopup="menu" aria-expanded="false" aria-labelledby="lbl trig">Not set</button>
+ <div class="menu" id="menu" role="menu" hidden>
+  <button class="mi" role="menuitemradio" data-t="Not set">Not set<span class="tick">&#10003;</span></button>
+  <button class="mi" role="menuitemradio" data-t="Establishing (place)">Establishing (place)<span class="tick"></span></button>
+  <button class="mi" role="menuitemradio" data-t="Character (story)">Character (story)<span class="tick"></span></button>
+  <button class="mi" role="menuitemradio" data-t="UI close-up (demo)">UI close-up (demo)<span class="tick"></span></button>
+  <button class="mi" role="menuitemradio" data-t="CTA (brand payoff)">CTA (brand payoff)<span class="tick"></span></button>
+  <div class="sep"></div>
+  <button class="mi ca" id="ca" role="menuitem" aria-haspopup="menu" aria-expanded="false">Camera angle<span class="arr">&#9656;</span></button>
+  <div class="fly" id="fly" role="menu" aria-label="Camera angle" hidden></div>
+ </div>
+</div>
+
+<div class="demo">
+ <span class="lbl">Shot description (what the user wrote)</span>
+ <div class="desc">SCENE 2 &mdash; FUEL ALSO GETS 5%. {{character}} stands beside his motorcycle at a fuel dispenser and asks the other motorist if filling up also gets 5%.</div>
+ <div class="sent" id="sent"><b>Shot type &middot; Not set</b><span class="tag">nothing added</span>
+  <pre>VMax adds no camera wording. Only your description is sent.</pre></div>
+ <p class="hint">Tip: if your description already has its own CAMERA block, leave Shot type on Not set.</p>
+</div>
+
+<script>
+var GROUPS=[
+["Height and viewpoint",[
+ ["Eye level","Camera at the subject's eye height, level and neutral. Natural, honest perspective."],
+ ["Low angle","Camera below the subject's eye line, tilted up. The subject looks tall and confident. Keep the face undistorted."],
+ ["High angle","Camera above the subject's eye line, tilted down. The subject looks smaller and more of the setting is visible."],
+ ["Overhead","Camera directly above the people and the scene, looking straight down on what they do."],
+ ["Top-down","Camera straight above a flat surface (table, counter, phone on a desk), looking straight down. Items laid out neatly."],
+ ["Bird's-eye","Camera high above the whole scene, looking down and showing the layout of the place."],
+ ["Aerial view","Wide aerial view of the place from far above, with buildings and surroundings visible. Smooth and stable."],
+ ["Drone view","Smooth drone flight over the place, moving forward and slowly descending toward the subject. No shaking."],
+ ["Ground level","Camera a few centimetres above the ground, low and close to the floor, looking along it."],
+ ["Worm's-eye","Camera on the ground looking steeply up at the subject and the sky or ceiling above."],
+ ["Dutch angle","Camera tilted so the horizon is slanted. Gentle tilt only; the subject stays clear and readable."],
+ ["Side view","Camera at the subject's side, showing the subject in clean profile."],
+ ["Three-quarter view","Camera about 45 degrees to the side of the subject, showing the face and one side of the body."],
+ ["Over-the-shoulder","Camera behind one person's shoulder, looking at the other person they are speaking to."],
+ ["Point of view (POV)","First-person view through the character's eyes. The character is not visible, only what they see and their hands."]]],
+["Framing and distance",[
+ ["Wide angle","Wide framing that shows the people and the whole setting, with space around them."],
+ ["Full body","Frame the whole body from head to toe, with a little space above and below."],
+ ["Medium shot","Frame the subject from the waist up. Face and gestures are clear."],
+ ["Medium close-up","Frame the subject from the chest up. The face is the main focus."],
+ ["Close-up","Frame the face (or one object) so it fills most of the picture. Expression is clear."],
+ ["Extreme close-up","Very tight on one detail (eyes, hands, a coin, a phone screen) filling the picture."],
+ ["Portrait","Portrait framing, subject centred, face sharp, soft out-of-focus background."],
+ ["Two-shot","Two people framed together, side by side, both clearly visible."]]],
+["Camera movement",[
+ ["Tracking","Camera moves alongside or behind the subject, keeping pace as they walk."],
+ ["Orbit","Camera circles slowly around the subject, keeping them in the centre."],
+ ["Push-in","Camera moves slowly toward the subject. The framing gets tighter."],
+ ["Pull-out","Camera moves slowly away from the subject. The framing gets wider."],
+ ["Pan","Camera turns left or right on the spot, following the action."],
+ ["Tilt","Camera tilts up or down on the spot, following the action."],
+ ["Crane","Camera rises or lowers smoothly, as if on a crane."],
+ ["Handheld","Slight natural handheld movement, like a real person filming. Not shaky."],
+ ["Locked-off","Camera does not move. Static, steady frame."]]],
+["Look and lens",[
+ ["Cinematic","Cinematic look: wide frame, shallow depth of field, soft contrast and natural film-like colours."],
+ ["Shallow depth of field","Subject sharp, background softly out of focus."],
+ ["Fisheye","Fisheye lens with curved edges. Keep the subject centred so faces are not stretched."],
+ ["Macro","Macro lens, very close to a small object, fine detail visible."],
+ ["Selfie","Selfie view: front camera held at arm's length, the subject looks into the lens."]]]];
+var OLD={"Character (story)":"CHARACTER shot — the PERSON is the subject. Medium or medium-close framing on face and hands, shallow depth of field, the setting recognisable but softly out of focus. Screen content stays unreadable at this distance."};
+var SUFFIX=" Keep the people, place and product exactly as locked.";
+var trig=document.getElementById('trig'),menu=document.getElementById('menu'),ca=document.getElementById('ca'),fly=document.getElementById('fly'),sent=document.getElementById('sent'),cur='Not set';
+var html='';GROUPS.forEach(function(g){html+='<h4>'+g[0]+'</h4><div class="grid">'+g[1].map(function(a){return '<button class="ai" role="menuitemradio" data-a="'+a[0]+'" data-p="'+a[1].replace(/"/g,'&quot;')+'">'+a[0]+'</button>'}).join('')+'</div>'});
+fly.innerHTML=html;
+function items(){return Array.prototype.slice.call(menu.querySelectorAll(':scope > .mi'))}
+function openMenu(f){menu.hidden=false;trig.setAttribute('aria-expanded','true');if(f){var s=menu.querySelector('.mi.sel')||items()[0];s.focus()}}
+function closeFly(){fly.hidden=true;ca.setAttribute('aria-expanded','false')}
+function closeMenu(refocus){menu.hidden=true;closeFly();trig.setAttribute('aria-expanded','false');if(refocus)trig.focus()}
+function openFly(focus){fly.hidden=false;ca.setAttribute('aria-expanded','true');if(focus)fly.querySelector('.ai').focus()}
+function show(){
+ menu.querySelectorAll(':scope > .mi[data-t]').forEach(function(b){var on=b.dataset.t===cur;b.classList.toggle('sel',on);b.querySelector('.tick').textContent=on?'✓':''});
+ fly.querySelectorAll('.ai').forEach(function(b){b.classList.toggle('sel','Camera angle: '+b.dataset.a===cur)});
+ ca.classList.toggle('sel',cur.indexOf('Camera angle:')===0);
+ trig.textContent=cur;
+}
+function setType(t,prompt){cur=t;show();
+ var tag=t==='Not set'?'nothing added':'sent with the description · read-only';
+ var p=t==='Not set'?'VMax adds no camera wording. Only your description is sent.':prompt;
+ sent.innerHTML='<b>Shot type · '+t+'</b><span class="tag">'+tag+'</span><pre></pre>';sent.querySelector('pre').textContent=p}
+trig.onclick=function(){menu.hidden?openMenu(false):closeMenu(false)};
+trig.onkeydown=function(e){if(e.key==='ArrowDown'||e.key==='Enter'||e.key===' '){e.preventDefault();openMenu(true)}};
+menu.querySelectorAll(':scope > .mi[data-t]').forEach(function(b){
+ b.onclick=function(){var t=b.dataset.t;setType(t,t==='Not set'?'':(OLD[t]||'(existing text for this shot type, unchanged)'));closeMenu(true)};
+ b.onmouseenter=closeFly});
+ca.onmouseenter=function(){openFly(false)};
+ca.onclick=function(){fly.hidden?openFly(true):closeFly()};
+fly.querySelectorAll('.ai').forEach(function(b){b.onclick=function(){setType('Camera angle: '+b.dataset.a,'CAMERA ANGLE — '+b.dataset.a+': '+b.dataset.p+SUFFIX);closeMenu(true)}});
+document.getElementById('field').addEventListener('mouseleave',function(){if(!menu.hidden){/* keep open; click outside closes */}});
+document.addEventListener('click',function(e){if(!document.getElementById('field').contains(e.target))closeMenu(false)});
+menu.addEventListener('keydown',function(e){
+ var inFly=fly.contains(document.activeElement);
+ if(e.key==='Escape'){e.preventDefault();if(inFly){closeFly();ca.focus()}else closeMenu(true);return}
+ if(inFly){var a=Array.prototype.slice.call(fly.querySelectorAll('.ai')),i=a.indexOf(document.activeElement);
+  if(e.key==='ArrowLeft'){e.preventDefault();closeFly();ca.focus()}
+  else if(e.key==='ArrowDown'){e.preventDefault();a[Math.min(i+2<a.length&&a[i].parentNode===a[i+2].parentNode?i+2:i+1,a.length-1)].focus()}
+  else if(e.key==='ArrowUp'){e.preventDefault();a[Math.max(i-1,0)].focus()}
+  else if(e.key==='ArrowRight'){e.preventDefault();a[Math.min(i+1,a.length-1)].focus()}
+  return}
+ var m=items(),j=m.indexOf(document.activeElement);
+ if(e.key==='ArrowDown'){e.preventDefault();m[Math.min(j+1,m.length-1)].focus()}
+ else if(e.key==='ArrowUp'){e.preventDefault();m[Math.max(j-1,0)].focus()}
+ else if(e.key==='ArrowRight'&&document.activeElement===ca){e.preventDefault();openFly(true)}
+});
+show();
+</script></body></html>
