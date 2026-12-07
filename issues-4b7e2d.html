@@ -11,6 +11,7 @@
 .sum{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0 2.2rem}
 .chip{font:700 15px Satoshi,system-ui,sans-serif;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:.45em 1.1em;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--navy);color:#fff}
+.pri{font:700 12.5px Satoshi,system-ui,sans-serif;border-radius:99px;padding:.15em .7em;color:#fff}.pri.P1{background:#c2261b}.pri.P2{background:#d97706}.pri.P3{background:#2f6fb3}.pri.P4{background:#6b7280}.pchip[data-k=P1]{border-color:#c2261b}.pchip[data-k=P2]{border-color:#d97706}.pchip[data-k=P3]{border-color:#2f6fb3}.pchip[data-k=P4]{border-color:#6b7280}.pchip[data-k=P1][aria-pressed=true]{background:#c2261b}.pchip[data-k=P2][aria-pressed=true]{background:#d97706}.pchip[data-k=P3][aria-pressed=true]{background:#2f6fb3}.pchip[data-k=P4][aria-pressed=true]{background:#6b7280}
 .chip b{margin-left:.4em;color:var(--orange)}.chip[aria-pressed=true] b{color:var(--sun)}
 .sec{margin-top:3rem}
 .sec>h2{font-size:clamp(1.6rem,3vw,2.3rem);padding-top:1rem;border-top:3px solid var(--amber);color:var(--navy)}
@@ -107,7 +108,7 @@
 .find{margin-left:auto}.find input{font:600 13px Satoshi,system-ui,sans-serif;border:2px solid var(--navy);border-radius:99px;padding:.4em 1em;width:min(330px,60vw);color:var(--navy);background:#fff}.find input:focus{outline:3px solid var(--sun);outline-offset:1px}.nomatch{padding:2rem 0;color:#555;font-size:1.05rem}.nomatch[hidden]{display:none}
 @media(max-width:700px){.find{margin-left:0;width:100%}.find input{width:100%}}
 </style></head><body>
-<header class="mega" id="mega"><div class="row1"><h1>VMax issue tracker</h1><p class="meta">Last updated <b id="upd">Mon 7 Dec 2026</b> · Working page, not linked from the site · <span id="tot"></span></p></div><div class="row2"><div class="sum" id="chips" role="group" aria-label="Filter by status"></div><label class="find"><input id="q" type="search" placeholder="Find by code or word: D1, N6, #9, Library" autocomplete="off" aria-label="Find an issue by code or word"></label></div></header>
+<header class="mega" id="mega"><div class="row1"><h1>VMax issue tracker</h1><p class="meta">Last updated <b id="upd">Mon 7 Dec 2026</b> · Working page, not linked from the site · <span id="tot"></span></p></div><div class="row2"><div class="sum" id="chips" role="group" aria-label="Filter by status"></div><div class="sum" id="pchips" role="group" aria-label="Filter by priority"></div><label class="find"><input id="q" type="search" placeholder="Find by code or word: D1, N6, #9, Library" autocomplete="off" aria-label="Find an issue by code or word"></label></div></header>
 <nav class="side" id="side" aria-label="Sections"><h4>Sections</h4></nav>
 <main class="trk">
 <div id="out"></div>
@@ -203,7 +204,11 @@ var DATA=[
  {g:'naming',id:'N11',mode:'',area:'Beginner mode',status:'pending',title:'The batch table has both Product and Product name columns, but these are screen UIs',note:'The product is usually a screen UI, for example a phone or laptop screen seen inside the video and used by the characters. Suggested: call it Screen UI, one column that shows the image and the name together.',img:['assets/img/tracker/t2-1.jpg']}
 ];
 (function(){
- var out=document.getElementById('out'),chips=document.getElementById('chips'),cur='all';
+ var SCORE={"#12":[5,5,2],"D8":[4,4,5],"E3":[4,4,4],"#21":[5,4,2],"D5":[4,4,3],"D3":[4,4,3],"D9":[3,5,3],"D10":[3,4,5],"#17":[5,3,2],"#10":[3,5,1],"#5b":[4,3,4],"D6":[3,4,4],"#5a":[3,4,4],"B1":[4,3,4],"D4":[3,4,3],"B2":[4,3,3],"#15":[3,4,2],"#18":[4,3,2],"#3":[4,3,2],"E4":[4,3,1],"N1":[2,5,3],"#13":[3,3,4],"#4":[3,3,3],"D1":[3,3,3],"D2":[3,3,3],"#2":[3,3,3],"N2":[2,4,4],"N3":[2,4,4],"N5":[2,4,4],"N7":[2,4,4],"#1":[2,4,3],"N4":[2,4,3],"N8":[2,4,3],"N10":[2,4,3],"#22":[2,4,2],"B3":[2,4,3],"N11":[2,3,4],"N6":[2,3,3],"B4":[1,4,5],"D7":[2,2,4],"#19":[3,2,1],"F3":[2,2,3],"#20":[2,2,3],"N9":[1,2,4],"D11":[3,4,3]};
+function pscore(d){var x=SCORE[d.id];return(d.status==='solved'||!x)?null:x[0]*x[1]+x[2]}
+function ptier(d){var n=pscore(d);return n==null?'':n>=18?'P1':n>=13?'P2':n>=9?'P3':'P4'}
+var PTXT={P1:'Fix before the CTBU launch',P2:'Fix in the first weeks after launch',P3:'Backlog, plan next',P4:'Later'};
+var out=document.getElementById('out'),chips=document.getElementById('chips'),cur='all',curP='all';
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  var html='';
  GROUPS.forEach(function(G){
@@ -214,7 +219,7 @@ var DATA=[
   if(G.rows){html+='<div class="mapw"><table class="map"><thead><tr><th>#</th><th>Concept</th><th>Exists now</th><th>We want</th></tr></thead><tbody>'+G.rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td><td class="want">'+esc(r[3])+'</td></tr>'}).join('')+'</tbody></table></div>'}
   items.forEach(function(d){
    var img=(d.img&&d.img.length)?d.img.map(function(s){return '<a class="shot" href="'+esc(s)+'" target="_blank" rel="noopener"><img src="'+esc(s)+'" alt="" loading="lazy"><span>'+esc(d.cap||'Open full size')+'</span></a>'}).join(''):'<div class="noimg">Screenshot to be added</div>';
-   html+='<article class="it '+d.status+'" data-s="'+d.status+'"><div><div class="tags"><span class="num">'+esc(d.id)+'</span><span class="st">'+STATUS[d.status]+'</span>'+(d.mode?'<span class="tag">'+esc(d.mode)+' mode</span>':'')+(d.src?'<span class="tag src">'+esc(d.src)+'</span>':'')+(d.area?'<span class="tag">'+esc(d.area)+'</span>':'')+'</div><h3>'+esc(d.title)+'</h3>'+(d.note?'<p>'+esc(d.note)+'</p>':'')+(d.embed?'<iframe class="emb" src="'+esc(d.embed[0])+'" title="'+esc(d.embed[1])+'" loading="lazy" style="height:'+(d.embed[2]||560)+'px"></iframe>':'')+(d.dl?'<p class="dlp">'+d.dl.map(function(f){return '<a class="dlb" href="'+esc(f[0])+'" download>&#8595; '+esc(f[1])+'</a>'}).join(' ')+'</p>':'')+(d.list?'<ol class="bpl">'+d.list.map(function(t){return '<li><b>'+esc(t[0])+'</b> '+esc(t[1])+'</li>'}).join('')+'</ol>':'')+(d.pre?'<pre class="bpre">'+esc(d.pre)+'</pre>':'')+(d.rel?'<p class="rel">'+esc(d.rel)+'</p>':'')+'</div><div class="imgs'+((d.img&&d.img.length>2)?' many':'')+'">'+img+'</div></article>';
+   var pt=ptier(d);html+='<article class="it '+d.status+'" data-s="'+d.status+'" data-p="'+pt+'"><div><div class="tags"><span class="num">'+esc(d.id)+'</span><span class="st">'+STATUS[d.status]+'</span>'+(pt?'<span class="pri '+pt+'" title="'+PTXT[pt]+' (score '+pscore(d)+')">'+pt+' · '+pscore(d)+'</span>':'')+(d.mode?'<span class="tag">'+esc(d.mode)+' mode</span>':'')+(d.src?'<span class="tag src">'+esc(d.src)+'</span>':'')+(d.area?'<span class="tag">'+esc(d.area)+'</span>':'')+'</div><h3>'+esc(d.title)+'</h3>'+(d.note?'<p>'+esc(d.note)+'</p>':'')+(d.embed?'<iframe class="emb" src="'+esc(d.embed[0])+'" title="'+esc(d.embed[1])+'" loading="lazy" style="height:'+(d.embed[2]||560)+'px"></iframe>':'')+(d.dl?'<p class="dlp">'+d.dl.map(function(f){return '<a class="dlb" href="'+esc(f[0])+'" download>&#8595; '+esc(f[1])+'</a>'}).join(' ')+'</p>':'')+(d.list?'<ol class="bpl">'+d.list.map(function(t){return '<li><b>'+esc(t[0])+'</b> '+esc(t[1])+'</li>'}).join('')+'</ol>':'')+(d.pre?'<pre class="bpre">'+esc(d.pre)+'</pre>':'')+(d.rel?'<p class="rel">'+esc(d.rel)+'</p>':'')+'</div><div class="imgs'+((d.img&&d.img.length>2)?' many':'')+'">'+img+'</div></article>';
   });
   html+='</section>';
  });
@@ -222,12 +227,14 @@ var DATA=[
  var counts={all:DATA.length};Object.keys(STATUS).forEach(function(k){counts[k]=DATA.filter(function(d){return d.status===k}).length});
  var order=['all','solved','pending','testing','unconfirmed','design'];
  order.forEach(function(k){if(!counts[k]&&k!=='all')return;var b=document.createElement('button');b.className='chip';b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');b.innerHTML=(k==='all'?'All':STATUS[k])+'<b>'+counts[k]+'</b>';chips.appendChild(b)});
+ var pch=document.getElementById('pchips'),pc={all:0,P1:0,P2:0,P3:0,P4:0};DATA.forEach(function(d){var t=ptier(d);if(t){pc[t]++;pc.all++}});
+ ['all','P1','P2','P3','P4'].forEach(function(k){var b=document.createElement('button');b.className='chip pchip';b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');if(k!=='all')b.title=PTXT[k];b.innerHTML=(k==='all'?'Any priority':k)+'<b>'+pc[k]+'</b>';pch.appendChild(b)});
  var q=document.getElementById('q'),nm=document.createElement('p');nm.className='nomatch';nm.hidden=true;nm.textContent='No issue matches that. Try a code such as D1, N6 or #9, or a word from the title.';out.appendChild(nm);
  function norm(s){return String(s).toLowerCase().replace(/^#/,'').trim()}
  var texts=[].map.call(out.querySelectorAll('.it'),function(a){return a.textContent.toLowerCase()}),ids=[].map.call(out.querySelectorAll('.it'),function(a){return norm(a.querySelector('.num').textContent)});
  function apply(){var raw=q.value.toLowerCase().trim(),toks=raw.split(/[\s,;]+/).filter(Boolean),allIds=toks.length&&toks.every(function(t){return ids.indexOf(norm(t))>-1});
-  [].forEach.call(out.querySelectorAll('.it'),function(a,n){var okS=cur==='all'||a.dataset.s===cur,okQ=!toks.length||(allIds?toks.some(function(t){return norm(t)===ids[n]}):toks.every(function(t){return texts[n].indexOf(t)>-1}));a.hidden=!(okS&&okQ)});
-  var filtered=cur!=='all'||toks.length;
+  [].forEach.call(out.querySelectorAll('.it'),function(a,n){var okS=cur==='all'||a.dataset.s===cur,okP=curP==='all'||a.dataset.p===curP,okQ=!toks.length||(allIds?toks.some(function(t){return norm(t)===ids[n]}):toks.every(function(t){return texts[n].indexOf(t)>-1}));a.hidden=!(okS&&okP&&okQ)});
+  var filtered=cur!=='all'||curP!=='all'||toks.length;
   [].forEach.call(out.querySelectorAll('.sec'),function(s){if(s.dataset.static)s.hidden=!!filtered;else if(!s.classList.contains('head'))s.hidden=!s.querySelector('.it:not([hidden])')});
   var hd=document.getElementById('s-sugg');if(hd)hd.hidden=['naming','bux'].every(function(k){return document.getElementById('s-'+k).hidden});
   nm.hidden=!!out.querySelector('.it:not([hidden])')}
@@ -242,6 +249,7 @@ var DATA=[
  function mh(){document.documentElement.style.setProperty('--mh',document.getElementById('mega').offsetHeight+'px')}mh();window.addEventListener('resize',function(){mh();spy()});window.addEventListener('scroll',spy,{passive:true});syncSide();spy();
  side.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var t=document.getElementById('s-'+a.dataset.g),moved=false;function go(){var h=document.getElementById('mega').offsetHeight+(window.innerWidth<=900?side.offsetHeight:0)+12;window.scrollTo(0,t.getBoundingClientRect().top+window.scrollY-h)}function stop(){moved=true}window.addEventListener('wheel',stop,{once:true,passive:true});window.addEventListener('touchstart',stop,{once:true,passive:true});go();[250,700,1500].forEach(function(ms){setTimeout(function(){if(!moved)go()},ms)});history.replaceState(null,'','#s-'+a.dataset.g)});
  chips.addEventListener('click',function(){syncSide();mh();spy()});
+ pch.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;curP=b.dataset.k;[].forEach.call(pch.children,function(c){c.setAttribute('aria-pressed',c===b)});apply();syncSide();mh();spy();window.scrollTo(0,0)});
  var lb=document.getElementById('vwr'),li=lb.querySelector('img'),lc=lb.querySelector('.vc'),set=[],ix=0;
  function show(){li.src=set[ix];lc.textContent=set.length>1?(ix+1)+' / '+set.length:'';lb.querySelector('.vp').style.display=lb.querySelector('.vn').style.display=set.length>1?'':'none'}
  function close(){lb.classList.remove('open');document.body.classList.remove('lbo')}
