@@ -102,8 +102,10 @@
 .mk code.tk{font:600 11px ui-monospace,Menlo,monospace;background:#e8eaff;color:#3a43b8;border-radius:4px;padding:0 4px;white-space:nowrap}.mk .th code.tk{display:block;margin-bottom:2px;font-size:10px}.mk .ipx{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:#fff1c2;color:#7a5200;margin-left:6px}
 .mk .g2>*{min-width:0}.mk .th.sm{width:94px;height:74px}.mk .th.sm code.tk{font-size:9px;padding:0 2px}.mk .sl{margin-top:30px}
 .mk .tb td b{color:#2b2f4a}.mk .tb td{vertical-align:top}
+.find{margin-left:auto}.find input{font:600 13px Satoshi,system-ui,sans-serif;border:2px solid var(--navy);border-radius:99px;padding:.4em 1em;width:min(330px,60vw);color:var(--navy);background:#fff}.find input:focus{outline:3px solid var(--sun);outline-offset:1px}.nomatch{padding:2rem 0;color:#555;font-size:1.05rem}.nomatch[hidden]{display:none}
+@media(max-width:700px){.find{margin-left:0;width:100%}.find input{width:100%}}
 </style></head><body>
-<header class="mega" id="mega"><div class="row1"><h1>VMax issue tracker</h1><p class="meta">Last updated <b id="upd">Mon 7 Dec 2026</b> · Working page, not linked from the site · <span id="tot"></span></p></div><div class="row2"><div class="sum" id="chips" role="group" aria-label="Filter by status"></div></div></header>
+<header class="mega" id="mega"><div class="row1"><h1>VMax issue tracker</h1><p class="meta">Last updated <b id="upd">Mon 7 Dec 2026</b> · Working page, not linked from the site · <span id="tot"></span></p></div><div class="row2"><div class="sum" id="chips" role="group" aria-label="Filter by status"></div><label class="find"><input id="q" type="search" placeholder="Find by code or word: D1, N6, #9, Library" autocomplete="off" aria-label="Find an issue by code or word"></label></div></header>
 <nav class="side" id="side" aria-label="Sections"><h4>Sections</h4></nav>
 <main class="trk">
 <div id="out"></div>
@@ -209,10 +211,18 @@ var DATA=[
  var counts={all:DATA.length};Object.keys(STATUS).forEach(function(k){counts[k]=DATA.filter(function(d){return d.status===k}).length});
  var order=['all','solved','pending','testing','unconfirmed','design'];
  order.forEach(function(k){if(!counts[k]&&k!=='all')return;var b=document.createElement('button');b.className='chip';b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');b.innerHTML=(k==='all'?'All':STATUS[k])+'<b>'+counts[k]+'</b>';chips.appendChild(b)});
- chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b)});
-  [].forEach.call(out.querySelectorAll('.it'),function(a){a.hidden=!(cur==='all'||a.dataset.s===cur)});
-  [].forEach.call(out.querySelectorAll('.sec'),function(s){if(s.dataset.static)s.hidden=cur!=='all';else if(!s.classList.contains('head'))s.hidden=!s.querySelector('.it:not([hidden])')});
-  var hd=document.getElementById('s-sugg');if(hd)hd.hidden=['naming','bux'].every(function(k){return document.getElementById('s-'+k).hidden})});
+ var q=document.getElementById('q'),nm=document.createElement('p');nm.className='nomatch';nm.hidden=true;nm.textContent='No issue matches that. Try a code such as D1, N6 or #9, or a word from the title.';out.appendChild(nm);
+ function norm(s){return String(s).toLowerCase().replace(/^#/,'').trim()}
+ var texts=[].map.call(out.querySelectorAll('.it'),function(a){return a.textContent.toLowerCase()}),ids=[].map.call(out.querySelectorAll('.it'),function(a){return norm(a.querySelector('.num').textContent)});
+ function apply(){var raw=q.value.toLowerCase().trim(),toks=raw.split(/[\s,;]+/).filter(Boolean),allIds=toks.length&&toks.every(function(t){return ids.indexOf(norm(t))>-1});
+  [].forEach.call(out.querySelectorAll('.it'),function(a,n){var okS=cur==='all'||a.dataset.s===cur,okQ=!toks.length||(allIds?toks.some(function(t){return norm(t)===ids[n]}):toks.every(function(t){return texts[n].indexOf(t)>-1}));a.hidden=!(okS&&okQ)});
+  var filtered=cur!=='all'||toks.length;
+  [].forEach.call(out.querySelectorAll('.sec'),function(s){if(s.dataset.static)s.hidden=!!filtered;else if(!s.classList.contains('head'))s.hidden=!s.querySelector('.it:not([hidden])')});
+  var hd=document.getElementById('s-sugg');if(hd)hd.hidden=['naming','bux'].every(function(k){return document.getElementById('s-'+k).hidden});
+  nm.hidden=!!out.querySelector('.it:not([hidden])')}
+ chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b)});apply()});
+ q.addEventListener('input',function(){apply();syncSide();mh();spy();window.scrollTo(0,0)});
+ document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus()}else if(e.key==='Escape'&&document.activeElement===q&&q.value){q.value='';q.dispatchEvent(new Event('input'))}});
  var side=document.getElementById('side');
  var links=GROUPS.filter(function(G){return G.head||G.steps||DATA.some(function(d){return d.g===G.k})}).map(function(G){var a=document.createElement('a');a.href='#s-'+G.k;a.dataset.g=G.k;a.className=G.sub?'ssub':(G.head?'shd':'');a.innerHTML='<span>'+esc(G.t)+'</span><b></b>';side.appendChild(a);return a});
  function cnt(sec){return sec.dataset.static?sec.querySelectorAll('.flow li').length:sec.querySelectorAll('.it:not([hidden])').length}
