@@ -19,20 +19,25 @@ body{font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);backgr
 .sep{height:1px;background:var(--line);margin:5px 4px}
 .mi.ca{font-weight:650}.mi.ca .arr{color:var(--pri)}
 .mi.sel{color:var(--pri);font-weight:650}
-.fly{position:absolute;z-index:11;top:0;left:calc(100% + 6px);width:min(470px,calc(100vw - 360px));min-width:300px;max-height:420px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(31,35,64,.16);padding:8px 10px 10px}
+.fly{position:absolute;z-index:11;top:0;left:calc(100% + 6px);width:min(420px,calc(100vw - 360px));min-width:300px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(31,35,64,.16);padding:8px;display:grid;grid-template-columns:1fr 168px;gap:10px}
+.flist{max-height:400px;overflow:auto;padding-right:4px}
+.pv{align-self:start;position:sticky;top:0}
+.pvbox{width:168px;height:168px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.pvbox svg,.pvbox img{display:block;width:100%;height:100%;object-fit:cover}
+.pvcap{margin:6px 2px 0;font-size:12px;color:var(--mut);line-height:1.35}.pvcap b{display:block;color:var(--ink);font-size:13px}
 .fly h4{margin:8px 4px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .fly h4:first-child{margin-top:2px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.ai{border:0;background:none;font:inherit;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:1px}
+.ai{border:0;background:none;font:inherit;font-size:13.5px;text-align:left;padding:6px 9px;border-radius:8px;cursor:pointer;color:var(--ink)}
 .ai:hover,.ai.on{background:var(--soft)}
 .ai.sel{background:var(--pri);color:#fff}
 .demo{margin-top:16px;max-width:640px}
 .desc{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fafbff;color:#444;font-size:13px;min-height:58px}
 .sent{margin-top:10px;border:1px dashed #b9bff0;background:var(--soft);border-radius:10px;padding:9px 12px}
 .sent b{font-size:12px;color:#3b34b4}.sent .tag{display:inline-block;margin-left:6px;font-size:11px;background:#dfe3ff;color:#3b34b4;border-radius:99px;padding:1px 8px;font-weight:600}
-.sent pre{margin:6px 0 0;white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:#2a2f55}
+.sent .row{display:flex;gap:12px;align-items:flex-start}.sent .th[hidden]{display:none}.sent .th{flex:none;width:92px;height:92px;border-radius:10px;overflow:hidden;border:1px solid #c9cdf0;background:#fff}.sent .th svg,.sent .th img{width:100%;height:100%;object-fit:cover;display:block}.sent pre{margin:6px 0 0;white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:#2a2f55}
 .hint{margin-top:10px;color:var(--mut);font-size:12.5px}
-@media(max-width:700px){.fly{left:128px;top:6px;width:calc(100vw - 150px);min-width:0;max-height:400px}.grid{grid-template-columns:1fr}}
+@media(max-width:700px){.fly{left:96px;top:6px;width:calc(100vw - 112px);min-width:0;grid-template-columns:1fr 128px;gap:6px}.pvbox{width:128px;height:128px}.flist{max-height:340px}}
 </style></head><body>
 <p class="cap">Mockup for F3: Shot type list with the new <b>Camera angle</b> option. Hover (or press &rarr;) on Camera angle to open the angle list.</p>
 <div class="field" id="field">
@@ -46,15 +51,14 @@ body{font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);backgr
   <button class="mi" role="menuitemradio" data-t="CTA (brand payoff)">CTA (brand payoff)<span class="tick"></span></button>
   <div class="sep"></div>
   <button class="mi ca" id="ca" role="menuitem" aria-haspopup="menu" aria-expanded="false">Camera angle<span class="arr">&#9656;</span></button>
-  <div class="fly" id="fly" role="menu" aria-label="Camera angle" hidden></div>
+  <div class="fly" id="fly" hidden><div class="flist" id="flist" role="menu" aria-label="Camera angle"></div><div class="pv" aria-live="polite"><div class="pvbox" id="pvbox"></div><div class="pvcap" id="pvcap"></div></div></div>
  </div>
 </div>
 
 <div class="demo">
  <span class="lbl">Shot description (what the user wrote)</span>
  <div class="desc">SCENE 2 &mdash; FUEL ALSO GETS 5%. {{character}} stands beside his motorcycle at a fuel dispenser and asks the other motorist if filling up also gets 5%.</div>
- <div class="sent" id="sent"><b>Shot type &middot; Not set</b><span class="tag">nothing added</span>
-  <pre>VMax adds no camera wording. Only your description is sent.</pre></div>
+ <div class="sent" id="sent"><b>Shot type &middot; Not set</b><span class="tag">nothing added</span><div class="row"><div class="th" hidden></div><pre>VMax adds no camera wording. Only your description is sent.</pre></div></div>
  <p class="hint">Tip: if your description already has its own CAMERA block, leave Shot type on Not set.</p>
 </div>
 
@@ -101,16 +105,80 @@ var GROUPS=[
  ["Fisheye","Fisheye lens with curved edges. Keep the subject centred so faces are not stretched."],
  ["Macro","Macro lens, very close to a small object, fine detail visible."],
  ["Selfie","Selfie view: front camera held at arm's length, the subject looks into the lens."]]]];
+
+var C={wall:'#eef0ff',floor:'#d5d9f2',skin:'#f0c4a0',shirt:'#4f46e5',shirt2:'#e0527b',pants:'#2b2f57',hair:'#2a2018',acc:'#f59e0b',ink:'#1f2340',line:'#9aa0c9',dark:'#12152e'};
+function S(inner,id){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"><defs><filter id="bl'+id+'"><feGaussianBlur stdDeviation="4"/></filter><filter id="bm'+id+'"><feGaussianBlur stdDeviation="2"/></filter><clipPath id="cp'+id+'"><rect width="200" height="200"/></clipPath></defs><g clip-path="url(#cp'+id+')">'+inner+'</g></svg>'}
+function wall(h,o){o=o||{};return '<rect width="200" height="200" fill="'+C.wall+'"/><rect y="'+h+'" width="200" height="'+(200-h)+'" fill="'+C.floor+'"/><circle cx="162" cy="'+(h-58)+'" r="16" fill="'+C.acc+'"/><text x="162" y="'+(h-53)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" font-family="system-ui">5%</text><rect x="14" y="'+(h-36)+'" width="52" height="36" rx="4" fill="#c9cdf0"/><rect x="134" y="'+(h-30)+'" width="46" height="30" rx="4" fill="#c9cdf0"/>'}
+function person(cx,b,s,o){o=o||{};var f=function(v){return +(v*s).toFixed(1)},sh=o.shirt||C.shirt,out='';
+ out+='<rect x="'+(cx-f(15))+'" y="'+(b-f(48))+'" width="'+f(13)+'" height="'+f(48)+'" fill="'+C.pants+'"/><rect x="'+(cx+f(2))+'" y="'+(b-f(48))+'" width="'+f(13)+'" height="'+f(48)+'" fill="'+C.pants+'"/>';
+ out+='<rect x="'+(cx-f(20))+'" y="'+(b-f(98))+'" width="'+f(40)+'" height="'+f(54)+'" rx="'+f(10)+'" fill="'+sh+'"/>';
+ if(!o.noArms){out+='<path d="M'+(cx-f(20))+' '+(b-f(90))+' L'+(cx-f(26))+' '+(b-f(54))+'" stroke="'+sh+'" stroke-width="'+f(8)+'" stroke-linecap="round"/>';
+  out+='<path d="M'+(cx+f(20))+' '+(b-f(90))+' L'+(cx+f(28))+' '+(b-f(70))+'" stroke="'+sh+'" stroke-width="'+f(8)+'" stroke-linecap="round"/><rect x="'+(cx+f(24))+'" y="'+(b-f(88))+'" width="'+f(10)+'" height="'+f(17)+'" rx="'+f(2)+'" fill="'+C.ink+'"/>'}
+ out+=head(cx,b-f(112),f(14));return out}
+function head(cx,cy,r,o){o=o||{};var out='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+C.skin+'"/><path d="M'+(cx-r)+' '+(cy-r*.1)+' A'+r+' '+r+' 0 0 1 '+(cx+r)+' '+(cy-r*.1)+' Q'+cx+' '+(cy-r*.75)+' '+(cx-r)+' '+(cy-r*.1)+'Z" fill="'+C.hair+'"/>';
+ if(!o.back){out+='<circle cx="'+(cx-r*.35)+'" cy="'+(cy+r*.1)+'" r="'+(r*.09)+'" fill="'+C.ink+'"/><circle cx="'+(cx+r*.35)+'" cy="'+(cy+r*.1)+'" r="'+(r*.09)+'" fill="'+C.ink+'"/><path d="M'+(cx-r*.3)+' '+(cy+r*.45)+' Q'+cx+' '+(cy+r*.7)+' '+(cx+r*.3)+' '+(cy+r*.45)+'" stroke="'+C.ink+'" stroke-width="'+Math.max(1,r*.06)+'" fill="none" stroke-linecap="round"/>'}
+ else out='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+C.hair+'"/>';return out}
+function cam(x,y,rot,c){c=c||C.ink;return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+')"><rect x="-9" y="-6" width="14" height="12" rx="2" fill="'+c+'"/><path d="M5 -3 L12 -7 L12 7 L5 3Z" fill="'+c+'"/></g>'}
+function arrow(x1,y1,x2,y2,c,w){c=c||C.acc;w=w||3;var a=Math.atan2(y2-y1,x2-x1),h=9;return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/><path d="M'+x2+' '+y2+' L'+(x2-h*Math.cos(a-.5))+' '+(y2-h*Math.sin(a-.5))+' M'+x2+' '+y2+' L'+(x2-h*Math.cos(a+.5))+' '+(y2-h*Math.sin(a+.5))+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/>'}
+function inset(cy,ty){return '<rect x="6" y="140" width="54" height="54" rx="8" fill="#fff" opacity=".92"/><circle cx="44" cy="156" r="5" fill="'+C.skin+'"/><path d="M44 161 V182 M44 168 L38 176 M44 168 L50 176 M44 182 L40 190 M44 182 L48 190" stroke="'+C.ink+'" stroke-width="2.2" stroke-linecap="round" fill="none"/>'+cam(15,cy,Math.atan2(ty-cy,29)*57.3)+'<path d="M26 '+cy+' L38 '+ty+'" stroke="'+C.acc+'" stroke-width="1.5" stroke-dasharray="3 2"/>'}
+function eyes(cx,cy,w,h){return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+w+'" ry="'+h+'" fill="#fff" stroke="'+C.ink+'" stroke-width="2"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(h*.8)+'" fill="#5b3a29"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(h*.4)+'" fill="'+C.dark+'"/><circle cx="'+(cx+h*.25)+'" cy="'+(cy-h*.25)+'" r="'+(h*.18)+'" fill="#fff"/>'}
+function bokeh(id){var o='',k=[[30,40,18],[75,25,12],[150,35,20],[180,90,14],[20,110,16],[165,150,18],[110,20,10],[40,165,14]];k.forEach(function(c,i){o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+(i%2?C.acc:'#8f94f0')+'" opacity=".65" filter="url(#bl'+id+')"/>'});return o}
+var SC={
+"Eye level":function(i){return wall(128)+person(100,182,1)+'<path d="M0 70 H200" stroke="'+C.acc+'" stroke-width="1.6" stroke-dasharray="5 4"/>'+inset(168,160)},
+"Low angle":function(i){return '<rect width="200" height="200" fill="'+C.wall+'"/><path d="M0 0 L200 0 L200 20 L0 20Z" fill="#dfe2fa"/><path d="M40 4 H80 M120 4 H160" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect y="188" width="200" height="12" fill="'+C.floor+'"/><g transform="translate(100 220) scale(1.55) translate(-100 -182)">'+person(100,182,1)+'</g>'+inset(184,164)},
+"High angle":function(i){return '<rect width="200" height="200" fill="'+C.floor+'"/><path d="M0 50 H200 M0 90 H200 M0 140 H200 M50 0 V200 M100 0 V200 M150 0 V200" stroke="#c4c9ea" stroke-width="2"/><rect width="200" height="42" fill="'+C.wall+'"/><g transform="translate(100 170) scale(.72) translate(-100 -182)">'+person(100,182,1)+'</g>'+inset(146,160)},
+"Overhead":function(i){return '<rect width="200" height="200" fill="'+C.floor+'"/><rect x="24" y="110" width="152" height="70" rx="6" fill="#c9a77a"/><rect x="78" y="124" width="28" height="44" rx="4" fill="'+C.ink+'"/><ellipse cx="100" cy="68" rx="46" ry="26" fill="'+C.shirt+'"/><path d="M62 70 L80 120 M138 70 L120 120" stroke="'+C.shirt+'" stroke-width="14" stroke-linecap="round"/><circle cx="82" cy="124" r="7" fill="'+C.skin+'"/><circle cx="118" cy="124" r="7" fill="'+C.skin+'"/><circle cx="100" cy="64" r="20" fill="'+C.hair+'"/>'},
+"Top-down":function(i){return '<rect width="200" height="200" fill="#c9a77a"/><path d="M0 40 H200 M0 80 H200 M0 120 H200 M0 160 H200" stroke="#b8956a" stroke-width="2"/><rect x="26" y="34" width="70" height="132" rx="10" fill="'+C.ink+'"/><rect x="32" y="42" width="58" height="116" rx="6" fill="#fff"/><rect x="38" y="56" width="46" height="18" rx="4" fill="'+C.acc+'"/><rect x="38" y="82" width="46" height="8" rx="3" fill="#d9dcf3"/><rect x="38" y="96" width="34" height="8" rx="3" fill="#d9dcf3"/><circle cx="148" cy="60" r="28" fill="#fff"/><circle cx="148" cy="60" r="21" fill="#6b3f26"/><circle cx="148" cy="60" r="8" fill="#a9724f" opacity=".7"/><rect x="118" y="116" width="58" height="52" rx="4" fill="#fff"/><path d="M126 130 H168 M126 142 H168 M126 154 H152" stroke="#c4c9ea" stroke-width="3"/>'},
+"Bird's-eye":function(i){var b='',cs=['#c9cdf0','#d9dcf3','#b9bef0','#e4e6fb'];for(var x=0;x<4;x++)for(var y=0;y<4;y++)b+='<rect x="'+(14+x*46)+'" y="'+(14+y*46)+'" width="34" height="34" rx="4" fill="'+cs[(x+y)%4]+'"/>';return '<rect width="200" height="200" fill="#e9ebf9"/><path d="M0 52 H200 M0 98 H200 M0 144 H200 M54 0 V200 M100 0 V200 M146 0 V200" stroke="#fff" stroke-width="8"/>'+b+'<circle cx="100" cy="98" r="9" fill="'+C.acc+'"/><circle cx="100" cy="98" r="16" fill="none" stroke="'+C.acc+'" stroke-width="2"/>'},
+"Aerial view":function(i){var o='<rect width="200" height="200" fill="#bfe0f5"/><rect y="64" width="200" height="136" fill="#c8dcb0"/><path d="M0 70 L200 64 V70 L0 76Z" fill="#7aa86a"/>';[[20,92,34,26],[66,98,30,22],[108,90,36,30],[154,96,30,24],[30,136,40,30],[84,142,34,28],[130,138,38,34]].forEach(function(r){o+='<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" fill="#e8e0d4"/><rect x="'+r[0]+'" y="'+(r[1]+r[3])+'" width="'+r[2]+'" height="5" fill="#bfb6a8"/><rect x="'+(r[0]+4)+'" y="'+(r[1]+4)+'" width="'+(r[2]-8)+'" height="'+(r[3]-8)+'" fill="#d4693f" opacity=".75"/>'});return o+'<path d="M0 178 L200 160" stroke="#8d93b5" stroke-width="12"/><path d="M0 178 L200 160" stroke="#fff" stroke-width="2" stroke-dasharray="8 8"/><circle cx="150" cy="30" r="14" fill="#fff" opacity=".8"/><circle cx="168" cy="34" r="11" fill="#fff" opacity=".8"/>'},
+"Drone view":function(i){return SC["Aerial view"](i)+'<path d="M16 54 Q80 70 120 112" stroke="'+C.acc+'" stroke-width="3" stroke-dasharray="6 5" fill="none"/>'+arrow(104,96,126,118,C.acc,3)+'<g transform="translate(34 48)"><circle cx="-12" cy="-8" r="6" fill="'+C.ink+'"/><circle cx="12" cy="-8" r="6" fill="'+C.ink+'"/><rect x="-9" y="-6" width="18" height="10" rx="4" fill="'+C.ink+'"/><path d="M-18 -8 H-6 M6 -8 H18" stroke="#fff" stroke-width="2"/></g>'},
+"Ground level":function(i){return '<rect width="200" height="200" fill="'+C.wall+'"/><rect y="104" width="200" height="96" fill="'+C.floor+'"/><path d="M100 104 L-40 200 M100 104 L20 200 M100 104 L100 200 M100 104 L180 200 M100 104 L240 200" stroke="#c4c9ea" stroke-width="2"/><path d="M0 130 H200 M0 160 H200" stroke="#c4c9ea" stroke-width="2"/><g transform="translate(100 108) scale(.5) translate(-100 -182)">'+person(100,182,1)+'</g><rect x="30" y="166" width="54" height="30" rx="14" fill="'+C.ink+'"/><rect x="116" y="166" width="54" height="30" rx="14" fill="'+C.ink+'"/>'+inset(192,170)},
+"Worm's-eye":function(i){return '<rect width="200" height="200" fill="'+C.wall+'"/><path d="M0 0 L70 70 M200 0 L130 70 M100 0 V60" stroke="#c4c9ea" stroke-width="3"/><rect x="72" y="10" width="56" height="12" rx="4" fill="#fff"/><path d="M52 200 L148 200 L124 118 L76 118Z" fill="'+C.pants+'"/><path d="M76 118 L124 118 L116 78 L84 78Z" fill="'+C.shirt+'"/><circle cx="100" cy="62" r="17" fill="'+C.skin+'"/><path d="M83 60 A17 17 0 0 1 117 60 Q100 46 83 60Z" fill="'+C.hair+'"/>'+inset(192,170)},
+"Dutch angle":function(i){return '<g transform="rotate(-16 100 100) translate(-26 -22) scale(1.28)">'+wall(128)+person(100,182,1)+'</g>'},
+"Side view":function(i){return wall(128)+'<rect x="82" y="134" width="14" height="48" fill="'+C.pants+'"/><rect x="100" y="134" width="14" height="48" fill="'+C.pants+'"/><rect x="82" y="84" width="34" height="54" rx="10" fill="'+C.shirt+'"/><path d="M110 92 L134 106" stroke="'+C.shirt+'" stroke-width="8" stroke-linecap="round"/><rect x="132" y="96" width="9" height="16" rx="2" fill="'+C.ink+'" transform="rotate(20 136 104)"/><circle cx="102" cy="68" r="15" fill="'+C.skin+'"/><path d="M87 66 A15 15 0 0 1 117 66 Q100 52 87 66Z" fill="'+C.hair+'"/><path d="M116 66 L124 72 L116 74Z" fill="'+C.skin+'"/><circle cx="109" cy="66" r="1.8" fill="'+C.ink+'"/>'},
+"Three-quarter view":function(i){return wall(128)+'<rect x="78" y="134" width="14" height="48" fill="'+C.pants+'"/><rect x="100" y="134" width="14" height="48" fill="'+C.pants+'"/><path d="M72 90 Q72 82 84 82 H122 Q130 82 130 92 V138 H72Z" fill="'+C.shirt+'"/><circle cx="104" cy="64" r="17" fill="'+C.skin+'"/><path d="M87 62 A17 17 0 0 1 121 62 Q104 46 87 62Z" fill="'+C.hair+'"/><circle cx="104" cy="66" r="1.9" fill="'+C.ink+'"/><circle cx="116" cy="66" r="1.9" fill="'+C.ink+'"/><path d="M108 74 Q113 77 118 73" stroke="'+C.ink+'" stroke-width="1.6" fill="none"/><path d="M111 66 L107 72 L111 72" stroke="#d9a07c" stroke-width="1.4" fill="none"/>'},
+"Over-the-shoulder":function(i){return wall(128)+'<g filter="url(#bm'+i+')"><path d="M-10 200 L-10 118 Q10 96 60 104 L88 130 L88 200Z" fill="'+C.shirt2+'"/><circle cx="26" cy="74" r="34" fill="'+C.hair+'"/></g>'+person(142,182,1.05,{noArms:true,shirt:C.shirt})},
+"Point of view (POV)":function(i){return '<rect width="200" height="200" fill="'+C.wall+'"/><rect y="104" width="200" height="96" fill="#c9cdf0"/><circle cx="162" cy="48" r="16" fill="'+C.acc+'"/><text x="162" y="53" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" font-family="system-ui">5%</text><rect x="20" y="64" width="64" height="40" rx="4" fill="#c9cdf0"/><g transform="rotate(-8 100 160)"><rect x="70" y="84" width="60" height="112" rx="10" fill="'+C.ink+'"/><rect x="75" y="92" width="50" height="96" rx="6" fill="#fff"/><rect x="80" y="104" width="40" height="18" rx="4" fill="'+C.acc+'"/></g><path d="M20 200 Q28 168 62 158 L74 176 Q50 184 44 200Z" fill="'+C.skin+'"/><path d="M180 200 Q172 168 138 158 L126 176 Q150 184 156 200Z" fill="'+C.skin+'"/><path d="M0 200 L24 176 L44 200Z M200 200 L176 176 L156 200Z" fill="'+C.shirt+'"/>'},
+"Wide angle":function(i){return wall(150)+'<rect x="10" y="60" width="180" height="6" fill="#b9bef0"/><rect x="10" y="96" width="180" height="6" fill="#b9bef0"/>'+person(100,186,.55)+'<path d="M6 20 V6 H20 M180 6 H194 V20 M194 180 V194 H180 M20 194 H6 V180" stroke="'+C.acc+'" stroke-width="3" fill="none"/>'},
+"Full body":function(i){return wall(132)+person(100,176,1.12)+'<path d="M50 30 H150 M50 188 H150" stroke="'+C.acc+'" stroke-width="2" stroke-dasharray="5 4"/>'},
+"Medium shot":function(i){return wall(100)+'<g transform="translate(100 276) scale(1.95) translate(-100 -182)">'+person(100,182,1)+'</g>'},
+"Medium close-up":function(i){return wall(70)+'<g transform="translate(100 372) scale(2.7) translate(-100 -182)">'+person(100,182,1)+'</g>'},
+"Close-up":function(i){return '<rect width="200" height="200" fill="'+C.wall+'"/><rect y="150" width="200" height="50" fill="'+C.shirt+'"/>'+head(100,92,66)},
+"Extreme close-up":function(i){return '<rect width="200" height="200" fill="'+C.skin+'"/><path d="M10 60 Q55 38 92 56 M108 56 Q145 38 190 60" stroke="'+C.hair+'" stroke-width="9" stroke-linecap="round" fill="none"/>'+eyes(52,100,40,24)+eyes(148,100,40,24)+'<path d="M96 100 Q100 150 90 160" stroke="#d9a07c" stroke-width="4" fill="none" stroke-linecap="round"/>'},
+"Portrait":function(i){return '<rect width="200" height="200" fill="#dcd8f5"/>'+bokeh(i)+'<path d="M30 200 Q30 150 100 146 Q170 150 170 200Z" fill="'+C.shirt+'"/>'+head(100,92,46)},
+"Two-shot":function(i){return wall(128)+person(66,182,.98)+person(136,182,.98,{shirt:C.shirt2})},
+"Tracking":function(i){var o='<rect width="200" height="200" fill="'+C.wall+'"/><rect y="132" width="200" height="68" fill="'+C.floor+'"/>';[[10,40,70],[40,64,100],[0,92,60],[20,116,90],[96,50,60]].forEach(function(l){o+='<path d="M'+l[0]+' '+l[1]+' H'+(l[0]+l[2])+'" stroke="#c4c9ea" stroke-width="4" stroke-linecap="round"/>'});o+='<g transform="translate(112 182) scale(1.05) translate(-100 -182)"><rect x="84" y="134" width="13" height="48" fill="'+C.pants+'" transform="rotate(12 90 134)"/><rect x="106" y="134" width="13" height="48" fill="'+C.pants+'" transform="rotate(-14 112 134)"/><rect x="80" y="84" width="40" height="54" rx="10" fill="'+C.shirt+'"/>'+head(100,70,14)+'</g>';return o+cam(26,160,0)+arrow(40,160,74,160,C.acc,3)}, 
+"Orbit":function(i){return wall(132)+person(100,176,.9)+'<ellipse cx="100" cy="112" rx="84" ry="46" fill="none" stroke="'+C.acc+'" stroke-width="3" stroke-dasharray="7 6"/>'+cam(22,126,200)+arrow(150,148,170,128,C.acc,3)},
+"Push-in":function(i){return wall(128)+person(100,182,1)+'<rect x="8" y="8" width="184" height="184" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><rect x="40" y="36" width="120" height="130" fill="none" stroke="'+C.acc+'" stroke-width="3"/>'+arrow(14,14,38,34,C.acc,3)+arrow(186,14,162,34,C.acc,3)+arrow(14,186,38,168,C.acc,3)+arrow(186,186,162,168,C.acc,3)},
+"Pull-out":function(i){return wall(150)+person(100,180,.6)+'<rect x="60" y="62" width="80" height="120" fill="none" stroke="#fff" stroke-width="3"/><rect x="8" y="8" width="184" height="184" fill="none" stroke="'+C.acc+'" stroke-width="3"/>'+arrow(62,64,34,38,C.acc,3)+arrow(138,64,166,38,C.acc,3)+arrow(62,180,34,166,C.acc,3)+arrow(138,180,166,166,C.acc,3)},
+"Pan":function(i){return wall(128)+person(100,182,1)+'<rect x="-30" y="30" width="110" height="140" fill="none" stroke="'+C.acc+'" stroke-width="2.5" stroke-dasharray="6 5" opacity=".8"/><rect x="120" y="30" width="110" height="140" fill="none" stroke="'+C.acc+'" stroke-width="2.5" stroke-dasharray="6 5" opacity=".8"/>'+arrow(70,22,26,22,C.acc,4)+arrow(130,22,174,22,C.acc,4)},
+"Tilt":function(i){return wall(128)+person(100,182,1)+'<rect x="30" y="-60" width="140" height="80" fill="none" stroke="'+C.acc+'" stroke-width="2.5" stroke-dasharray="6 5"/><rect x="30" y="190" width="140" height="80" fill="none" stroke="'+C.acc+'" stroke-width="2.5" stroke-dasharray="6 5"/>'+arrow(178,100,178,36,C.acc,4)+arrow(178,100,178,164,C.acc,4)},
+"Crane":function(i){return wall(150)+person(100,186,.7)+'<path d="M26 176 Q40 80 150 36" stroke="'+C.acc+'" stroke-width="3.5" stroke-dasharray="7 6" fill="none"/>'+arrow(130,46,152,36,C.acc,3.5)+cam(24,178,-70)+'<path d="M24 178 V196 M24 196 H8 M24 196 H40" stroke="'+C.ink+'" stroke-width="3" stroke-linecap="round"/>'},
+"Handheld":function(i){var p=person(100,182,1);return wall(128)+'<g opacity=".28" transform="translate(-4 3)">'+p+'</g><g opacity=".28" transform="translate(4 -3) rotate(1.5 100 100)">'+p+'</g>'+p+'<path d="M14 190 q6-6 12 0 t12 0 t12 0" stroke="'+C.acc+'" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+"Locked-off":function(i){return wall(128)+person(100,182,1)+'<path d="M10 28 V10 H28 M172 10 H190 V28 M190 172 V190 H172 M28 190 H10 V172" stroke="'+C.acc+'" stroke-width="4" fill="none"/><g transform="translate(160 150)"><path d="M0 0 L-14 40 M0 0 L14 40 M0 0 V40" stroke="'+C.ink+'" stroke-width="3" stroke-linecap="round"/><rect x="-12" y="-14" width="24" height="14" rx="3" fill="'+C.ink+'"/></g>'},
+"Cinematic":function(i){return wall(128)+person(100,182,1)+'<rect width="200" height="200" fill="#e08a3c" opacity=".16"/><rect width="200" height="34" fill="#000"/><rect y="166" width="200" height="34" fill="#000"/>'},
+"Shallow depth of field":function(i){return '<rect width="200" height="200" fill="#d9dcf5"/>'+bokeh(i)+'<rect y="140" width="200" height="60" fill="#c3c7ee" opacity=".7" filter="url(#bl'+i+')"/>'+person(100,182,1)},
+"Fisheye":function(i){return '<rect width="200" height="200" fill="#000"/><g clip-path="circle(98px at 100px 100px)"><circle cx="100" cy="100" r="98" fill="'+C.wall+'"/><path d="M0 140 Q100 108 200 140 V200 H0Z" fill="'+C.floor+'"/><path d="M10 40 Q100 80 190 40 M-4 100 Q100 70 204 100" stroke="#c4c9ea" stroke-width="3" fill="none"/><ellipse cx="100" cy="162" rx="30" ry="40" fill="'+C.shirt+'"/>'+head(100,100,32)+'<ellipse cx="86" cy="190" rx="10" ry="6" fill="'+C.pants+'"/><ellipse cx="114" cy="190" rx="10" ry="6" fill="'+C.pants+'"/></g><circle cx="100" cy="100" r="98" fill="none" stroke="#2a2f55" stroke-width="3"/>'},
+"Macro":function(i){return '<rect width="200" height="200" fill="#d9dcf5"/><circle cx="40" cy="30" r="26" fill="#8f94f0" opacity=".5" filter="url(#bl'+i+')"/><circle cx="170" cy="170" r="30" fill="'+C.acc+'" opacity=".4" filter="url(#bl'+i+')"/><circle cx="100" cy="100" r="78" fill="#e9b949"/><circle cx="100" cy="100" r="66" fill="none" stroke="#c2902a" stroke-width="4"/><circle cx="100" cy="100" r="58" fill="#f2cb62"/><text x="100" y="118" font-size="52" font-weight="800" text-anchor="middle" fill="#a5731b" font-family="system-ui">5%</text><path d="M44 70 Q60 40 96 34" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/>'},
+"Selfie":function(i){return '<rect width="200" height="200" fill="'+C.wall+'"/><circle cx="162" cy="140" r="16" fill="'+C.acc+'"/><path d="M40 200 Q40 156 100 152 Q160 156 160 200Z" fill="'+C.shirt+'"/><path d="M150 196 Q186 150 176 90" stroke="'+C.skin+'" stroke-width="14" stroke-linecap="round" fill="none"/><g transform="rotate(8 168 56)"><rect x="146" y="10" width="42" height="76" rx="8" fill="'+C.ink+'"/><circle cx="167" cy="19" r="3" fill="#6b7094"/></g>'+head(96,102,42)}
+};
+function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function art(name,id){var f=SC[name];return f?S(f(id),id):''}
+// A real picture wins when it exists: put it at angles/<slug>.jpg next to this file.
+function fill(box,name,id){box.innerHTML=art(name,id);var im=new Image();im.alt='';im.onload=function(){box.innerHTML='';box.appendChild(im)};im.src='angles/'+slug(name)+'.jpg'}
+
 var OLD={"Character (story)":"CHARACTER shot — the PERSON is the subject. Medium or medium-close framing on face and hands, shallow depth of field, the setting recognisable but softly out of focus. Screen content stays unreadable at this distance."};
 var SUFFIX=" Keep the people, place and product exactly as locked.";
 var trig=document.getElementById('trig'),menu=document.getElementById('menu'),ca=document.getElementById('ca'),fly=document.getElementById('fly'),sent=document.getElementById('sent'),cur='Not set';
 var html='';GROUPS.forEach(function(g){html+='<h4>'+g[0]+'</h4><div class="grid">'+g[1].map(function(a){return '<button class="ai" role="menuitemradio" data-a="'+a[0]+'" data-p="'+a[1].replace(/"/g,'&quot;')+'">'+a[0]+'</button>'}).join('')+'</div>'});
-fly.innerHTML=html;
+var flist=document.getElementById('flist'),pvbox=document.getElementById('pvbox'),pvcap=document.getElementById('pvcap'),PMAP={};GROUPS.forEach(function(g){g[1].forEach(function(a){PMAP[a[0]]=a[1]})});
+flist.innerHTML=html;
 function items(){return Array.prototype.slice.call(menu.querySelectorAll(':scope > .mi'))}
 function openMenu(f){menu.hidden=false;trig.setAttribute('aria-expanded','true');if(f){var s=menu.querySelector('.mi.sel')||items()[0];s.focus()}}
+function preview(n){var a=n||(cur.indexOf('Camera angle: ')===0?cur.slice(14):'Eye level');fill(pvbox,a,'p');pvcap.innerHTML='<b>'+a+'</b>'+PMAP[a].split('. ')[0].replace(/\.$/,'')+'.'}
 function closeFly(){fly.hidden=true;ca.setAttribute('aria-expanded','false')}
 function closeMenu(refocus){menu.hidden=true;closeFly();trig.setAttribute('aria-expanded','false');if(refocus)trig.focus()}
-function openFly(focus){fly.hidden=false;ca.setAttribute('aria-expanded','true');if(focus)fly.querySelector('.ai').focus()}
+function openFly(focus){fly.hidden=false;ca.setAttribute('aria-expanded','true');if(focus)fly.querySelector('.ai').focus();else preview(null)}
 function show(){
  menu.querySelectorAll(':scope > .mi[data-t]').forEach(function(b){var on=b.dataset.t===cur;b.classList.toggle('sel',on);b.querySelector('.tick').textContent=on?'✓':''});
  fly.querySelectorAll('.ai').forEach(function(b){b.classList.toggle('sel','Camera angle: '+b.dataset.a===cur)});
@@ -120,7 +188,7 @@ function show(){
 function setType(t,prompt){cur=t;show();
  var tag=t==='Not set'?'nothing added':'sent with the description · read-only';
  var p=t==='Not set'?'VMax adds no camera wording. Only your description is sent.':prompt;
- sent.innerHTML='<b>Shot type · '+t+'</b><span class="tag">'+tag+'</span><pre></pre>';sent.querySelector('pre').textContent=p}
+ sent.innerHTML='<b>Shot type · '+t+'</b><span class="tag">'+tag+'</span><div class="row"><div class="th" hidden></div><pre></pre></div>';sent.querySelector('pre').textContent=p;var th=sent.querySelector('.th');if(t.indexOf('Camera angle: ')===0){th.hidden=false;fill(th,t.slice(14),'s')}}
 trig.onclick=function(){menu.hidden?openMenu(false):closeMenu(false)};
 trig.onkeydown=function(e){if(e.key==='ArrowDown'||e.key==='Enter'||e.key===' '){e.preventDefault();openMenu(true)}};
 menu.querySelectorAll(':scope > .mi[data-t]').forEach(function(b){
@@ -128,7 +196,7 @@ menu.querySelectorAll(':scope > .mi[data-t]').forEach(function(b){
  b.onmouseenter=closeFly});
 ca.onmouseenter=function(){openFly(false)};
 ca.onclick=function(){fly.hidden?openFly(true):closeFly()};
-fly.querySelectorAll('.ai').forEach(function(b){b.onclick=function(){setType('Camera angle: '+b.dataset.a,'CAMERA ANGLE — '+b.dataset.a+': '+b.dataset.p+SUFFIX);closeMenu(true)}});
+fly.querySelectorAll('.ai').forEach(function(b){b.onmouseenter=b.onfocus=function(){preview(b.dataset.a)};b.onclick=function(){setType('Camera angle: '+b.dataset.a,'CAMERA ANGLE — '+b.dataset.a+': '+b.dataset.p+SUFFIX);closeMenu(true)}});
 document.getElementById('field').addEventListener('mouseleave',function(){if(!menu.hidden){/* keep open; click outside closes */}});
 document.addEventListener('click',function(e){if(!document.getElementById('field').contains(e.target))closeMenu(false)});
 menu.addEventListener('keydown',function(e){
@@ -136,10 +204,9 @@ menu.addEventListener('keydown',function(e){
  if(e.key==='Escape'){e.preventDefault();if(inFly){closeFly();ca.focus()}else closeMenu(true);return}
  if(inFly){var a=Array.prototype.slice.call(fly.querySelectorAll('.ai')),i=a.indexOf(document.activeElement);
   if(e.key==='ArrowLeft'){e.preventDefault();closeFly();ca.focus()}
-  else if(e.key==='ArrowDown'){e.preventDefault();a[Math.min(i+2<a.length&&a[i].parentNode===a[i+2].parentNode?i+2:i+1,a.length-1)].focus()}
+  else if(e.key==='ArrowDown'){e.preventDefault();a[Math.min(i+1,a.length-1)].focus()}
   else if(e.key==='ArrowUp'){e.preventDefault();a[Math.max(i-1,0)].focus()}
-  else if(e.key==='ArrowRight'){e.preventDefault();a[Math.min(i+1,a.length-1)].focus()}
-  return}
+    return}
  var m=items(),j=m.indexOf(document.activeElement);
  if(e.key==='ArrowDown'){e.preventDefault();m[Math.min(j+1,m.length-1)].focus()}
  else if(e.key==='ArrowUp'){e.preventDefault();m[Math.max(j-1,0)].focus()}
