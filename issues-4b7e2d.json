@@ -1,0 +1,1432 @@
+{
+ "name": "VMax issue tracker",
+ "updated": "Tue 8 Dec 2026",
+ "statuses": {
+  "solved": "Fixed",
+  "pending": "Not fixed",
+  "testing": "Pending test",
+  "unconfirmed": "Not confirmed",
+  "design": "In design"
+ },
+ "priority": {
+  "formula": "score = severity x reach + ease (max 30)",
+  "P1": "18+ fix before CTBU launch",
+  "P2": "13-17 first weeks after launch",
+  "P3": "9-12 backlog",
+  "P4": "8 or less later"
+ },
+ "note": "Image and file paths are relative to the tracker page.",
+ "issues": [
+  {
+   "id": "#1",
+   "status": "Not confirmed",
+   "priority": "P3",
+   "score": 11,
+   "severity": 2,
+   "reach": 4,
+   "ease": 3,
+   "mode": "Beginner",
+   "area": "Create",
+   "group": "Beginner mode",
+   "source": "Allo Bank tracker",
+   "title": "Too many entry points for uploading a reference film",
+   "note": "The \"From a Reference Film\" button under Beginner Mode does not respond, so users must scroll down to a separate upload section. Suggestion: make the button open an upload pop-up directly.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t1-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#2",
+   "status": "Not confirmed",
+   "priority": "P3",
+   "score": 12,
+   "severity": 3,
+   "reach": 3,
+   "ease": 3,
+   "mode": "Beginner",
+   "area": "Create",
+   "group": "Beginner mode",
+   "source": "Allo Bank tracker",
+   "title": "No character selection when using a reference template",
+   "note": "All library characters are added automatically. Suggestion: let users pick the characters before creating the project.",
+   "related": "The Beginner mode wizard in development has a product and actor step, which may cover this.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t2-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#3",
+   "status": "Not confirmed",
+   "priority": "P2",
+   "score": 14,
+   "severity": 4,
+   "reach": 3,
+   "ease": 2,
+   "mode": "Beginner",
+   "area": "Create",
+   "group": "Beginner mode",
+   "source": "Allo Bank tracker",
+   "title": "Error when creating a project directly from a reference video",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t3-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#4",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": 3,
+   "reach": 3,
+   "ease": 3,
+   "mode": null,
+   "area": "Create",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "After logging out and in, a new script shows the previous project’s videos",
+   "note": "A new script is not counted as a new project unless New project is clicked.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t4-1.jpg",
+    "assets/img/tracker/t4-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#5a",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": 3,
+   "reach": 4,
+   "ease": 4,
+   "mode": null,
+   "area": "Create",
+   "group": "Others",
+   "source": "Allo Bank tracker",
+   "title": "Price shown for images (Rp3,000) but not for video",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t5a-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#5b",
+   "status": "Not confirmed",
+   "priority": "P2",
+   "score": 16,
+   "severity": 4,
+   "reach": 3,
+   "ease": 4,
+   "mode": "Director",
+   "area": "Create › Scene Studio",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "Wrong project name, and no first-frame or video previews in any shot",
+   "note": "The tracker’s \"after\" screenshot shows previews and every shot reading \"Video ready\", but the item is not marked solved.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t5b-1.jpg",
+    "assets/img/tracker/t5b-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#5c",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": null,
+   "area": "Create",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "Missing campaign draft: could not pick up where we left",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t5c-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#6",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": null,
+   "area": "Library › Brands › Overlays",
+   "group": "Others",
+   "source": "Allo Bank tracker",
+   "title": "Overlay upload rejected for large files (\"200 MB max\")",
+   "note": "The same upload now goes through and transcodes.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t6-1.jpg",
+    "assets/img/tracker/t6-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#7",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": "Director",
+   "area": "Compose",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "ProRes 4444 alpha overlay rendered incorrectly",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t7-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#8",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": "Director",
+   "area": "Scene Studio settings",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "Saving a draft resets Source ratio, Quality tier, Source resolution and CRF to defaults",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t8-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#9",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": null,
+   "area": "Library › Brands › Transitions",
+   "group": "Others",
+   "source": "Allo Bank tracker",
+   "title": "No thumbnail previews for end tags (transitions)",
+   "note": "Fixed in a later build.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t9-1.jpg",
+    "assets/img/tracker/t9-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#10",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 16,
+   "severity": 3,
+   "reach": 5,
+   "ease": 1,
+   "mode": "Director",
+   "area": "AI Voice",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "AI Voice still sounds robotic",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t10-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#11",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": "Director",
+   "area": "Compose",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "Overlays could not be added in Compose, only end tags",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t11-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#12",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": 5,
+   "reach": 5,
+   "ease": 2,
+   "mode": "Director",
+   "area": "AI Voice",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "ElevenLabs voices now show, but the speech is babble that ignores the script",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t12-1.jpg",
+    "assets/img/tracker/t12-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#13",
+   "status": "Pending test",
+   "priority": "P2",
+   "score": 13,
+   "severity": 3,
+   "reach": 3,
+   "ease": 4,
+   "mode": "Director",
+   "area": "Scene Studio",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "Only the lead character is shown per shot, so a supporting character cannot be locked",
+   "note": "On Seedance 2.0 the supporting slot is unavailable; Seedance 2.5 is needed.",
+   "related": "See E5 and the Beginner mode wizard.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t13-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#14",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": "Director",
+   "area": "Scene Studio / Compose",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "No option to mute the sound of each generated shot video",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t14-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#15",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 14,
+   "severity": 3,
+   "reach": 4,
+   "ease": 2,
+   "mode": "Director",
+   "area": "Compose",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "Subtitle editing exists in a later build, but no control over cropping and no subtitle bar on the timeline",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t15-1.jpg",
+    "assets/img/tracker/t15-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#16",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": "Director",
+   "area": "Compose",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "Compose draft goes missing again, although the Scene Studio assets still exist",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t16-1.jpg",
+    "assets/img/tracker/t16-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#17",
+   "status": "Not confirmed",
+   "priority": "P2",
+   "score": 17,
+   "severity": 5,
+   "reach": 3,
+   "ease": 2,
+   "mode": "Director",
+   "area": "Scene Studio",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "Generated video missing",
+   "note": null,
+   "related": "See E2.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t17-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#18",
+   "status": "Not confirmed",
+   "priority": "P2",
+   "score": 14,
+   "severity": 4,
+   "reach": 3,
+   "ease": 2,
+   "mode": null,
+   "area": "Library",
+   "group": "Others",
+   "source": "Allo Bank tracker",
+   "title": "Uploaded promotion images missing",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t18-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#19",
+   "status": "Not confirmed",
+   "priority": "P4",
+   "score": 7,
+   "severity": 3,
+   "reach": 2,
+   "ease": 1,
+   "mode": "Director",
+   "area": "Scene Studio",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "Cannot show the app’s UX journey: {{product}} takes only one reference and it must be an image",
+   "note": "The flow needed is a sequence of app screens; today only one image can be locked.",
+   "related": "See E4 and F1.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t19-1.jpg",
+    "assets/img/tracker/t19-2.jpg",
+    "assets/img/tracker/t19-3.jpg",
+    "assets/img/tracker/t19-4.jpg",
+    "assets/img/tracker/t19-5.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#20",
+   "status": "Not confirmed",
+   "priority": "P4",
+   "score": 7,
+   "severity": 2,
+   "reach": 2,
+   "ease": 3,
+   "mode": null,
+   "area": null,
+   "group": "Others",
+   "source": "Allo Bank tracker",
+   "title": "Request and expectation (shown as images in the tracker)",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t20-1.jpg",
+    "assets/img/tracker/t20-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#21",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": 5,
+   "reach": 4,
+   "ease": 2,
+   "mode": "Director",
+   "area": "Scene Studio",
+   "group": "Director mode",
+   "source": "Allo Bank tracker",
+   "title": "Unable to generate video even with no Product or Campaign locked",
+   "note": null,
+   "related": "See E1.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t21-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "#22",
+   "status": "Not confirmed",
+   "priority": "P3",
+   "score": 10,
+   "severity": 2,
+   "reach": 4,
+   "ease": 2,
+   "mode": null,
+   "area": "Library / Create",
+   "group": "Others",
+   "source": "Allo Bank tracker",
+   "title": "Asset previews load slowly",
+   "note": "Suggestion: use lower-resolution preview renders so the page loads faster.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t22-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "E1",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": "Director",
+   "area": "Scene Studio",
+   "group": "Director mode",
+   "source": "Evaluation test",
+   "title": "\"AI exhausted\" (task_attempts_exhausted) and frequent video generation failures",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/eval-09.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "E2",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": "Director",
+   "area": "Compose",
+   "group": "Director mode",
+   "source": "Evaluation test",
+   "title": "Videos already generated for shots 2, 3 and 4 disappear; the user must go back to step 3 and regenerate",
+   "note": "Error: \"The video files for shot #2, 3, 4 are gone (possibly cleaned up).\"",
+   "related": "Related to #17.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/eval-10.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "E3",
+   "status": "Not fixed",
+   "priority": "P1",
+   "score": 20,
+   "severity": 4,
+   "reach": 4,
+   "ease": 4,
+   "mode": "Director",
+   "area": "Scene Studio",
+   "group": "Director mode",
+   "source": "Evaluation test",
+   "title": "Video model rejects an image with aspect ratio 4.00 (allowed 0.39 to 2.50)",
+   "note": "HTTP 400, InvalidParameter, on a character shot whose scene image was a tall promo collage. Suggested: wherever an upload field has limits on the picture, add a (!) icon next to the field title, for example next to Product (red box, second screenshot), so the user can hover it and see the allowed ratios and other limits before uploading. For example, the video model accepts a ratio between 0.39 and 2.50, and an image side over 6000 px is rejected (F2).",
+   "related": "Related to F2.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/eval-11.jpg",
+    "assets/img/tracker/e3-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "E4",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": 4,
+   "reach": 3,
+   "ease": 1,
+   "mode": "Director",
+   "area": "Scene Studio",
+   "group": "Director mode",
+   "source": "Evaluation test",
+   "title": "The Allo Bank orange UI changes colour in the generated video, although the generated image was correct",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/eval-12.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "E5",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": "Director",
+   "area": "Scene Studio",
+   "group": "Director mode",
+   "source": "Evaluation test",
+   "title": "Supporting character not available on Seedance 2.0 (\"switch to Seedance 2.5\")",
+   "note": null,
+   "related": "Same limit as #13.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [],
+   "files": []
+  },
+  {
+   "id": "F1",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": "Director",
+   "area": "Scene Studio",
+   "group": "Director mode",
+   "source": "Our production",
+   "title": "Small phone screens and fine print are repainted by the video model",
+   "note": "Real logos and promotion banners cannot be placed exactly. Workaround: add the real overlay in Compose.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [],
+   "files": []
+  },
+  {
+   "id": "F2",
+   "status": "Fixed",
+   "priority": null,
+   "score": null,
+   "severity": null,
+   "reach": null,
+   "ease": null,
+   "mode": "Director",
+   "area": "Scene Studio",
+   "group": "Director mode",
+   "source": "Our production",
+   "title": "Image side over 6000 px is rejected (HTTP 400)",
+   "note": "Workaround: resize to 1080x1920 or smaller before using it as a first frame or product lock.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [],
+   "files": []
+  },
+  {
+   "id": "F3",
+   "status": "Not fixed",
+   "priority": "P4",
+   "score": 7,
+   "severity": 2,
+   "reach": 2,
+   "ease": 3,
+   "mode": "Director",
+   "area": "Script › Shot type",
+   "group": "Director mode",
+   "source": "Our production",
+   "title": "No montage shot type, and no camera angle options in Shot type",
+   "note": "The Shot type list is Not set, Establishing, Character, UI close-up and CTA, so a montage has to be set as Not set. Add one more option, Camera angle. When the cursor hovers over it, the angle list opens to its right (try it in the mockup below; it shows only this control, not the whole page; hover over an angle to see its 1:1 preview). Picking an angle adds its prompt after the user’s description, read-only like the other types.",
+   "related": "Related to D9 and D10.",
+   "details": [
+    [
+     "Angles from the request:",
+     "Drone view, Aerial view, Top-down, Low angle, High angle, Side view, Close-up, Extreme close-up, Fisheye, Bird’s-eye, Overhead, Ground level, Eye level, Worm’s-eye, Wide angle, Medium shot, Full body, Tracking, Orbit, Push-in, Pull-out, Dutch angle, Cinematic, Portrait."
+    ],
+    [
+     "Added:",
+     "Three-quarter view, Over-the-shoulder, Point of view (POV), Medium close-up, Two-shot, Pan, Tilt, Crane, Handheld, Locked-off, Shallow depth of field, Macro, Selfie."
+    ],
+    [
+     "Grouped as:",
+     "Height and viewpoint, Framing and distance, Camera movement, Look and lens."
+    ],
+    [
+     "Hover preview:",
+     "Hovering over any angle shows a square 1:1 example of how that angle looks, with its name and a one-line description. The mockup uses simple drawn illustrations. To use real photos or generated images instead, put one 1:1 image per angle in assets/files/angles/ named after the angle, for example low-angle.jpg, and the mockup shows it automatically."
+    ],
+    [
+     "Prompt added:",
+     "Each angle has its own sentence, for example “CAMERA ANGLE — Low angle: Camera below the subject’s eye line, tilted up…”. All end with “Keep the people, place and product exactly as locked.” The full prompt for every angle is in the mockup (pick one to see it)."
+    ],
+    [
+     "Reminder:",
+     "Users who write their own CAMERA block should leave Shot type on Not set (see D9 and D10)."
+    ]
+   ],
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/f3-1.jpg"
+   ],
+   "files": [
+    {
+     "url": "assets/files/f3-shot-type-camera-angle.html",
+     "label": "Download the Shot type mockup (.html)"
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 12,
+   "severity": 3,
+   "reach": 3,
+   "ease": 3,
+   "mode": "Director",
+   "area": "Create › Scene Studio › shot card",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "The + button next to Product adds a picture with no description",
+   "note": "On a shot card, + (red box) lets a picture be added on the spot with no description or product profile. Suggested: + should attach the picture to an existing product in Library › Brands › Product (second screenshot), so it carries the context of what it is: name, category, summary, selling points and audience (third screenshot).",
+   "related": "See N11 (Product vs Screen UI naming).",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d1-1.jpg",
+    "assets/img/tracker/d1-2.jpg",
+    "assets/img/tracker/d1-3.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "D2",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 12,
+   "severity": 3,
+   "reach": 3,
+   "ease": 3,
+   "mode": "Director",
+   "area": "Create › Scene Studio › shot card",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "The + button next to Location adds a picture with no place to describe it",
+   "note": "Same problem as Product: + (red box) adds a location picture straight from the shot card with no description. Suggested: + should show the same fields as Library › Brands › Scenes (second screenshot), where Name and Description are shown as an optional field box, so the place can be described when needed.",
+   "related": "See N2 (Scenes vs Location naming).",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d2-1.jpg",
+    "assets/img/tracker/d2-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "D3",
+   "status": "Not fixed",
+   "priority": "P1",
+   "score": 19,
+   "severity": 4,
+   "reach": 4,
+   "ease": 3,
+   "mode": "Director",
+   "area": "Create › Scene Studio › shot card",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "The Lead character is locked on every shot, even shots where the protagonist should not appear",
+   "note": "The Lead field (red box) is filled with the character chosen in Create › Character on every shot card, for example \"Same: character001-male-pet-groomer\". In this shot the description itself says the protagonist is not visible, yet the lead is still sent. Suggested: remove the lock, so each shot can set Lead to None, even when a lead was chosen in the Character step.",
+   "related": "See N1 (Character naming, Lead and Supporting roles).",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d3-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "D4",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 15,
+   "severity": 3,
+   "reach": 4,
+   "ease": 3,
+   "mode": "Director",
+   "area": "Create › Scene Studio › project settings",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "Every shot gets the same duration; there is no way to set a duration per shot",
+   "note": "Seconds per shot (second screenshot) sits inside Change, next to \"16:9 · Auto shot length\" at the top right (first screenshot), and applies one value to all shots. Suggested: a toggle on Seconds per shot. Auto: the Seconds options collapse and the Shot duration field on every shot is greyed out. Manual: the Seconds options are disabled and the Shot duration field on every shot is enabled, with the same options as Seconds per shot today, so each shot can have its own duration. The current shot cards have no Shot duration field.",
+   "related": "Related: total duration and seconds per shot are set at Script step 1 (see the operations manual).",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d4-1.jpg",
+    "assets/img/tracker/d4-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "D5",
+   "status": "Not fixed",
+   "priority": "P1",
+   "score": 19,
+   "severity": 4,
+   "reach": 4,
+   "ease": 3,
+   "mode": "Director",
+   "area": "Create › Scene Studio › Confirm & next",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "Confirm & next stays disabled while any shot has no video, so a shot cannot be skipped",
+   "note": "Shot 13 has no video (red boxes) and the footer still says \"4 videos to go\", so Confirm & next (red box) is greyed out. Suggested: enable Confirm & next anyway. A shot without a video is left out of AI Voice, Compose and the final video, and the user can go back to Scene Studio at any time to generate it. This saves budget by letting users decide which shots are worth paying for.",
+   "related": "Related: D4 (per-shot duration) and D3 (Lead lock per shot), both about shot-level control.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d5-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "D6",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 16,
+   "severity": 3,
+   "reach": 4,
+   "ease": 4,
+   "mode": "Director",
+   "area": "My Videos / Create",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "Projects cannot be renamed, and the project name shows as \"Topic\" while creating",
+   "note": "Project names come from the script and cannot be changed in My Videos (Completed and In progress lists, red boxes in the first two screenshots). On the Create screen the name is shown as \"Topic …\" (third screenshot). Suggested: an Edit Project Name button in My Videos and on the Create screen, so the name can be set during video creation, to fit the team’s own creative naming convention. Show it as the project name, not as Topic.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d6-1.jpg",
+    "assets/img/tracker/d6-2.jpg",
+    "assets/img/tracker/d6-3.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "D7",
+   "status": "Not fixed",
+   "priority": "P4",
+   "score": 8,
+   "severity": 2,
+   "reach": 2,
+   "ease": 4,
+   "mode": "Director",
+   "area": "Compose › timeline",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "Once a transition is added between two shots, there is no + to add a second one",
+   "note": "In the timeline, the dashed Transition + box turns into the added transition (red box) and the + disappears. Suggested: keep a + button next to the added transition, because users may add more than one extra externally sourced clip between two shots.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d7-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "D8",
+   "status": "Not fixed",
+   "priority": "P1",
+   "score": 21,
+   "severity": 4,
+   "reach": 4,
+   "ease": 5,
+   "mode": "Director",
+   "area": "All pages › top bar",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "Add a sticky notice on every page: use the Omni model when a shot uses Product and Campaign",
+   "note": "Product and Campaign in Scene Studio currently do not work with other models. Suggested: a notice stuck to the very top of every VMax page (red band in the screenshot) that stays while scrolling and reads, for example: \"When a shot uses a Product and a Campaign in Scene Studio, set the Model in that shot to Omni. Product and Campaign do not work with other models yet.\"",
+   "related": "See N5 (Quality tier vs Model naming).",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d8-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "D9",
+   "status": "Not fixed",
+   "priority": "P1",
+   "score": 18,
+   "severity": 3,
+   "reach": 5,
+   "ease": 3,
+   "mode": "Director",
+   "area": "Scene Studio › right side",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "Add a Best Practices toggle at the right-hand side of Scene Studio",
+   "note": "A tab on the right edge of the Scene Studio page that users can expand or hide (red box in the screenshot). It shows how to get the most out of Scene Studio. Download the working UI mockup below (open the .html in any browser). Suggested content, based on the Thailand video prompts (Shots 1 to 14), which worked well. The template at the end is the structure of one shot description.",
+   "related": "Related to D3, D8 and D10.",
+   "details": [
+    [
+     "Same blocks, same order, every shot.",
+     "Start with a short title (for example SCENE 2 — FUEL ALSO GETS 5%), then the blocks in the template below. A fixed order keeps long scripts easy to read and easy to fix."
+    ],
+    [
+     "Lock people and place with the tokens.",
+     "Write {{character}} for the Lead, {{character2}} for the Supporting character, {{scene}} for the Location and {{product}} for the Product, and add “preserve face, hairstyle, body proportions, clothing and identity”. Pick the same items in the dropdowns, otherwise the token is sent as-is."
+    ],
+    [
+     "Describe the Location in words too.",
+     "Say what must stay (colours, counter, shelves, signage) and what must not appear (a luxury house, other brand names)."
+    ],
+    [
+     "Write the action in order.",
+     "Say who does what, step by step. For a shot with several beats, use time blocks such as 0–3 s, 3–6 s, 6–9 s."
+    ],
+    [
+     "Put the exact words in DIALOGUE.",
+     "Name the speaker on every line and add “Speak the exact dialogue. Do not paraphrase or add lines.”"
+    ],
+    [
+     "Give every speaker a voice direction and say it wins over the Copy tone.",
+     "For example: wife mildly concerned, husband relaxed, protagonist whispering. Add “Scene-specific delivery takes priority over the generic Copy tone setting.” If someone must stay silent, say so: “completely silent, no gasp, laugh or vocal reaction”."
+    ],
+    [
+     "Write the camera.",
+     "Shot size (medium two-shot, close-up), the movement (slow push-in, fast zoom) and who stays in frame."
+    ],
+    [
+     "Add Continuity.",
+     "“The protagonist must match {{character}} exactly”, and what must stay the same (outfit, props, seating, environment from {{scene}})."
+    ],
+    [
+     "End with NEGATIVE CONSTRAINTS.",
+     "List what must not appear: extra characters, wrong store branding, luxury look, subtitles, promotional graphics. Mention the brand (for example Allo Bank) only in the reveal shot and the end card, and say “no Allo Bank mention” in the others. Text on screen goes in Overlay text, not in the picture."
+    ],
+    [
+     "Shots with a Product or a Campaign: use the Omni model.",
+     "Set the shot’s Model to Omni (see D8). On a phone screen, write “Display {{product}} exactly on the phone screen, flat and front-facing, keep the original layout, do not invent text” and state the artwork ratio (for example 9:16)."
+    ],
+    [
+     "The Lead is not in every shot.",
+     "Until D3 is fixed the Lead is sent with every shot, so in a shot without the protagonist write “No {{character}}” and “The protagonist is not visible in this shot”."
+    ],
+    [
+     "You can ignore Shot type.",
+     "Leave it on Not set when your description has its own CAMERA and PERFORMANCE blocks. A chosen type (for example Character (story)) adds fixed camera wording to the description, such as medium-close framing on face and hands, and can override your own camera angle or story perspective. Choosing Not set keeps your wording as the only direction (see D10)."
+    ],
+    [
+     "Fix the first frame before the video.",
+     "Redo first frame costs Rp 874 and Redo video costs Rp 30.578 (prices on the buttons). Check the Scene image first, then make the video. History keeps earlier takes."
+    ]
+   ],
+   "promptTemplate": "SCENE N — SHORT NAME\n\nCHARACTER LOCK:\n{{character}} is the recurring protagonist. Preserve face, hairstyle, body proportions, clothing and identity.\n{{character2}} is [who, age, clothing].\n\nLOCATION:\nUse {{scene}} as the exact [place]. Preserve [details that must stay]. [What must not appear.]\n\nACTION:\n[What happens, in order. Time blocks for longer shots.]\n\nDIALOGUE:\n[Speaker]: \"[exact line]\"\n\nDIALOGUE AND VOICE DIRECTION — PRIORITY INSTRUCTION:\nThe platform Copy tone setting is \"[tone]\". Scene-specific delivery takes priority over it.\n[Speaker]: [how the line is said]. Speak the exact dialogue.\n[Silent character]: completely silent, no vocal reaction.\n\nCAMERA:\n[Shot size, movement, who stays in frame.]\n\nCONTINUITY:\nThe protagonist must match {{character}} exactly. [Same outfit, props, environment from {{scene}}.]\n\nNEGATIVE CONSTRAINTS:\nNo [extra characters], no [wrong branding], no subtitles, no promotional graphics.",
+   "images": [
+    "assets/img/tracker/d9-1.jpg"
+   ],
+   "files": [
+    {
+     "url": "assets/files/d9-best-practices-mockup.html",
+     "label": "Download the UI mockup (.html)"
+    }
+   ]
+  },
+  {
+   "id": "D10",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 17,
+   "severity": 3,
+   "reach": 4,
+   "ease": 5,
+   "mode": "Director",
+   "area": "Scene Studio › Shot type",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "Make “Not set” the default Shot type for every shot",
+   "note": "Shot type should start on Not set, so VMax adds no extra camera or story wording unless the user picks one. A chosen type adds fixed text to the description (Shot 5 shows Character (story) with “Sent with the description”), which can clash with the user’s own camera angle and story perspective.",
+   "related": "Related to D9.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d10-1.jpg",
+    "assets/img/tracker/d10-2.jpg",
+    "assets/img/tracker/d10-3.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "D11",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 15,
+   "severity": 3,
+   "reach": 4,
+   "ease": 3,
+   "mode": "Director",
+   "area": "Compose › Edit timeline",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "Drag-to-crop is needed at the start tip as well as the end tip of Video, Overlay and Subtitle bars",
+   "note": "On the Edit timeline, dragging the right tip shortens a Video shot or an Overlay today (green boxes). Users also need to crop from the start tip, and the Subtitle bar needs both tips (red boxes). Needed on all three rows, at both tips, so users can trim the beginning or the end of any clip, overlay or subtitle.",
+   "related": "Related to #15 (subtitle controls in Compose).",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d11-1.jpg",
+    "assets/img/tracker/d11-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "B1",
+   "status": "Pending test",
+   "priority": "P2",
+   "score": 16,
+   "severity": 4,
+   "reach": 3,
+   "ease": 4,
+   "mode": "Beginner",
+   "area": "Create",
+   "group": "Beginner mode",
+   "source": "Live review",
+   "title": "Beginner mode wizard is live: Templates, Products, Review",
+   "note": "Step 1 has multi-select templates with filters. With none ticked, every template takes part, so the batch size can grow without the user choosing it. Steps 2 and 3 (supporting actor, location, default campaign, price) are still to be reviewed.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/b-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "B2",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 15,
+   "severity": 4,
+   "reach": 3,
+   "ease": 3,
+   "mode": "Beginner",
+   "area": "Create › Progress",
+   "group": "Beginner mode",
+   "source": "Live review",
+   "title": "2 of 12 videos failed with \"Rewriting the copy failed; submit this one again\"",
+   "note": "The batch ended \"Finished with failures\" (10 done). There is no retry button on the failed cards; the user has to start another batch.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/b-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "B3",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 11,
+   "severity": 2,
+   "reach": 4,
+   "ease": 3,
+   "mode": "Beginner",
+   "area": "Create › Templates",
+   "group": "Beginner mode",
+   "source": "Live review",
+   "title": "Every template shows \"No sample\" and a placeholder, and two names are cut off the same way (VMAX-AlloBank-FakeScene00…)",
+   "note": "The result cards are also cut off, so the product and person cannot be told apart without opening each one.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/b-1.jpg",
+    "assets/img/tracker/b-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "B4",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 9,
+   "severity": 1,
+   "reach": 4,
+   "ease": 5,
+   "mode": "Beginner",
+   "area": "Create › Progress",
+   "group": "Beginner mode",
+   "source": "Live review",
+   "title": "Heading and text run together: \"ProgressAfter submitting, track progress and play videos here\"",
+   "note": null,
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/b-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "L1",
+   "status": "Not fixed",
+   "priority": "P1",
+   "score": 25,
+   "severity": 5,
+   "reach": 4,
+   "ease": 5,
+   "mode": null,
+   "area": "Library › Product › AI generate",
+   "group": "Others",
+   "source": "Live review",
+   "title": "\"AI generate\" fills the product form in Chinese instead of English",
+   "note": "After AI generate reads the product picture (an Indonesian travel insurance ad), Summary / title, Audience, Key selling points, Use cases and Profile text all come back in Chinese. Product terms is mixed: a Chinese label with Indonesian values. The form must be filled in English. The Indonesian words that appear on the picture (for example Pembatalan Perjalanan, Evakuasi Medis) can stay, but only as quoted product names inside English sentences. Because these fields feed the script and the video prompts, a Chinese form risks Chinese text in the finished videos.",
+   "related": "P1: this blocks every product set up with AI generate, so it should be fixed before the CTBU introduction. Suggested fix: add \"Write every field in English\" to the AI generate instruction, and re-run on this product to confirm.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/l1-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "N1",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 13,
+   "severity": 2,
+   "reach": 5,
+   "ease": 3,
+   "mode": null,
+   "area": "Create / Library",
+   "group": "Naming consistency",
+   "source": null,
+   "title": "A digital character has six names",
+   "note": "Avatar (Library tab), Actors (Brands tab), Character (Create step 2), Persona (Beginner table), Person (Beginner template swaps), People (Scene Studio heading). Lead and Supporting are roles on top of that. Suggested: Character everywhere, with Lead character and Supporting character as roles. Question: if Avatar and Actors are two levels (a shared pool and a brand’s own), keep one name and show the brand as a field.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t18-1.jpg",
+    "assets/img/tracker/t2-1.jpg",
+    "assets/img/tracker/b-1.jpg",
+    "assets/img/tracker/t13-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "N2",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 12,
+   "severity": 2,
+   "reach": 4,
+   "ease": 4,
+   "mode": null,
+   "area": "Library / Scene Studio",
+   "group": "Naming consistency",
+   "source": null,
+   "title": "A place is called Scenes, Location and {{scene}}",
+   "note": "Scenes (Library tab), Location (Scene Studio field and shot card), {{scene}} (template token). Suggested: Location for the asset, the field and the token, and rename the Library tab to Locations.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t18-1.jpg",
+    "assets/img/tracker/t13-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "N3",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 12,
+   "severity": 2,
+   "reach": 4,
+   "ease": 4,
+   "mode": null,
+   "area": "Scene Studio",
+   "group": "Naming consistency",
+   "source": null,
+   "title": "The generated picture is called both Scene image and First frame",
+   "note": "The shot card labels it Scene image, while the buttons say Redo first frame and Generate all first frames. Scene image also collides with the place meaning above. Suggested: First frame everywhere.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t13-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "N4",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 11,
+   "severity": 2,
+   "reach": 4,
+   "ease": 3,
+   "mode": null,
+   "area": "Create / Library",
+   "group": "Naming consistency",
+   "source": null,
+   "title": "Template is called Video templates, Template, reference template and reference film",
+   "note": "Library tab says Video templates, Beginner mode says Template, Create says From a reference film and reference template. Suggested: Template everywhere, and Reference film only for the upload action.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/b-1.jpg",
+    "assets/img/tracker/t20-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "N5",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 12,
+   "severity": 2,
+   "reach": 4,
+   "ease": 4,
+   "mode": null,
+   "area": "Scene Studio",
+   "group": "Naming consistency",
+   "source": null,
+   "title": "The video model is called Quality tier and Model",
+   "note": "Batch settings use Quality tier (the dropdown holds “Omni, up to 15s”), and each shot uses Model. Quality tier is not a quality level. Suggested: Model in both places.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t8-1.jpg",
+    "assets/img/tracker/t21-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "N6",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 9,
+   "severity": 2,
+   "reach": 3,
+   "ease": 3,
+   "mode": null,
+   "area": "Library / Scene Studio / Compose",
+   "group": "Naming consistency",
+   "source": null,
+   "title": "Promo banner and Overlay are mixed up: Campaign, Overlays, Overlay text and Promo banner",
+   "note": "Campaign is an image fed to the video model; it is meant to put a promo banner inside the video, usually replacing a standing banner or neon banner placeholder. An Overlay is a different thing: a .mov file placed on top of the video at the end, delivered in 3 ratios (16:9, 1:1, 9:16). Suggested: call the first one Promo banner and the second one Overlay, and never use Campaign or Overlay text for either.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t18-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "N7",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 12,
+   "severity": 2,
+   "reach": 4,
+   "ease": 4,
+   "mode": null,
+   "area": "Create",
+   "group": "Naming consistency",
+   "source": null,
+   "title": "The final action uses seven different verbs",
+   "note": "Start now, Pick products, Make one, Pick, Make the video, Create video, Generate. Suggested: Create for the final action.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t20-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "N8",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 11,
+   "severity": 2,
+   "reach": 4,
+   "ease": 3,
+   "mode": null,
+   "area": "My Videos / Scene Studio / Progress",
+   "group": "Naming consistency",
+   "source": null,
+   "title": "Status words differ by screen",
+   "note": "A shot says Not started, Video ready or Video failed. A batch says Done, In progress or Failed. My Videos says Finished, Done, Pending review and Published. Suggested: Not started, In progress, Ready, Failed and Published everywhere.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t20-1.jpg",
+    "assets/img/tracker/b-2.jpg",
+    "assets/img/tracker/t17-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "N9",
+   "status": "Not fixed",
+   "priority": "P4",
+   "score": 6,
+   "severity": 1,
+   "reach": 2,
+   "ease": 4,
+   "mode": null,
+   "area": "Library › Brands / Compose",
+   "group": "Naming consistency",
+   "source": null,
+   "title": "The Transitions tab holds the end tags, but Compose uses Transitions for clips between shots",
+   "note": "These are two different things. Suggested: rename the tab to Transitions and end tags, or split it into two tabs.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t11-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "N10",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 11,
+   "severity": 2,
+   "reach": 4,
+   "ease": 3,
+   "mode": null,
+   "area": "AI Voice",
+   "group": "Naming consistency",
+   "source": null,
+   "title": "Voice and Music are not kept apart, and the voice list shows Chinese labels in English",
+   "note": "Voice (spoken lines) and Music (background track) are different things but the app uses AI Voice, Voice-over, Change voice and Model audio loosely. The voice dropdown also shows labels such as “印尼语 - Gadis” while the app is set to English. Suggested: Voice and Music as two separate labels and settings, and labels in the app language.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t10-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "N11",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 10,
+   "severity": 2,
+   "reach": 3,
+   "ease": 4,
+   "mode": null,
+   "area": "Beginner mode",
+   "group": "Naming consistency",
+   "source": null,
+   "title": "The batch table has both Product and Product name columns, but these are screen UIs",
+   "note": "The product is usually a screen UI, for example a phone or laptop screen seen inside the video and used by the characters. Suggested: call it Screen UI, one column that shows the image and the name together.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/t2-1.jpg"
+   ],
+   "files": []
+  }
+ ]
+}
