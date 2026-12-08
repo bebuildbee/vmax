@@ -105,10 +105,10 @@
 .mk code.tk{font:600 11px ui-monospace,Menlo,monospace;background:#e8eaff;color:#3a43b8;border-radius:4px;padding:0 4px;white-space:nowrap}.mk .th code.tk{display:block;margin-bottom:2px;font-size:10px}.mk .ipx{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:#fff1c2;color:#7a5200;margin-left:6px}
 .mk .g2>*{min-width:0}.mk .th.sm{width:94px;height:74px}.mk .th.sm code.tk{font-size:9px;padding:0 2px}.mk .sl{margin-top:30px}
 .mk .tb td b{color:#2b2f4a}.mk .tb td{vertical-align:top}
-.find{margin-left:auto}.find input{font:600 13px Satoshi,system-ui,sans-serif;border:2px solid var(--navy);border-radius:99px;padding:.4em 1em;width:min(330px,60vw);color:var(--navy);background:#fff}.find input:focus{outline:3px solid var(--sun);outline-offset:1px}.nomatch{padding:2rem 0;color:#555;font-size:1.05rem}.nomatch[hidden]{display:none}
-@media(max-width:700px){.find{margin-left:0;width:100%}.find input{width:100%}}
+.findbox{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.findbox .find{margin-left:0}.dlall{font:700 13px Satoshi,system-ui,sans-serif;background:#4f46e5;color:#fff;border:0;border-radius:99px;padding:.45em 1.1em;cursor:pointer}.dlall:hover{background:#3b34c4}.dlall:focus-visible{outline:3px solid var(--sun);outline-offset:1px}.find{margin-left:auto}.find input{font:600 13px Satoshi,system-ui,sans-serif;border:2px solid var(--navy);border-radius:99px;padding:.4em 1em;width:min(330px,60vw);color:var(--navy);background:#fff}.find input:focus{outline:3px solid var(--sun);outline-offset:1px}.nomatch{padding:2rem 0;color:#555;font-size:1.05rem}.nomatch[hidden]{display:none}
+@media(max-width:700px){.findbox{margin-left:0;width:100%;align-items:stretch}.find{margin-left:0;width:100%}.find input{width:100%}}
 </style></head><body>
-<header class="mega" id="mega"><div class="row1"><h1>VMax issue tracker</h1><p class="meta">Last updated <b id="upd">Tue 8 Dec 2026</b> · Working page, not linked from the site · <span id="tot"></span></p></div><div class="row2"><div class="sum" id="chips" role="group" aria-label="Filter by status"></div><div class="sum" id="pchips" role="group" aria-label="Filter by priority"></div><label class="find"><input id="q" type="search" placeholder="Find by code or word: D1, N6, #9, Library" autocomplete="off" aria-label="Find an issue by code or word"></label></div></header>
+<header class="mega" id="mega"><div class="row1"><h1>VMax issue tracker</h1><p class="meta">Last updated <b id="upd">Tue 8 Dec 2026</b> · Working page, not linked from the site · <span id="tot"></span></p></div><div class="row2"><div class="sum" id="chips" role="group" aria-label="Filter by status"></div><div class="sum" id="pchips" role="group" aria-label="Filter by priority"></div><div class="findbox"><button id="dlall" class="dlall" type="button">↓ Download all issues (.csv)</button><label class="find"><input id="q" type="search" placeholder="Find by code or word: D1, N6, #9, Library" autocomplete="off" aria-label="Find an issue by code or word"></label></div></div></header>
 <nav class="side" id="side" aria-label="Sections"><h4>Sections</h4></nav>
 <main class="trk">
 <div id="out"></div>
@@ -209,6 +209,23 @@ var DATA=[
 function pscore(d){var x=SCORE[d.id];return(d.status==='solved'||!x)?null:x[0]*x[1]+x[2]}
 function ptier(d){var n=pscore(d);return n==null?'':n>=18?'P1':n>=13?'P2':n>=9?'P3':'P4'}
 var PTXT={P1:'Fix before the CTBU launch',P2:'Fix in the first weeks after launch',P3:'Backlog, plan next',P4:'Later'};
+ (function(){var b=document.getElementById('dlall');if(!b)return;
+  function T(x){return String(x==null?'':x).replace(/<[^>]*>/g,'').replace(/&amp;/g,'&')}
+  function C(x){x=T(x);return '"'+x.replace(/"/g,'""')+'"'}
+  function U(u){try{return new URL(u,location.href).href}catch(e){return u}}
+  b.addEventListener('click',function(){
+   var gn={};GROUPS.forEach(function(g){gn[g.k]=g.t});
+   var rows=[['ID','Status','Priority','Score','Mode','Area','Group','Source','Title','What is wrong / what we need','Related','Details','Prompt template','Screenshots','Files']];
+   DATA.forEach(function(d){var t=ptier(d),n=pscore(d);
+    rows.push([d.id,STATUS[d.status]||d.status,t?t+' ('+PTXT[t]+')':'',n==null?'':n,d.mode||'',d.area||'',gn[d.g]||d.g||'',d.src||'',d.title,d.note||'',d.rel||'',
+     (d.list||[]).map(function(x,i){return (i+1)+'. '+x[0]+' '+x[1]}).join('\n'),d.pre||'',
+     (d.img||[]).map(U).join('\n'),(d.dl||[]).map(function(x){return x[1]+': '+U(x[0])}).join('\n')])});
+   var csv='\ufeff'+rows.map(function(r){return r.map(C).join(',')}).join('\r\n');
+   var a=document.createElement('a'),dt=new Date(),m=dt.getMonth()+1,dd=dt.getDate();
+   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+   a.download='vmax-issue-tracker-'+dt.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd+'.csv';
+   document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)});
+ })();
 var out=document.getElementById('out'),chips=document.getElementById('chips'),cur='all',curP='all';
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  var html='';
