@@ -1179,6 +1179,127 @@
    "files": []
   },
   {
+   "id": "L2",
+   "status": "Not fixed",
+   "priority": "P1",
+   "score": 21,
+   "severity": 4,
+   "reach": 4,
+   "ease": 5,
+   "mode": null,
+   "area": "Library › Brands › New template",
+   "group": "Others",
+   "source": "Live review",
+   "title": "Reference films over 60 seconds fail at breakdown, and the New template dialog does not warn the user",
+   "note": "Both sample films in Create show \"Breakdown failed\" (attachment 1). The New template dialog (attachment 2) only says \"ideally under 60 seconds\" in small grey text under the drop zone, so the user finds out after the upload has failed, with no reason given. Needed: (1) a visible notice in the dialog that the limit is 60 seconds and what happens above it, (2) a check on the chosen file that shows its length and blocks Start breakdown when it is over 60 seconds, and (3) a reason on the failed card (\"the film is 1:32, the limit is 1:00\") instead of only \"Breakdown failed\". The mockup shows all three; use the buttons to try a 45 s and a 1 min 32 s film.",
+   "related": "Same limit applies to B5 (Beginner mode upload).",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/l2-1.jpg",
+    "assets/img/tracker/l2-2.jpg"
+   ],
+   "files": [
+    {
+     "url": "assets/files/l2-template-60s-notice-mockup.html",
+     "label": "Download the 60-second notice mockup (.html)"
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "status": "Not fixed",
+   "priority": "P1",
+   "score": 21,
+   "severity": 4,
+   "reach": 4,
+   "ease": 5,
+   "mode": "Beginner",
+   "area": "Create › From a reference film",
+   "group": "Beginner mode",
+   "source": "Live review",
+   "title": "The 60-second limit must also be shown when a film is uploaded through Beginner mode",
+   "note": "The Beginner mode card \"Upload a reference film\" and the From a reference film page have no mention of the 60-second limit, so users hit \"Breakdown failed\" there too. Add the same notice next to the Upload a reference film button, run the same length check when a file is chosen, and show the reason on the failed card. See the mockup, tab 2.",
+   "related": "Same fix as L2; build it once and use it in both places.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/l2-1.jpg"
+   ],
+   "files": [
+    {
+     "url": "assets/files/l2-template-60s-notice-mockup.html",
+     "label": "Download the 60-second notice mockup (.html)"
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 14,
+   "severity": 4,
+   "reach": 3,
+   "ease": 2,
+   "mode": null,
+   "area": "Library › Brands › Campaigns › New campaign",
+   "group": "Others",
+   "source": "Live review",
+   "title": "Campaign poster parsing runs for a very long time and never finishes",
+   "note": "In New campaign, the description box stays on \"Reading this poster…\" and the description is never filled in (attachment 3). The poster is a normal Mega Travel Care ad. The user cannot tell whether to wait, retry or type the description. Needed: a time limit with a clear failure message and a Try again button, and the option to type the description by hand while it reads.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/l3-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "B6",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 15,
+   "severity": 3,
+   "reach": 4,
+   "ease": 3,
+   "mode": "Beginner",
+   "area": "Create › Products",
+   "group": "Beginner mode",
+   "source": "Live review",
+   "title": "A product with no brand cannot be assigned a brand in Beginner mode",
+   "note": "Under Products, Mega Travel Care sits in \"No brand yet — assign one to select\" (attachment 4), even though the user made it through Brands › Products and may simply have forgotten to assign the brand. Add an \"Assign brand\" control on that product (a dropdown of the user’s brands) so it can be fixed in the wizard without leaving it, and the product then moves under its brand.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/b6-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "B7",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 15,
+   "severity": 3,
+   "reach": 4,
+   "ease": 3,
+   "mode": "Beginner",
+   "area": "Create › Location",
+   "group": "Beginner mode",
+   "source": "Live review",
+   "title": "Scene descriptions written in Brands › Scenes do not appear in Beginner mode, and there is no way to generate them there",
+   "note": "Most locations show \"No description yet — picking…\" (attachment 5). Two parts: (1) descriptions the user already added in Brands › Scenes should show here; if they do not, that is a bug to fix. (2) For scenes that have no description, add a Generate description button (AI, from the picture) next to the location, with the result editable and saved back to Brands › Scenes, so the user does not have to leave Beginner mode.",
+   "related": "The AI generate button on a product does the same kind of job (see L1: it must write in English).",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/b7-1.jpg"
+   ],
+   "files": []
+  },
+  {
    "id": "N1",
    "status": "Not fixed",
    "priority": "P2",

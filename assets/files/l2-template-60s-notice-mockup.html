@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 / B5 mockup: 60-second limit notice when uploading a reference video</title>
+<style>
+:root{--ink:#1f2340;--mut:#6b7094;--line:#e3e5f2;--pri:#4f46e5;--soft:#eef0ff;--bg:#f4f5fb;--red:#dc2626;--amb:#b45309;--ambbg:#fff7e6;--ambline:#f5c36b;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.notice{background:var(--red);color:#fff;padding:8px 16px;font-weight:600;text-align:center}.notice small{font-weight:400;opacity:.9;margin-left:6px}
+.tabs{display:flex;gap:6px;padding:12px 16px 0;flex-wrap:wrap}.tabs button{font:600 13px system-ui;border:1px solid var(--line);background:#fff;border-radius:99px;padding:.45em 1em;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.legend{padding:8px 16px;color:var(--mut);font-size:12.5px}.legend b.n{color:var(--pri);border:1.5px dashed var(--pri);border-radius:4px;padding:0 5px;font-size:11px}
+.stage{padding:8px 16px 24px}.screen[hidden]{display:none}
+.dim{background:#6b708c;border-radius:12px;padding:28px 12px;display:flex;justify-content:center}
+.dlg{background:#fff;border-radius:14px;width:min(470px,100%);padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.dlg h3{margin:0 0 12px;font-size:15px}.seg{display:inline-flex;background:#f0f1f8;border-radius:8px;padding:3px;margin-bottom:12px}.seg span{padding:.35em 1em;font-size:12.5px;border-radius:6px}.seg .on{background:#fff;color:var(--pri);font-weight:600}
+.drop{border:1.5px dashed #c9cce6;border-radius:10px;padding:18px 10px;text-align:center;background:#fafaff}.drop b{display:block;font-size:13.5px}.drop small{color:var(--mut);font-size:11.5px}
+.new{border:2px dashed var(--pri);border-radius:10px;padding:2px;margin-top:10px}.new:before{content:"NEW";display:inline-block;background:var(--pri);color:#fff;font:700 10px system-ui;border-radius:4px;padding:1px 6px;margin:4px 6px}
+.warn{background:var(--ambbg);border:1px solid var(--ambline);color:#6b4204;border-radius:8px;padding:9px 11px;margin:4px;font-size:12.5px;display:flex;gap:9px}.warn svg{flex:none;margin-top:1px}.warn b{display:block;font-size:13px;color:var(--amb)}
+.sim{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px;align-items:center}.sim small{color:var(--mut);font-size:11.5px}
+.sim button{font:600 12px system-ui;border:1px solid var(--line);background:#fff;border-radius:7px;padding:.35em .8em;cursor:pointer}
+.file{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:13px}.file .ic{width:34px;height:34px;border-radius:7px;background:var(--soft);display:grid;place-items:center;color:var(--pri)}
+.file em{font-style:normal;color:var(--mut);font-size:12px;display:block}.file.bad{border-color:#f3b4b4;background:#fff5f5}.file.good{border-color:#a7dcb8;background:#f3fbf5}
+.msg{font-size:12.5px;margin-top:6px}.msg.bad{color:var(--red);font-weight:600}.msg.good{color:var(--ok);font-weight:600}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 4px}.inp{border:1px solid var(--line);border-radius:8px;height:34px;background:#fafaff}
+.foot{display:flex;gap:10px;align-items:center;margin-top:14px}.foot p{flex:1;margin:0;color:var(--mut);font-size:11.5px}
+.btn{font:600 13px system-ui;border:1px solid var(--line);background:#fff;border-radius:8px;padding:.6em 1.1em}.btn.p{background:var(--pri);color:#fff;border-color:var(--pri)}.btn[disabled]{background:#e9eaf5;color:#9a9dbd;border-color:#e9eaf5}
+.page{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}.page h2{margin:0 0 4px;font-size:18px}.page p{margin:0;color:var(--mut)}
+.row{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.up{background:var(--pri);color:#fff;border:0;border-radius:9px;padding:.7em 1.2em;font:700 13px system-ui;cursor:pointer}
+.cards{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}.card{width:230px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.card .th{height:92px;background:#eceef8;display:grid;place-items:center;color:var(--pri)}
+.card .bd{padding:10px 12px;font-size:13px}.card .bd .r{display:flex;justify-content:space-between}.card .bd .r a{color:var(--pri);font-size:12px}.fail{color:var(--red);font-size:12px;margin:6px 0}.card .vs{display:inline-block;background:#eceef8;border-radius:6px;padding:.3em .8em;font-size:12px}
+.sidenote{margin-top:14px;padding:11px 13px;border-left:4px solid var(--pri);background:#fff;border-radius:6px;font-size:13px}
+</style></head><body>
+<div class="notice">MOCKUP, not the real app<small>Shows only the 60-second notice and check. Everything else on these screens is as it is today.</small></div>
+<div class="tabs" role="tablist">
+ <button role="tab" aria-selected="true" data-t="s1">1 · Library › Brands › New template</button>
+ <button role="tab" aria-selected="false" data-t="s2">2 · Beginner mode › Upload a reference film</button>
+ <button role="tab" aria-selected="false" data-t="s3">3 · A failed card, with the reason</button>
+</div>
+<div class="legend"><b class="n">NEW</b> dashed purple = what we are asking for. Use the grey buttons to try a 45-second and a 1 min 32 s film.</div>
+<div class="stage">
+
+<section class="screen" id="s1"><div class="dim"><div class="dlg">
+ <h3>New template</h3>
+ <div class="seg"><span class="on">Reference video</span><span>Text</span></div>
+ <div class="drop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><b>Click to pick a reference video, or drop it here</b><small>MP4 / MOV / WebM · 60 seconds maximum</small></div>
+ <div class="new"><div class="warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Maximum 60 seconds</b>A film longer than 60 seconds cannot be broken down and ends as "Breakdown failed". Trim it first, then upload.</div></div></div>
+ <div class="sim" data-for="s1"><small>Try:</small><button data-d="45">Pick a 45 s film</button><button data-d="92">Pick a 1 min 32 s film</button></div>
+ <div class="fileslot"></div>
+ <label>Name (optional; the file name is used if left empty)</label><div class="inp"></div>
+ <label>What is this film selling (optional)</label><div class="inp"></div>
+ <div class="foot"><p>The breakdown fee depends on the film's length: about Rp 1.009 per minute, charged only when it is done</p><span class="btn">Cancel</span><button class="btn p go" disabled>Start breakdown</button></div>
+</div></div></section>
+
+<section class="screen" id="s2" hidden><div class="page">
+ <div class="row"><div><h2>From a reference film</h2><p>Upload a film you like and we break it into a shot-by-shot template; swap in your own person and product, and you have a new film.</p></div><button class="up" type="button">Upload a reference film</button></div>
+ <div class="new" style="margin-top:12px"><div class="warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Maximum 60 seconds</b>A film longer than 60 seconds cannot be broken down and ends as "Breakdown failed". Trim it first, then upload. The same limit applies to Library › Brands › New template.</div></div></div>
+ <div class="sim" data-for="s2"><small>Try:</small><button data-d="45">Pick a 45 s film</button><button data-d="92">Pick a 1 min 32 s film</button></div>
+ <div class="fileslot" style="max-width:470px"></div>
+ <div style="margin-top:10px"><button class="btn p go" disabled>Start breakdown</button></div>
+</div></section>
+
+<section class="screen" id="s3" hidden><div class="page">
+ <h2>From a reference film</h2><p>Your uploaded films</p>
+ <div class="cards">
+  <div class="card"><div class="th">▦</div><div class="bd"><div class="r"><b>SampleVideo-002</b><a>Manage</a></div>
+   <div class="new" style="margin:6px 0"><div class="fail" style="margin:4px">Breakdown failed: the film is 1:32 and the limit is 1:00. Trim it and upload again.</div></div>
+   <span class="vs">Upload again</span></div></div>
+  <div class="card"><div class="th">▦</div><div class="bd"><div class="r"><b>SampleVideo-001</b><a>Manage</a></div>
+   <div class="fail" style="margin:12px 0 14px">Breakdown failed</div><span class="vs">View shots</span></div></div>
+ </div>
+ <div class="sidenote"><b>Left card:</b> what we want. <b>Right card:</b> what it says today, with no reason. Any other failure should also say why (unsupported file, network, and so on), not only "Breakdown failed".</div>
+</div></section>
+</div>
+<script>
+(function(){
+ var ts=[].slice.call(document.querySelectorAll('.tabs button'));
+ ts.forEach(function(b){b.addEventListener('click',function(){ts.forEach(function(x){x.setAttribute('aria-selected',x===b)});
+  ['s1','s2','s3'].forEach(function(id){document.getElementById(id).hidden=(id!==b.dataset.t)})})});
+ function mm(s){return Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60)}
+ [].slice.call(document.querySelectorAll('.sim')).forEach(function(box){
+  var sec=document.getElementById(box.dataset.for),slot=sec.querySelector('.fileslot'),go=sec.querySelector('.go');
+  box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=+b.dataset.d,bad=d>60;
+   slot.innerHTML='<div class="file '+(bad?'bad':'good')+'"><div class="ic">▶</div><div><b>'+(bad?'Interview_cut_long.mp4':'Cafe_scene_short.mp4')+'</b><em>'+mm(d)+' · '+(bad?'38':'21')+' MB</em></div></div>'+
+    '<div class="msg '+(bad?'bad':'good')+'">'+(bad?'This film is '+mm(d)+'. The limit is 1:00, so it cannot be broken down. Trim it to 60 seconds or less and choose it again.':'Length is fine ('+mm(d)+'). You can start the breakdown.')+'</div>';
+   go.disabled=bad})});
+})();
+</script></body></html>
