@@ -18,3 +18,11 @@ const out={name:'VMax issue tracker',updated:upd,statuses:ctx.STATUS,
    title:d.title,note:d.note||null,related:d.rel||null,details:d.list||null,promptTemplate:d.pre||null,images:d.img||[],files:(d.dl||[]).map(f=>({url:f[0],label:f[1]}))}})};
 fs.writeFileSync('issues-4b7e2d.json',JSON.stringify(out,null,1));
 console.log(out.issues.length+' issues written');
+
+// Slim files for AI readers with a ~20,000 character read limit
+const open=out.issues.filter(i=>i.status!=='Fixed');
+const rank=i=>({P1:1,P2:2,P3:3,P4:4}[i.priority]||5);
+fs.writeFileSync('issues-index.json',JSON.stringify({updated:upd,note:'Slim index of all issues. Full text is in issues-4b7e2d.json, P1/P2 detail in issues-p1.json and issues-p2.json.',
+ issues:out.issues.map(i=>({id:i.id,status:i.status,priority:i.priority,score:i.score,area:i.area,title:i.title,source:i.source}))}));
+['P1','P2'].forEach(p=>fs.writeFileSync('issues-'+p.toLowerCase()+'.json',JSON.stringify({updated:upd,priority:p,note:'Open '+p+' issues, notes included, no image paths.',
+ issues:open.filter(i=>i.priority===p).map(i=>({id:i.id,status:i.status,score:i.score,mode:i.mode,area:i.area,source:i.source,title:i.title,note:i.note,related:i.related,details:i.details}))})));
