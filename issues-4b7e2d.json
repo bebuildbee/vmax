@@ -1,6 +1,6 @@
 {
  "name": "VMax issue tracker",
- "updated": "Tue 8 Dec 2026",
+ "updated": "Wed 9 Dec 2026",
  "statuses": {
   "solved": "Fixed",
   "pending": "Not fixed",
@@ -1296,6 +1296,73 @@
    "promptTemplate": null,
    "images": [
     "assets/img/tracker/b7-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "B8",
+   "status": "Not fixed",
+   "priority": "P1",
+   "score": 20,
+   "severity": 4,
+   "reach": 4,
+   "ease": 4,
+   "mode": "Beginner",
+   "area": "Create › Avatar",
+   "group": "Beginner mode",
+   "source": "Live review",
+   "title": "Avatar is greyed out in Beginner mode (\"No fit with the picked products\") after running AI draft in Brands › Avatar",
+   "note": "In Brands › Avatar, AI draft filled the Style notes (attachment 1), including \"Best for which products\" = \"Artisanal tea, lifestyle\". In Beginner mode the avatar then cannot be chosen: it is greyed out with \"No fit with the picked products\" (attachment 2), because the picked products are Mega Travel Care and Asuransi Rumahku. The field’s own hint says an empty value fits any product, so the AI draft is what made this avatar unusable. Needed: (1) AI draft should leave \"Best for which products\" empty unless the user types it, (2) a greyed-out avatar should say why and link to the field to change, and (3) let the user pick it anyway, with a warning.",
+   "related": "Likely cause is the AI draft filling Best for which products; to be confirmed by Freud.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/b8-1.jpg",
+    "assets/img/tracker/b8-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "B9",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 15,
+   "severity": 3,
+   "reach": 4,
+   "ease": 3,
+   "mode": "Beginner",
+   "area": "Create › Location",
+   "group": "Beginner mode",
+   "source": "Live review",
+   "title": "The scene location is not locked in Beginner mode",
+   "note": "Reported: when a video is made in Beginner mode, the scene location is not locked, so the finished video does not stay in the place the user chose. Location is marked \"optional\" (attachment) and nothing tells the user whether the template’s own place is kept or replaced. Needed: once a location is picked it is held for every shot of the video, and when none is picked the screen says the template’s original place will be used.",
+   "related": "Compare with Director mode, where the location is a fixed reference for each shot.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/b8-2.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "B10",
+   "status": "Not fixed",
+   "priority": "P3",
+   "score": 11,
+   "severity": 3,
+   "reach": 3,
+   "ease": 2,
+   "mode": "Beginner",
+   "area": "Create › Templates › Preview",
+   "group": "Beginner mode",
+   "source": "Live review",
+   "title": "No Dialogue option for a template in Beginner mode",
+   "note": "The template preview lists what the template swaps (Product, Person, Brand, Music) and the shot by shot description, but nothing about dialogue (attachment). The user cannot see what is said in the template, keep it, change it or turn it off. Needed: a Dialogue line in \"What this template swaps\" with three choices: keep the template’s dialogue, write my own (per shot), or no dialogue.",
+   "related": null,
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/b10-1.jpg"
    ],
    "files": []
   },
