@@ -1165,10 +1165,10 @@
   },
   {
    "id": "L1",
-   "status": "Not fixed",
-   "priority": "P1",
+   "status": "Fixed",
+   "priority": null,
    "manualPriority": false,
-   "score": 25,
+   "score": null,
    "severity": 5,
    "reach": 4,
    "ease": 5,
