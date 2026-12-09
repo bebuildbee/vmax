@@ -1367,6 +1367,28 @@
    "files": []
   },
   {
+   "id": "L4",
+   "status": "Not fixed",
+   "priority": "P2",
+   "score": 13,
+   "severity": 3,
+   "reach": 3,
+   "ease": 4,
+   "mode": null,
+   "area": "Library › Brands › Avatar › New avatar › Style notes",
+   "group": "Others",
+   "source": "Live review",
+   "title": "AI draft in Style notes fails on a new avatar that has not been saved in Basics",
+   "note": "On a new avatar, opening Style notes and clicking AI draft shows \"This asset is gone — refresh the page\" and fills nothing (attachment). AI draft reads the portrait and the Basics fields, but a new avatar has not been saved yet, so there is no asset for it to read. Proposed fix: the Style notes tab stays greyed out until the required Basics fields are complete and saved. Hovering over the greyed-out tab shows a pop-up listing exactly what is missing in Basics (for example name, gender, country, portrait). A mockup is not needed for this one.",
+   "related": "Related: B8 (what AI draft writes into Best for which products).",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/l4-1.jpg"
+   ],
+   "files": []
+  },
+  {
    "id": "N1",
    "status": "Not fixed",
    "priority": "P2",
