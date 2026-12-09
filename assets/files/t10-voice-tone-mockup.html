@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#10 mockup: AI Voice with tone direction</title>
+<style>
+:root{--ink:#1f2340;--mut:#6b7094;--line:#e3e5f2;--pri:#4f46e5;--soft:#eef0ff;--bg:#f4f5fb;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.notice{background:var(--red);color:#fff;padding:8px 16px;font-weight:600;text-align:center}.notice small{font-weight:400;opacity:.9;margin-left:6px}
+.wrap{max-width:1050px;margin:0 auto;padding:14px 16px 40px}
+h1{font-size:20px;margin:6px 0 2px}.crumb{color:var(--mut);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:15px}
+label.l{display:block;font-size:12px;color:var(--mut);font-weight:600;margin:10px 0 4px}
+select,textarea{width:100%;font:13px/1.45 system-ui;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:600 12.5px system-ui;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:.5em .9em;cursor:pointer}.btn.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.new{position:relative;border:2px dashed var(--pri);border-radius:10px;padding:12px;margin:12px 0;background:#fafaff}
+.new:before{content:"NEW";position:absolute;top:-9px;left:10px;background:var(--pri);color:#fff;font:700 10px system-ui;border-radius:4px;padding:1px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chip{font:600 12px system-ui;border:1px solid #c9ccf0;background:#fff;border-radius:99px;padding:.3em .8em;cursor:pointer;color:var(--ink)}.chip[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chip.t{border-style:dashed;color:var(--pri)}
+.sl{display:flex;align-items:center;gap:10px}.sl input{flex:1}.sl output{min-width:56px;font-weight:700;text-align:right}
+.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:2px}
+.hint{font-size:12px;color:var(--mut);margin:4px 0 0}
+.line{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:#fff}.line b{font-size:12px;color:var(--mut)}
+.sent{background:#0f1430;color:#dfe3ff;border-radius:10px;padding:10px 12px;font:12px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.sent i{font-style:normal;color:#ffd166}.sent u{text-decoration:none;color:#8ee6b0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f2340;color:#fff;border-radius:10px;padding:9px 14px;font-size:13px;display:none;z-index:9}.toast.on{display:block}
+.why li{margin:4px 0;color:#3a3f63}
+</style></head><body>
+<div class="notice">MOCKUP, not the real app<small>Shows only the new tone controls on the AI Voice step. Try the presets, chips and sliders.</small></div>
+<div class="wrap">
+ <h1>AI Voice</h1><div class="crumb">Script › Character › Scene Studio › <b>AI Voice</b> › Compose</div>
+ <div class="grid"><div>
+  <div class="card"><h2>Voice</h2>
+   <div class="row"><div><label class="l" for="v">Voice</label><select id="v"><option>Gadis · Indonesian, female</option><option>Marcus · English, male</option></select></div>
+   <div><label class="l" for="m">Model</label><select id="m"><option value="3">Expressive (reads tone and tags)</option><option value="2">Standard (flatter, older)</option></select></div></div>
+   <p class="hint">Use Expressive for ads. Standard ignores the tone controls below.</p>
+
+   <div class="new"><label class="l" style="margin-top:0">Tone (applies to every line)</label>
+    <div class="chips" id="pre" role="group" aria-label="Tone presets"></div>
+    <label class="l" for="dir">Voice direction (your own words, optional)</label>
+    <textarea id="dir" rows="2" placeholder="e.g. Like a friend sharing a good tip. Smile while speaking. Not like a TV announcer."></textarea>
+    <label class="l" for="ex">Expressiveness</label>
+    <div class="sl"><span class="hint">Steady</span><input type="range" id="ex" min="0" max="2" step="1" value="1"><span class="hint">Expressive</span><output id="exo">Natural</output></div>
+    <label class="l" for="sp">Speed</label>
+    <div class="sl"><span class="hint">Slower</span><input type="range" id="sp" min="0.85" max="1.15" step="0.05" value="1"><span class="hint">Faster</span><output id="spo">1.00×</output></div>
+    <p class="hint">Steady reads like a narrator. Natural is the default. Expressive sounds most human but varies more between takes, so preview before generating.</p></div>
+  </div>
+
+  <div class="card"><h2>Lines</h2><div id="lines"></div>
+   <label class="l"><input type="checkbox" id="auto" checked> Make all lines sound natural when I click Generate</label>
+  </div>
+ </div>
+ <div>
+  <div class="card"><h2>What the voice model will receive</h2><div class="sent" id="sent"></div>
+   <p class="hint">Square brackets are delivery directions, not spoken words. This box is read-only, so users can see exactly what is sent.</p></div>
+  <div class="card why"><h2>Why voices sound robotic, and what each control fixes</h2><ul style="margin:0;padding-left:18px">
+   <li><b>Written copy read aloud.</b> Make it sound natural shortens sentences and adds pauses and everyday words.</li>
+   <li><b>One flat setting.</b> Tone and Voice direction tell the model how to deliver the line.</li>
+   <li><b>Too steady.</b> Expressiveness lets pitch and emotion move.</li>
+   <li><b>Wrong pace.</b> Speed matches the voice to the shot length.</li>
+   <li><b>No way to test.</b> Preview this line costs one line, not the whole video.</li></ul></div>
+ </div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var PRE={'Warm and friendly':'[warm]','Excited':'[excited]','Calm and reassuring':'[calm]','Casual, like a friend':'[casual] [smiling]','Serious':'[serious]'};
+var TAGS=['[smiling]','[whispers]','[laughs softly]','[short pause]','[curious]'];
+var L=[{o:'Mega Travel Care memberikan perlindungan perjalanan untuk Anda.',n:'Mau liburan? Tenang... Mega Travel Care yang jagain perjalananmu.',t:'',nat:false},
+ {o:'Pembatalan perjalanan, bagasi, dan evakuasi medis semua ditanggung.',n:'Batal berangkat, bagasi hilang, atau butuh evakuasi medis? Semua dijaga.',t:'',nat:false},
+ {o:'Setiap hari tanpa batas, diskon 5 persen dengan Allo Bank PayLater.',n:'Dan setiap hari, ada diskon 5 persen. Pakai Allo Bank PayLater.',t:'',nat:false}];
+var preset='Casual, like a friend';
+var EXN=['Steady','Natural','Expressive'];
+function tone(){return preset?PRE[preset]:''}
+function toast(t){var e=$('toast');e.textContent=t;e.className='toast on';clearTimeout(toast.h);toast.h=setTimeout(function(){e.className='toast'},2600)}
+function draw(){
+ var h='';Object.keys(PRE).forEach(function(k){h+='<button class="chip" type="button" aria-pressed="'+(preset===k)+'" data-p="'+k+'">'+k+'</button>'});$('pre').innerHTML=h;
+ var a='';L.forEach(function(l,i){a+='<div class="line"><b>Shot '+(i+1)+'</b><textarea rows="2" data-i="'+i+'" aria-label="Line '+(i+1)+'">'+(l.nat?l.n:l.o)+'</textarea><div class="chips">'+TAGS.map(function(t){return '<button class="chip t" type="button" data-i="'+i+'" data-t="'+t+'">'+t+'</button>'}).join('')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-n="'+i+'">Make it sound natural</button><button class="btn p" data-pv="'+i+'">Preview this line</button></div></div>'});$('lines').innerHTML=a;
+ sent()}
+function sent(){var m=$('m').value==='3',d=$('dir').value.trim(),o='';
+ if(!m){o='Standard model: tone, tags and direction are not used.\n\n'+L.map(function(l,i){return (i+1)+'. '+(l.nat?l.n:l.o)}).join('\n');$('sent').textContent=o;return}
+ o=(d?'<i>[direction: '+d.replace(/</g,'&lt;')+']</i>\n':'')+L.map(function(l,i){var txt=(l.nat?l.n:l.o).replace(/</g,'&lt;');return (i+1)+'. <i>'+[tone(),l.t].filter(Boolean).join(' ')+'</i> '+txt}).join('\n')+'\n\n<u>stability: '+EXN[+$('ex').value]+' · speed: '+(+$('sp').value).toFixed(2)+'× · model: Expressive</u>';
+ $('sent').innerHTML=o}
+document.addEventListener('click',function(e){var t=e.target;
+ if(t.dataset&&t.dataset.p){preset=preset===t.dataset.p?'':t.dataset.p;draw()}
+ else if(t.dataset&&t.dataset.t){var i=+t.dataset.i;if(L[i].t.indexOf(t.dataset.t)<0)L[i].t=(L[i].t+' '+t.dataset.t).trim();sent();toast('Added '+t.dataset.t+' to shot '+(i+1))}
+ else if(t.dataset&&t.dataset.n!==undefined){L[+t.dataset.n].nat=true;draw();toast('Shot '+(+t.dataset.n+1)+' rewritten to sound natural. You can still edit it.')}
+ else if(t.dataset&&t.dataset.pv!==undefined)toast('Preview of shot '+(+t.dataset.pv+1)+' would play here. The cost is shown before it runs.')});
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.dataset&&t.dataset.i!==undefined&&t.tagName==='TEXTAREA'){var l=L[+t.dataset.i];if(l.nat)l.n=t.value;else l.o=t.value;sent()}
+ else if(t.id==='ex'){$('exo').textContent=EXN[+t.value];sent()}
+ else if(t.id==='sp'){$('spo').textContent=(+t.value).toFixed(2)+'×';sent()}
+ else if(t.id==='dir'||t.id==='m')sent()});
+draw();
+})();
+</script></body></html>

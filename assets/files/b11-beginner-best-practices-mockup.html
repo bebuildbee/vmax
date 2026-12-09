@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B11 mockup: Best Practices panel in Beginner mode</title>
+<style>
+:root{--ink:#1f2340;--mut:#6b7094;--line:#e3e5f2;--pri:#4f46e5;--soft:#eef0ff;--bg:#f4f5fb;--red:#dc2626;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.notice{position:sticky;top:0;z-index:30;background:var(--red);color:#fff;padding:8px 16px;font-weight:600;text-align:center}.notice small{font-weight:400;opacity:.9;margin-left:6px}
+.app{display:flex;min-height:calc(100vh - 37px)}
+.side{width:210px;padding:14px;flex:none}.side .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;position:sticky;top:50px}
+.logo{display:flex;gap:8px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:8px}.logo b{background:var(--pri);color:#fff;border-radius:8px;width:30px;height:30px;display:grid;place-items:center}
+.side a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink)}.side a.on{background:var(--soft);color:var(--pri);font-weight:600}
+main{flex:1;padding:18px 24px 40px;min-width:0;transition:margin-right .25s}body.open main{margin-right:410px}
+h1{font-size:20px;margin:0 0 10px}
+.steps{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.steps button{font:600 13px system-ui;border:1px solid var(--line);background:#fff;border-radius:99px;padding:.5em 1.1em;cursor:pointer;color:var(--ink)}.steps button[aria-selected=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}.cards{display:flex;gap:12px;flex-wrap:wrap}
+.tile{width:200px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.tile .im{height:92px;background:linear-gradient(135deg,#dfe4fb,#f3e7d3)}.tile .t{padding:8px 10px;font-size:13px}.tile small{color:var(--mut);display:block}
+.tile.off{opacity:.55}.grey{color:#a8741a;font-size:12px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;font:600 13px system-ui}
+table{border-collapse:collapse;width:100%;font-size:13px}th{font-size:11px;color:var(--mut);text-align:left;padding:8px}td{padding:8px;border-top:1px solid var(--line)}
+.bptab{position:fixed;right:0;top:38%;z-index:20;background:var(--pri);color:#fff;border:0;border-radius:10px 0 0 10px;padding:14px 9px;cursor:pointer;writing-mode:vertical-rl;font:700 13px system-ui;letter-spacing:.04em;box-shadow:-2px 2px 10px rgba(79,70,229,.3);transition:right .25s}
+body.open .bptab{right:410px}
+.bptab:focus-visible,.bp button:focus-visible,.bp summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.bp{position:fixed;top:37px;right:0;bottom:0;width:410px;background:#fff;border-left:1px solid var(--line);z-index:15;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s;box-shadow:-6px 0 24px rgba(31,35,64,.08)}
+body.open .bp{transform:none}
+.bp header{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.bp h2{margin:0;font-size:16px}.bp header p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
+.x{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;cursor:pointer;font-weight:600;color:var(--mut)}
+.bp .body{overflow:auto;padding:6px 16px 20px;flex:1}
+.bp h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 0 2px}
+.bp details{border-bottom:1px solid var(--line);padding:9px 0}.bp summary{cursor:pointer;font-weight:650;list-style:none;display:flex;gap:8px;align-items:flex-start}.bp summary::-webkit-details-marker{display:none}
+.bp summary i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-size:12px}
+.bp details[open] summary i{background:var(--pri);color:#fff}.bp details p{margin:6px 0 0 30px;color:#3a3f63;font-size:13.5px}
+.tag{display:inline-block;font-size:10.5px;background:#fff3d6;color:#8a5a00;border-radius:99px;padding:1px 7px;margin-left:6px;font-weight:600}.tag.soon{background:#e8ecff;color:var(--pri)}
+.tpl{margin:14px 0 0;background:var(--soft);border:1px solid #d5d9fb;border-radius:10px;padding:10px 12px}.tpl h4{margin:0 0 6px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+.tpl pre{margin:0;white-space:pre-wrap;font:12px/1.45 ui-monospace,Consolas,monospace;color:#2a2f55}
+.copy{border:1px solid #c3c8f5;background:#fff;color:var(--pri);border-radius:8px;padding:4px 10px;font-weight:600;cursor:pointer;font-size:12px}
+.hint{font-size:12px;color:var(--mut);margin-top:10px}.fol{font-size:12px;color:var(--mut);margin:0 0 4px}
+.fol b{color:var(--ok)}
+@media(max-width:900px){.side{display:none}body.open main{margin-right:0}.bp{width:100%}body.open .bptab{right:0;display:none}}
+</style></head><body>
+<div class="notice">MOCKUP, not the real app<small>Open the Best Practices tab on the right edge, then switch steps. The panel follows the step.</small></div>
+<div class="app">
+ <aside class="side"><div class="box"><div class="logo"><b>V</b><div><b style="background:none;color:var(--ink);display:block;width:auto;height:auto;text-align:left">VMAX</b><small style="color:var(--mut)">Ad Video Studio</small></div></div>
+  <a class="on">Create</a><a>My Videos</a><a>Library</a><a>Account</a><a>Settings</a><a>Getting started</a></div></aside>
+ <main>
+  <h1>Create › Beginner mode</h1>
+  <div class="steps" role="tablist"><button role="tab" data-s="0" aria-selected="true">1 · Templates</button><button role="tab" data-s="1" aria-selected="false">2 · Products</button><button role="tab" data-s="2" aria-selected="false">3 · Review</button></div>
+  <div id="scr"></div>
+ </main>
+</div>
+<button class="bptab" id="tab" aria-expanded="false" aria-controls="bp">Best Practices</button>
+<aside class="bp" id="bp" aria-label="Best Practices" aria-hidden="true">
+ <header><div><h2>Best Practices</h2><p id="sub"></p></div><button class="x" id="hide">Hide</button></header>
+ <div class="body" id="pb"></div>
+</aside>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SCR=[
+ '<div class="card"><b>Templates (multi-select)</b><p style="color:var(--mut);margin:4px 0 10px">Tick at least one template; only the ticked ones are used.</p><div class="cards"><div class="tile"><div class="im"></div><div class="t"><b>SampleVideo-001</b><small>Short ad · about 20s · 12 shots</small><small style="color:var(--ok)">Works with every product</small></div></div><div class="tile"><div class="im"></div><div class="t"><b>SampleVideo-002</b><small>Short ad · about 30s · 8 shots</small><small style="color:var(--ok)">Works with every product</small></div></div></div></div>',
+ '<div class="card"><b>Products (multi-select)</b><p style="color:var(--mut);margin:4px 0 10px">Pick none and the batch is not tied to a product.</p><div class="cards"><div class="tile"><div class="im"></div><div class="t"><b>Mega Travel Care</b><small>Mega Insurance</small></div></div><div class="tile"><div class="im"></div><div class="t"><b>Asuransi Rumahku</b><small class="grey">No brand yet</small></div></div></div></div><div class="card"><b>Avatar (multi-select)</b><div class="cards" style="margin-top:8px"><div class="tile off"><div class="im"></div><div class="t"><b>character015-female-tea-artist</b><small class="grey">No fit with the picked products</small></div></div></div></div>',
+ '<div class="card"><b>Review</b><table style="margin-top:8px"><thead><tr><th>#</th><th>Brand</th><th>Product</th><th>Persona</th><th>Market</th><th>Template</th></tr></thead><tbody><tr><td>1</td><td>Mega Insurance</td><td>Mega Travel Care</td><td>character015</td><td>Auto</td><td>SampleVideo-001</td></tr><tr><td>2</td><td>Mega Insurance</td><td>Mega Travel Care</td><td>character015</td><td>Auto</td><td>SampleVideo-002</td></tr></tbody></table><p style="margin:12px 0 0"><button class="btn">Produce · about Rp 68.004</button></p></div>'];
+var ANY=[
+ ['Rehearse first','Switch <b>Rehearsal</b> on: nothing is charged and the outputs are only samples. Switch it off for the real run.'],
+ ['Start small','Make 1 template × 1 product first. Check the result, then widen the batch. A failed video can be submitted again on its own.']];
+var BP=[
+ {t:'Templates',pts:[
+  ['Tick only the templates you want','With none ticked every template takes part, so the batch grows without you choosing it.'],
+  ['Preview before you Pick','Check the shot list and the Swaps (Product, Person, Brand, Music). Everything else follows the template.'],
+  ['Read the product label','Green “Works with every product” pairs with any product. A template bound to products is only paired with those.'],
+  ['Uploading your own template? Keep it to 60 seconds','A reference film over 60 seconds ends as “Breakdown failed”. Trim it first.']]},
+ {t:'Products',pts:[
+  ['Pick products that have a brand','A product under “No brand yet” has no brand colours or tone. Set its brand in Library › Products first.'],
+  ['Check the avatar fits','An avatar greyed out as “No fit with the picked products” was set up for other products. Clear “Best for which products” in Library › Avatar › Style notes, or pick another avatar.'],
+  ['Give each Location a description','Descriptions written in Library › Scenes tell the model what the place looks like and what must stay.'],
+  ['Leave Products empty only for brand × avatar films','Then no specific product is named in the script.']]},
+ {t:'Review',pts:[
+  ['Check every row','Brand, product, persona, market and template. Each row becomes one video.'],
+  ['Set the market so the season matches','Use Identify season so a snowy template is not paired with a tropical market.'],
+  ['Review every template before you produce','Open each template, read the Text (yours is what gets sent) and edit it. Yellow shows what the rewrite changed.'],
+  ['Twist the story, not the structure','Write one sentence in Storyline twist. The headings, shot count and order stay the same.','soon'],
+  ['Spread the locations','Choose which of your locations replaces each place in the template, or keep the template’s own.','soon'],
+  ['Check the price, then Produce','The price per video is shown before you press Produce.']]}];
+var TPL='Twist: [what changes in the story, one sentence]\nKeep: the same shots, their order, the characters and the locations\nChange only: [the ending / the opening / the reason she travels]\nTone: [warm / funny / calm]\nDo not: [add new characters or mention other brands]';
+var step=0,tab=$('tab'),bp=$('bp'),K='vmaxBeginnerBestPractices';
+function det(p,n,o){return '<details'+(o?' open':'')+'><summary><i>'+n+'</i><span>'+p[0]+(p[2]?' <span class="tag soon">Coming</span>':'')+'</span></summary><p>'+p[1]+'</p></details>'}
+function panel(){var s=BP[step],h='<h3>This step: '+s.t+'</h3>',n=1;
+ s.pts.forEach(function(p,i){h+=det(p,n++,i===0)});
+ h+='<h3>Any time</h3>';ANY.forEach(function(p){h+=det(p,n++,false)});
+ if(step===2)h+='<div class="tpl"><h4>Storyline twist template <button class="copy" id="copy">Copy</button></h4><pre id="tpl">'+TPL+'</pre></div>';
+ h+='<p class="hint">The panel follows the step you are on, and remembers whether you left it open or hidden.</p>';
+ $('pb').innerHTML=h;$('sub').textContent='Beginner mode · step '+(step+1)+' of 3: '+s.t}
+function show(){$('scr').innerHTML=SCR[step];[].forEach.call(document.querySelectorAll('.steps button'),function(b){b.setAttribute('aria-selected',+b.dataset.s===step)});panel()}
+function set(o,save){document.body.classList.toggle('open',o);tab.setAttribute('aria-expanded',o);bp.setAttribute('aria-hidden',!o);if(save){try{localStorage.setItem(K,o?'1':'0')}catch(e){}}}
+var s=null;try{s=localStorage.getItem(K)}catch(e){}
+set(s!=='0',false);
+tab.onclick=function(){set(!document.body.classList.contains('open'),true)};
+$('hide').onclick=function(){set(false,true);tab.focus()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('open'))set(false,true)});
+document.addEventListener('click',function(e){var t=e.target;
+ if(t.dataset&&t.dataset.s!==undefined&&t.closest('.steps')){step=+t.dataset.s;show()}
+ else if(t.id==='copy'){var b=t;(navigator.clipboard?navigator.clipboard.writeText(TPL):Promise.reject()).catch(function(){var r=document.createRange();r.selectNodeContents($('tpl'));var g=getSelection();g.removeAllRanges();g.addRange(r)}).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)})}});
+show();
+})();
+</script></body></html>

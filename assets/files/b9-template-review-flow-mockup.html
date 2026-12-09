@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B9 mockup: Beginner mode, Template review, Storyline twist and Locations</title>
+<style>
+:root{--ink:#1f2340;--mut:#6b7094;--line:#e3e5f2;--pri:#4f46e5;--soft:#eef0ff;--bg:#f4f5fb;--red:#dc2626;--ok:#15803d;--okbg:#e8f7ee;--amb:#b45309;--ambbg:#fff7e6;--ambline:#f5c36b}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.notice{background:var(--red);color:#fff;padding:8px 16px;font-weight:600;text-align:center}.notice small{font-weight:400;opacity:.9;margin-left:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 16px 40px}
+.try{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px}
+.try ol{margin:0;padding-left:18px;flex:1;min-width:260px}.try li{margin:2px 0;color:var(--mut)}.try li.now{color:var(--ink);font-weight:700}.try li.done{color:var(--ok);text-decoration:line-through}
+.btn{font:600 13px system-ui;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:.6em 1.1em;cursor:pointer}.btn.p{background:var(--pri);color:#fff;border-color:var(--pri)}.btn[disabled]{background:#e9eaf5;color:#9a9dbd;border-color:#e9eaf5;cursor:not-allowed}
+.btn:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.steps{display:flex;gap:18px;align-items:center;padding:12px 16px;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;font-size:13px}
+.steps span{display:flex;gap:6px;align-items:center}.steps i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--okbg);color:var(--ok)}.steps .cur i{background:var(--pri);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:0 0 14px 14px;overflow:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:13px}
+th{font-size:11px;color:var(--mut);text-align:left;padding:10px 10px;font-weight:600}td{padding:10px;border-top:1px solid var(--line);vertical-align:middle}
+.brand{display:inline-block;background:#0f766e;color:#fff;border-radius:99px;padding:2px 10px;font-weight:700;font-size:12px}
+.tplbtn{font:600 13px system-ui;border:1px solid #c9ccf0;background:#fff;border-radius:8px;padding:.45em .8em;cursor:pointer;color:var(--ink)}
+.chip{display:inline-block;font-size:11px;border-radius:99px;padding:1px 8px;margin-top:5px;font-weight:600}.chip.no{background:var(--ambbg);color:var(--amb);border:1px solid var(--ambline)}.chip.yes{background:var(--okbg);color:var(--ok)}
+th.tc,td.tc{transition:background .2s}
+body.review th.tc,body.review td.tc{background:#eef0ff;border-left:2px solid var(--pri);border-right:2px solid var(--pri)}
+body.review th.tc{border-top:2px solid var(--pri);border-radius:8px 8px 0 0;color:var(--pri)}
+body.review tr:last-child td.tc{border-bottom:2px solid var(--pri)}
+.tcnote{display:none;font-size:10.5px;color:var(--pri);font-weight:700}body.review .tcnote{display:block}
+.foot{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.foot .r{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.foot small{color:var(--mut);font-size:12px}
+.new{position:relative;border:2px dashed var(--pri);border-radius:10px;padding:10px 12px 12px;margin:10px 0;background:#fafaff}
+.new:before{content:"NEW";position:absolute;top:-9px;left:10px;background:var(--pri);color:#fff;font:700 10px system-ui;border-radius:4px;padding:1px 6px}
+.nonew{display:none}body.review .new{display:block}body.review .old{display:none}.old{margin:10px 0}
+.bd{position:fixed;inset:0;background:rgba(31,35,64,.55);display:none;align-items:flex-start;justify-content:center;padding:18px 10px;overflow:auto;z-index:20}.bd.on{display:flex}
+.dlg{background:#fff;border-radius:14px;width:min(820px,100%);box-shadow:0 12px 50px rgba(0,0,0,.3)}
+.dlg h3{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between}
+.db{padding:12px 18px;max-height:calc(100vh - 170px);overflow:auto}.df{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+label.l{display:block;font-size:12px;color:var(--mut);font-weight:600;margin:10px 0 4px}
+textarea,select{width:100%;font:13px/1.45 system-ui;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+.prev{border:1px solid var(--line);border-radius:8px;background:#fafbff;padding:8px 10px;font-size:12.5px;max-height:130px;overflow:auto;white-space:pre-wrap}
+mark{background:#fff3a8;border-radius:3px;padding:0 2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.mp{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-items:center;font-size:12.5px}.mp span{color:var(--ink)}
+.pill{display:inline-block;background:var(--soft);color:var(--pri);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.hint{font-size:12px;color:var(--mut);margin:4px 0 0}.undo{border:0;background:none;color:var(--pri);font-weight:600;cursor:pointer;font-size:12px;padding:0}
+.refs{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.refs div{width:92px;font-size:11px;color:var(--mut)}.refs b{display:grid;place-items:center;height:56px;border-radius:8px;background:#e8ecf6;color:var(--pri);font-size:11px;margin-bottom:2px}
+@media(max-width:700px){.row2,.mp{grid-template-columns:1fr}}
+</style></head><body>
+<div class="notice">MOCKUP, not the real app<small>Shows the Review step of Beginner mode. Click through it; the rest of the app is as it is today.</small></div>
+<div class="wrap">
+ <div class="try"><ol id="guide">
+  <li data-s="0">Review step today-plus: Produce is hidden. Click <b>Template Review Confirmed</b>.</li>
+  <li data-s="1">The Template column lights up. Open each row's template button (3 rows).</li>
+  <li data-s="2">In the dialog: add a Storyline twist, apply it, set the locations, then Use this one.</li>
+  <li data-s="3">When all rows are reviewed, <b>Produce</b> appears with the price.</li></ol>
+  <button class="btn" id="reset">Reset demo</button></div>
+
+ <div class="steps"><span><i>✓</i><b>Templates</b> 3 picked</span><span><i>✓</i><b>Products</b> 1 product</span><span class="cur"><i>3</i><b>Review</b></span></div>
+ <div class="panel">
+  <table><thead><tr><th>#</th><th>Brand</th><th>Product</th><th>Persona</th><th>Market</th><th>Campaign</th><th class="tc">Template<span class="tcnote">Review every row</span></th><th>Music</th><th>Overlay</th></tr></thead>
+  <tbody id="rows"></tbody></table>
+  <div class="foot"><button class="btn">Back</button><div class="r" id="fr"></div></div>
+ </div>
+</div>
+
+<div class="bd" id="bd"><div class="dlg" role="dialog" aria-modal="true" aria-label="Template for this row">
+ <h3><span id="dt">Mega Travel Care × character015-female-tea-artist</span><button class="btn" id="cl0" aria-label="Close">×</button></h3>
+ <div class="db">
+  <label class="l">Template</label><select disabled><option id="tn">SampleVideo-001</option></select>
+  <div class="new"><label class="l" style="margin-top:0" for="tw">Storyline twist (optional)</label>
+   <textarea id="tw" rows="2" placeholder="e.g. Her friend is secretly planning the trip as a surprise gift"></textarea>
+   <div style="display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap"><button class="btn p" id="ap">Apply twist to the text</button><button class="undo" id="un" hidden>Undo twist</button></div>
+   <p class="hint">Keeps the headings, the shot count and the order of the text below. Only the story lines change. You can still edit the text by hand.</p></div>
+  <label class="l">Yellow = what this rewrite changed</label><div class="prev" id="pv"></div>
+  <label class="l" for="tx">Text (edit it and yours is what gets sent)</label><textarea id="tx" rows="9"></textarea>
+  <div class="old"><label class="l">Reference images this row sends</label><div class="hint">Location (in the text): one place only, <b>travel-pegunungan.png</b>. Today the whole film is set in one location.</div></div>
+  <div class="new"><label class="l" style="margin-top:0">Locations: where each of your places goes</label>
+   <p class="hint" style="margin:0 0 6px">This template visits 6 places. Choose which of your picked locations replaces each one, or keep the template's own.</p>
+   <div>Your picked locations: <span class="pill">travel-pegunungan</span><span class="pill">travel-pantai</span><span class="pill">travel-accommodation</span></div>
+   <div class="mp" id="mp" style="margin-top:8px"></div>
+   <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="all" style="width:auto"><option value="">Use one location everywhere…</option></select><span class="hint" id="cnt"></span></div>
+   <div class="refs" id="refs"></div></div>
+ </div>
+ <div class="df"><button class="btn p" id="use">Use this one</button><button class="btn">Rewrite again</button><button class="btn" id="cl1">Close</button></div>
+</div></div>
+
+<script>
+(function(){
+var PLACES=['Modern apartment living room','Cosmetics boutique','Restaurant entrance','Casual restaurant dining table','Mall ice cream parlor','Outdoor pedestrian shopping street'];
+var MINE=['travel-pegunungan','travel-pantai','travel-accommodation'];
+var BASE=["Generate a 20-second film from the provided first frame.","","Core concept:","A bright commercial lifestyle film for Mega Insurance's Mega Travel Care, presented by character015-female-tea-artist. Smooth tracking piece in 12 shots across 6 locations.","","Main character:","character015-female-tea-artist, the presenter of the film. Same face, same hairstyle, same outfit and identity in every shot.","","Storyline:","Shots 1-4: She plans a trip and checks Mega Travel Care on her phone.","Shots 5-8: She walks through the places on her way, calm because she is covered.","Shots 9-12: She ends the day happy, with Mega Travel Care in her hand."];
+var TW={9:"Shots 1-4: She finds a trip booking she did not make, and checks Mega Travel Care on her phone.",10:"Shots 5-8: She follows the clues through the places, calm because she is covered.",11:"Shots 9-12: Her friend appears: the trip was a surprise gift, and Mega Travel Care is in her hand."};
+var st={confirmed:false,rev:[0,0,0],cur:0,twisted:false};
+var $=function(i){return document.getElementById(i)};
+function money(n){return 'Rp '+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function draw(){
+ document.body.classList.toggle('review',st.confirmed);
+ var n=st.rev.filter(Boolean).length,h='';
+ for(var i=0;i<3;i++)h+='<tr><td>'+(i+1)+'</td><td><span class="brand">Mega Insurance</span></td><td>Mega Travel Care</td><td>character015-female-tea-artist</td><td>Auto</td><td>No campaign slot</td><td class="tc"><button class="tplbtn" data-i="'+i+'">SampleVideo-00'+(i+1)+' ▸</button>'+(st.confirmed?'<br><span class="chip '+(st.rev[i]?'yes':'no')+'">'+(st.rev[i]?'Reviewed ✓':'Not reviewed')+'</span>':'')+'</td><td>No music</td><td>None</td></tr>';
+ $('rows').innerHTML=h;
+ var f=$('fr');
+ if(!st.confirmed)f.innerHTML='<small>Check every template before you can produce.</small><button class="btn p" id="conf">Template Review Confirmed</button>';
+ else if(n<3)f.innerHTML='<small>'+n+' of 3 templates reviewed. Open each highlighted template.</small><button class="btn" disabled>Template Review Confirmed ✓</button>';
+ else f.innerHTML='<small>'+money(34002)+' each · 3 videos</small><button class="btn p">Produce · about '+money(34002*3)+'</button>';
+ var s=!st.confirmed?0:n<3?(n?2:1):3;
+ [].forEach.call(document.querySelectorAll('#guide li'),function(li){var k=+li.dataset.s;li.className=k<s?'done':k===s?'now':''});
+}
+function text(){var a=BASE.slice();if(st.twisted)for(var k in TW)a[k]=TW[k];return a}
+function show(){var a=text();$('tx').value=a.join('\n');
+ $('pv').innerHTML=a.map(function(l,i){var e=l.replace(/&/g,'&amp;').replace(/</g,'&lt;');return (st.twisted&&TW[i])?'<mark>'+e+'</mark>':e}).join('\n');
+ $('un').hidden=!st.twisted;var m=$('pv').querySelector('mark');$('pv').scrollTop=m?Math.max(0,m.offsetTop-30):0}
+function locs(){var sel=[].map.call(document.querySelectorAll('#mp select'),function(s){return s.value}),used=[];sel.forEach(function(v){if(v&&used.indexOf(v)<0)used.push(v)});
+ $('cnt').textContent=used.length?used.length+' of your locations used in this row':'Template places kept as they are';
+ var r='<div><b>Portrait</b>Image 1</div><div><b>Product</b>Image 2</div>';used.forEach(function(u,i){r+='<div><b>'+u.replace('travel-','')+'</b>Image '+(i+3)+'</div>'});$('refs').innerHTML=r.replace(/<div>/g,'<div>')}
+function open(i){st.cur=i;st.twisted=false;$('tn').textContent='SampleVideo-00'+(i+1);$('tw').value='';
+ var mp='';PLACES.forEach(function(p,k){mp+='<span>'+(k+1)+'. '+p+'</span><select data-k="'+k+'"><option value="">Keep template place</option>'+MINE.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select>'});$('mp').innerHTML=mp;
+ var al=$('all');al.innerHTML='<option value="">Use one location everywhere…</option>'+MINE.map(function(m){return '<option>'+m+'</option>'}).join('');
+ show();locs();$('bd').classList.add('on');$('use').focus()}
+function close(){$('bd').classList.remove('on')}
+document.addEventListener('click',function(e){var t=e.target;
+ if(t.id==='conf'){st.confirmed=true;draw()}
+ else if(t.classList&&t.classList.contains('tplbtn'))open(+t.dataset.i);
+ else if(t.id==='ap'){st.twisted=true;show()}
+ else if(t.id==='un'){st.twisted=false;show()}
+ else if(t.id==='use'){if(st.confirmed)st.rev[st.cur]=1;close();draw()}
+ else if(t.id==='cl0'||t.id==='cl1'||t===$('bd'))close();
+ else if(t.id==='reset'){st={confirmed:false,rev:[0,0,0],cur:0,twisted:false};close();draw()}});
+document.addEventListener('change',function(e){var t=e.target;
+ if(t.id==='all'){[].forEach.call(document.querySelectorAll('#mp select'),function(s){s.value=t.value});locs()}
+ else if(t.closest&&t.closest('#mp'))locs()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+draw();
+})();
+</script></body></html>
