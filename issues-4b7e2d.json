@@ -1322,7 +1322,7 @@
    "group": "Beginner mode",
    "source": "Live review",
    "title": "Beginner Review: confirm templates first, add a Storyline twist, and let several locations be placed anywhere in the template",
-   "note": "One flow, four changes. (1) After the user confirms the Scenes (more than one can be picked), do NOT show the \"Produce, about Rp 34.002\" button yet. Show \"Template Review Confirmed\" instead. (2) Clicking it highlights the whole Template column. The batch can hold several videos (row #1, #2, #3 and so on), and the user may not have opened or edited the templates with the Template button yet. Produce appears only after every row has been reviewed (my reading; Freud please confirm, an alternative is that one click is enough). (3) After the click, a new field \"Storyline twist\" appears above \"Text (edit it and yours is what gets sent)\". Its button applies the twist to the Text while keeping the exact prompt structure (headings, shot count, order), changed lines are highlighted, and Undo restores the previous text. (4) Location today locks one place only. Let the user pick several locations and choose where each one goes in the template, or use one location everywhere. The mockup walks the whole flow with 3 rows; try Template Review Confirmed, then open a row.",
+   "note": "One flow, four changes. (1) After the user confirms the Scenes (more than one can be picked), do NOT show the \"Produce, about Rp 34.002\" button yet. Show \"Template Review Confirmed\" instead. (2) Clicking it highlights the whole Template column. The batch can hold several videos (row #1, #2, #3 and so on), and the user may not have opened or edited the templates with the Template button yet. Produce appears only after every row has been reviewed (my reading; Freud please confirm, an alternative is that one click is enough). (3) After the click, a new field \"Storyline twist\" appears above \"Text (edit it and yours is what gets sent)\". Its button applies the twist to the Text while keeping the exact prompt structure (headings, shot count, order), changed lines are highlighted, and Undo restores the previous text. (4) Location today locks one place only. Let the user pick several locations and choose where each one goes in the template, or use one location everywhere. The mockup walks the whole flow with 3 rows; try Template Review Confirmed, then open a row. Rule for Location: it is always optional in Beginner mode. The location is carried by the {{scene}} token in the template. Picking locations only fills or replaces {{scene}}; leaving it empty keeps the template's own place and never blocks Produce, with a line on screen saying so.",
    "related": "Replaces the earlier B9 text (\"scene location is not locked\"). Related to D9 and B11.",
    "details": [
     [
@@ -1338,8 +1338,8 @@
      "A textarea above the Text field plus an Apply button. The model gets the current Text and the twist and must keep the same structure. Changed lines are highlighted, with Undo."
     ],
     [
-     "Several locations.",
-     "Each place in the template can map to one of the picked locations, or all places can use one. Reference images: confirm the limit per video with Freud and show a counter."
+     "Several locations, always optional.",
+     "Locations are never required. Each {{scene}} place in the template can map to one of the picked locations, or all places can use one. Empty means the template's own place is kept. Reference images: confirm the limit per video with Freud and show a counter."
     ],
     [
      "Why the gate.",
