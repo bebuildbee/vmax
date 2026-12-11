@@ -29,7 +29,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  <div class="ro" id="ro"></div>
  <div class="hint" style="margin-top:6px" id="ri"></div><div class="refs" id="refs"></div>
 </div>
-<div class="card" style="font-size:13px"><b>For Freud</b><ul style="margin:6px 0 0;padding-left:18px;color:#3a3f63">
+<div class="card" style="font-size:13px"><b>Request</b><ul style="margin:6px 0 0;padding-left:18px;color:#3a3f63">
  <li>Today the Product field takes one product. Make it a list, in order, each with a role: <i>On screen</i> (the app or page is shown on a phone or monitor), <i>In hand</i>, <i>On table</i>, <i>Background</i>.</li>
  <li>The role is written into the shot description next to the product, so the model knows what to draw and where.</li>
  <li>Each product sends its own reference image. Confirm the maximum reference images per shot with the video model and show a counter; the button stops at the limit.</li>
@@ -42,7 +42,7 @@ var P=[{n:CAT[0],r:'On screen'},{n:CAT[1],r:'In hand'}],$=function(i){return doc
 function opt(a,s){return a.map(function(x){return '<option'+(x===s?' selected':'')+'>'+x+'</option>'}).join('')}
 function draw(){
  var h='';P.forEach(function(p,i){h+='<div class="prow"><i>'+(i+1)+'</i><div><label class="l" for="pn'+i+'">Product '+(i+1)+'</label><select id="pn'+i+'" data-n="'+i+'">'+opt(CAT,p.n)+'</select></div><div><label class="l" for="pr'+i+'">How it appears</label><select id="pr'+i+'" data-r="'+i+'">'+opt(ROLES,p.r)+'</select></div><button class="rm" data-d="'+i+'" aria-label="Remove product '+(i+1)+'"'+(P.length<2?' disabled style="opacity:.4"':'')+'>×</button></div>'});
- h+='<button class="add" id="add"'+(P.length>=MAXP||2+P.length>=MAXREF?' disabled':'')+'>+ Add another product</button> <span class="hint">'+P.length+' products · the video model takes at most '+MAXREF+' reference images, so the button stops there (limit to confirm with Freud)</span>';
+ h+='<button class="add" id="add"'+(P.length>=MAXP||2+P.length>=MAXREF?' disabled':'')+'>+ Add another product</button> <span class="hint">'+P.length+' products · the video model takes at most '+MAXREF+' reference images, so the button stops there (limit to be confirmed: request)</span>';
  $('box').innerHTML=h;
  var t='<b>Products</b>\n';P.forEach(function(p,i){t+=(i+1)+'. {{product'+(i+1)+'}} = '+p.n+' ('+p.r.toLowerCase()+')\n'});
  t+='\nShot text gets:\n';
