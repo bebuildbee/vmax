@@ -1,6 +1,6 @@
 {
  "name": "VMax issue tracker",
- "updated": "Wed 9 Dec 2026",
+ "updated": "Fri 11 Dec 2026",
  "statuses": {
   "solved": "Fixed",
   "pending": "Not fixed",
@@ -265,7 +265,7 @@
    "source": "Allo Bank tracker",
    "title": "AI Voice still sounds robotic: add tone direction, expressiveness and speed",
    "note": "Robotic delivery usually comes from three things: the script is written for reading, not speaking; the voice is generated with one flat setting; and there is no way to test a single line. Suggested fixes, all in the AI Voice step (see the mockup): (1) Tone presets (Warm and friendly, Excited, Calm, Casual like a friend, Serious) that apply to every line. (2) A free-text Voice direction field (\"like a friend sharing a tip, smile while speaking\"). (3) An Expressiveness slider, Steady / Natural / Expressive. Lower stability is more expressive but varies more between takes. (4) A Speed slider, about 0.85x to 1.15x, to match the shot length. (5) Per-line chips that insert delivery tags such as [smiling], [whispers], [laughs softly], [short pause]. (6) A \"Make it sound natural\" button per line, and an option to do it for all lines, that rewrites the line shorter with everyday words. (7) Preview this line, so a test costs one line, not the whole video. Needs a voice model that reads tags and tone (ElevenLabs Eleven v3 does; older models ignore them), so the model choice should be shown. A designed or cloned voice also helps more than a stock voice.",
-   "related": "Pinned to P1 by Bayu. Related: voice ads in D9 prompts.",
+   "related": "Pinned to P1 by Bayu. Related: voice ads in D9 prompts. Related: D13 (leave the voice to the video model).",
    "details": null,
    "promptTemplate": null,
    "images": [
@@ -833,13 +833,14 @@
    "group": "Director mode",
    "source": "Live review",
    "title": "Every shot gets the same duration; there is no way to set a duration per shot",
-   "note": "Seconds per shot (second screenshot) sits inside Change, next to \"16:9 · Auto shot length\" at the top right (first screenshot), and applies one value to all shots. Suggested: a toggle on Seconds per shot. Auto: the Seconds options collapse and the Shot duration field on every shot is greyed out. Manual: the Seconds options are disabled and the Shot duration field on every shot is enabled, with the same options as Seconds per shot today, so each shot can have its own duration. The current shot cards have no Shot duration field.",
+   "note": "Seconds per shot (second screenshot) sits inside Change, next to \"16:9 · Auto shot length\" at the top right (first screenshot), and applies one value to all shots. Suggested: a toggle on Seconds per shot. Auto: the Seconds options collapse and the Shot duration field on every shot is greyed out. Manual: the Seconds options are disabled and the Shot duration field on every shot is enabled, with the same options as Seconds per shot today, so each shot can have its own duration. The current shot cards have no Shot duration field. Update 11 Dec: the newest build has a Shot duration field on every shot card, but it is still disabled (greyed out, shows Auto, the cursor shows a not-allowed sign). It must become editable whenever the project is on Manual duration, with the same options as Seconds per shot. In Auto it can stay greyed out, with a hover line saying why.",
    "related": "Related: total duration and seconds per shot are set at Script step 1 (see the operations manual).",
    "details": null,
    "promptTemplate": null,
    "images": [
     "assets/img/tracker/d4-1.jpg",
-    "assets/img/tracker/d4-2.jpg"
+    "assets/img/tracker/d4-2.jpg",
+    "assets/img/tracker/d4-3.jpg"
    ],
    "files": []
   },
@@ -857,21 +858,23 @@
    "group": "Director mode",
    "source": "Live review",
    "title": "Confirm & next stays disabled while any shot has no video, so a shot cannot be skipped",
-   "note": "Shot 13 has no video (red boxes) and the footer still says \"4 videos to go\", so Confirm & next (red box) is greyed out. Suggested: enable Confirm & next anyway. A shot without a video is left out of AI Voice, Compose and the final video, and the user can go back to Scene Studio at any time to generate it. This saves budget by letting users decide which shots are worth paying for.",
+   "note": "Shot 13 has no video (red boxes) and the footer still says \"4 videos to go\", so Confirm & next (red box) is greyed out. Suggested: enable Confirm & next anyway. A shot without a video is left out of AI Voice, Compose and the final video, and the user can go back to Scene Studio at any time to generate it. This saves budget by letting users decide which shots are worth paying for. Update 11 Dec: almost fixed. What is left: while the shots are still loading in Compose (\"Loading shots...\"), show a progress bar in an overlay, blur everything else and lock the page, so users do not wander off. Users are getting impatient during this wait. The bar should move with real progress (shots loaded of total), not just a spinner, and the overlay closes by itself when the last shot is in. See the image mockup.",
    "related": "Related: D4 (per-shot duration) and D3 (Lead lock per shot), both about shot-level control.",
    "details": null,
    "promptTemplate": null,
    "images": [
-    "assets/img/tracker/d5-1.jpg"
+    "assets/img/tracker/d5-1.jpg",
+    "assets/img/tracker/d5-2.jpg",
+    "assets/img/tracker/d5-mockup.jpg"
    ],
    "files": []
   },
   {
    "id": "D6",
-   "status": "Not fixed",
-   "priority": "P1",
-   "manualPriority": true,
-   "score": 16,
+   "status": "Fixed",
+   "priority": null,
+   "manualPriority": false,
+   "score": null,
    "severity": 3,
    "reach": 4,
    "ease": 4,
@@ -939,10 +942,10 @@
   },
   {
    "id": "D9",
-   "status": "Not fixed",
-   "priority": "P1",
+   "status": "Fixed",
+   "priority": null,
    "manualPriority": false,
-   "score": 18,
+   "score": null,
    "severity": 3,
    "reach": 5,
    "ease": 3,
@@ -1046,8 +1049,8 @@
   {
    "id": "D11",
    "status": "Not fixed",
-   "priority": "P2",
-   "manualPriority": false,
+   "priority": "P1",
+   "manualPriority": true,
    "score": 15,
    "severity": 3,
    "reach": 4,
@@ -1188,10 +1191,10 @@
   },
   {
    "id": "L2",
-   "status": "Not fixed",
-   "priority": "P1",
+   "status": "Fixed",
+   "priority": null,
    "manualPriority": false,
-   "score": 21,
+   "score": null,
    "severity": 4,
    "reach": 4,
    "ease": 5,
@@ -1240,10 +1243,10 @@
   },
   {
    "id": "B6",
-   "status": "Not fixed",
-   "priority": "P1",
-   "manualPriority": true,
-   "score": 15,
+   "status": "Fixed",
+   "priority": null,
+   "manualPriority": false,
+   "score": null,
    "severity": 3,
    "reach": 4,
    "ease": 3,
@@ -1286,10 +1289,10 @@
   },
   {
    "id": "B8",
-   "status": "Not fixed",
-   "priority": "P1",
+   "status": "Fixed",
+   "priority": null,
    "manualPriority": false,
-   "score": 20,
+   "score": null,
    "severity": 4,
    "reach": 4,
    "ease": 4,
@@ -1322,7 +1325,7 @@
    "group": "Beginner mode",
    "source": "Live review",
    "title": "Beginner Review: confirm templates first, add a Storyline twist, and let several locations be placed anywhere in the template",
-   "note": "One flow, four changes. (1) After the user confirms the Scenes (more than one can be picked), do NOT show the \"Produce, about Rp 34.002\" button yet. Show \"Template Review Confirmed\" instead. (2) Clicking it highlights the whole Template column. The batch can hold several videos (row #1, #2, #3 and so on), and the user may not have opened or edited the templates with the Template button yet. Produce appears only after every row has been reviewed (my reading; Freud please confirm, an alternative is that one click is enough). (3) After the click, a new field \"Storyline twist\" appears above \"Text (edit it and yours is what gets sent)\". Its button applies the twist to the Text while keeping the exact prompt structure (headings, shot count, order), changed lines are highlighted, and Undo restores the previous text. (4) Location today locks one place only. Let the user pick several locations and choose where each one goes in the template, or use one location everywhere. The mockup walks the whole flow with 3 rows; try Template Review Confirmed, then open a row. Rule for Location: it is always optional in Beginner mode. The location is carried by the {{scene}} token in the template. Picking locations only fills or replaces {{scene}}; leaving it empty keeps the template's own place and never blocks Produce, with a line on screen saying so.",
+   "note": "One flow, four changes. (1) After the user confirms the Scenes (more than one can be picked), do NOT show the \"Produce, about Rp 34.002\" button yet. Show \"Template Review Confirmed\" instead. (2) Clicking it highlights the whole Template column. The batch can hold several videos (row #1, #2, #3 and so on), and the user may not have opened or edited the templates with the Template button yet. Produce appears only after every row has been reviewed (my reading; Freud please confirm, an alternative is that one click is enough). (3) After the click, a new field \"Storyline twist\" appears above \"Text (edit it and yours is what gets sent)\". Its button applies the twist to the Text while keeping the exact prompt structure (headings, shot count, order), changed lines are highlighted, and Undo restores the previous text. (4) Location today locks one place only. Let the user pick several locations and choose where each one goes in the template, or use one location everywhere. The mockup walks the whole flow with 3 rows; try Template Review Confirmed, then open a row. Rule for Location: it is always optional in Beginner mode. The location is carried by the {{scene}} token in the template. Picking locations only fills or replaces {{scene}}; leaving it empty keeps the template's own place and never blocks Produce, with a line on screen saying so. Update 11 Dec: (a) the Review table needs a Remove button on every batch row (#1, #2, #3 ...), so a user can drop a video without going back. Keep at least one row; the count and the price update at once, and the review count too. (b) Persona must allow more than one character per row (up to 3): the first is the lead, the others appear as \"Also in the film\", and the Text shows it. (c) Fix to my earlier mockup: the Text (edit it and yours is what gets sent) did not change when locations were picked. It now rewrites a Locations ({{scene}}) section and the character lines, and highlights the changed lines in yellow. The same must happen in the real dialog.",
    "related": "Replaces the earlier B9 text (\"scene location is not locked\"). Related to D9 and B11.",
    "details": [
     [
@@ -1344,6 +1347,18 @@
     [
      "Why the gate.",
      "Users skipped template review and paid for videos that did not match what they wanted."
+    ],
+    [
+     "Remove a row.",
+     "A Remove button on each batch row. The last row cannot be removed. Counts, price and the reviewed count update at once."
+    ],
+    [
+     "More than one persona.",
+     "Pick up to 3 characters per row. First is the lead. The Text gets an \"Also in the film\" line."
+    ],
+    [
+     "Text follows the choices.",
+     "Locations and personas change the Text (yellow lines), just like the Storyline twist does."
     ]
    ],
    "promptTemplate": null,
@@ -1354,7 +1369,9 @@
     "assets/img/tracker/b9-4.jpg",
     "assets/img/tracker/b9-5.jpg",
     "assets/img/tracker/b9-6.jpg",
-    "assets/img/tracker/b8-2.jpg"
+    "assets/img/tracker/b8-2.jpg",
+    "assets/img/tracker/b9-7.jpg",
+    "assets/img/tracker/b9-8.jpg"
    ],
    "files": [
     {
@@ -1364,11 +1381,124 @@
    ]
   },
   {
-   "id": "B11",
+   "id": "B12",
    "status": "Not fixed",
    "priority": "P1",
    "manualPriority": true,
+   "score": 19,
+   "severity": 4,
+   "reach": 4,
+   "ease": 3,
+   "mode": "Beginner",
+   "area": "Create › Products step (Products and Avatar)",
+   "group": "Beginner mode",
+   "source": "Live review",
+   "title": "Picking Products and Avatars is very slow in Beginner mode; make the page lighter",
+   "note": "On the Products step the Products and Avatar lists take a long time to be usable, and users get impatient. Locations and Campaigns on the same page are fine, so copy whatever they do. Suggestions, cheapest first: (1) show small thumbnails (about 200 px wide, WebP or compressed JPEG) instead of the full-size library images; (2) load images lazily as they scroll into view, and show a grey placeholder at once; (3) draw the cards first and fill the pictures after, so the page is usable immediately; (4) fetch the Products and Avatar lists once and keep them for the session instead of on every step change; (5) load the first 12 and fetch the rest while the user scrolls, or add a search box on top; (6) check whether Brands, Products and Avatars each call the server one by one and merge the calls. Please measure the time to first card and to last picture before and after; a good target is cards visible in under 1 second. P1 by Bayu.",
+   "related": "P1 by Bayu. Related to B6 and B8.",
+   "details": null,
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/b12-1.jpg"
+   ],
+   "files": []
+  },
+  {
+   "id": "D13",
+   "status": "Not fixed",
+   "priority": "P2",
+   "manualPriority": false,
    "score": 16,
+   "severity": 3,
+   "reach": 4,
+   "ease": 4,
+   "mode": "Director",
+   "area": "Create › Scene Studio › People › Voice",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "Let the video model generate the voice: a way to skip Voice-over and Spoken line",
+   "note": "Today every shot makes the user choose Voice-over or Spoken line (screenshot). Add a way to leave the voice to the chosen video model, without overriding it. Proposal: a close (x) button on the Voice section. On hover or keyboard focus it shows: \"Leave voice generation decision to the chosen video model.\" Once closed, nothing is written into the shot description, the \"no voice sample\" warning goes away, and the section collapses to one line \"Voice: video model decides\" with an \"Add voice control\" link that brings the section back. Model audio then follows the model default. Per-shot value suggestion: voice_mode = voiceover | spoken | model. In Compose and AI Voice such a shot counts as \"no separate voice track\" and keeps the audio the model made. Related tickets: #10 (AI Voice sounds robotic), N10 (Voice and Music not kept apart), B10 (no Dialogue option in Beginner), #12 (fixed, voice babble).",
+   "related": "Related: #10, N10, B10, #12.",
+   "details": [
+    [
+     "Close button.",
+     "x at the top right of the Voice section, same size as other small buttons."
+    ],
+    [
+     "Tooltip.",
+     "Exactly: \"Leave voice generation decision to the chosen video model.\" Shows on hover and on focus, so keyboard users get it too."
+    ],
+    [
+     "After closing.",
+     "Collapsed one-line state with \"Add voice control\" to undo."
+    ],
+    [
+     "Data.",
+     "voice_mode = voiceover | spoken | model, per shot."
+    ]
+   ],
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d13-1.jpg"
+   ],
+   "files": [
+    {
+     "url": "assets/files/d13-voice-optional-mockup.html",
+     "label": "Download the voice section mockup (.html)"
+    }
+   ]
+  },
+  {
+   "id": "D12",
+   "status": "Not fixed",
+   "priority": "P1",
+   "manualPriority": true,
+   "score": 15,
+   "severity": 4,
+   "reach": 3,
+   "ease": 3,
+   "mode": "Director",
+   "area": "Create › Scene Studio › Scene & Objects",
+   "group": "Director mode",
+   "source": "Live review",
+   "title": "A scene can lock only one product; users need two or more in the same shot",
+   "note": "In Scene & Objects the Product field takes one product. Users often need two at once, for example the successful payment page shown on a phone screen and a coffee cup held in the hand. Make Product a list (up to the reference-image limit), each product with a role that says how it appears: On screen, In hand, On table, Background. The role is written into the shot description next to the product so the model draws it the right way. Each product sends its own reference image; show a counter and stop the + button at the limit (the limit is an assumption of 4 reference images, Freud please confirm). One product keeps working exactly as today. P1 by Bayu.",
+   "related": "P1 by Bayu. Related to D3 (Lead lock per shot) and B9.",
+   "details": [
+    [
+     "Product list.",
+     "Product 1, Product 2 ... each with a product picker, a \"How it appears\" role and a remove button. \"+ Add another product\" until the limit."
+    ],
+    [
+     "Description.",
+     "\"{{product1}} is shown on a phone screen. {{product2}} is held in the lead's hand.\" is added to the read-only block sent with the description."
+    ],
+    [
+     "Reference images.",
+     "One per product, counted with the lead and location images."
+    ],
+    [
+     "Beginner mode.",
+     "Later, the {{product}} slot of a template should accept the same list."
+    ]
+   ],
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/d12-1.jpg"
+   ],
+   "files": [
+    {
+     "url": "assets/files/d12-multi-product-mockup.html",
+     "label": "Download the multi-product mockup (.html)"
+    }
+   ]
+  },
+  {
+   "id": "B11",
+   "status": "Fixed",
+   "priority": null,
+   "manualPriority": false,
+   "score": null,
    "severity": 3,
    "reach": 4,
    "ease": 4,
@@ -1423,7 +1553,7 @@
    "source": "Live review",
    "title": "No Dialogue option for a template in Beginner mode",
    "note": "The template preview lists what the template swaps (Product, Person, Brand, Music) and the shot by shot description, but nothing about dialogue (attachment). The user cannot see what is said in the template, keep it, change it or turn it off. Needed: a Dialogue line in \"What this template swaps\" with three choices: keep the template’s dialogue, write my own (per shot), or no dialogue.",
-   "related": null,
+   "related": "Related: D13 (leave the voice to the video model).",
    "details": null,
    "promptTemplate": null,
    "images": [
@@ -1684,7 +1814,7 @@
    "source": null,
    "title": "Voice and Music are not kept apart, and the voice list shows Chinese labels in English",
    "note": "Voice (spoken lines) and Music (background track) are different things but the app uses AI Voice, Voice-over, Change voice and Model audio loosely. The voice dropdown also shows labels such as “印尼语 - Gadis” while the app is set to English. Suggested: Voice and Music as two separate labels and settings, and labels in the app language.",
-   "related": null,
+   "related": "Related: D13 (leave the voice to the video model).",
    "details": null,
    "promptTemplate": null,
    "images": [
