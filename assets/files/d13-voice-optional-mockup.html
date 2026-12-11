@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D13 mockup: let the video model decide the voice</title>
+<style>
+:root{--ink:#1f2340;--mut:#6b7094;--line:#e3e5f2;--pri:#4f46e5;--soft:#eef0ff;--bg:#f4f5fb;--red:#dc2626;--amb:#b45309;--ambbg:#fff7e6;--ambline:#f5c36b;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.notice{background:var(--red);color:#fff;padding:8px 16px;font-weight:600;text-align:center}.notice small{font-weight:400;opacity:.9;margin-left:6px}
+.wrap{max-width:940px;margin:0 auto;padding:14px 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.sh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.sh b{font-size:15px}.chip{font-size:11.5px;border-radius:99px;padding:2px 9px;background:var(--soft);color:var(--pri);font-weight:600}
+.k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:12px 0 6px}
+.desc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fafbff;font-size:13px}
+.voice{position:relative;background:var(--soft);border:1px solid #d9dcf8;border-radius:10px;padding:10px 12px}
+.vh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.vh b{color:var(--pri);font-size:12px}
+.seg{display:inline-flex;border:1px solid #c9ccf0;border-radius:8px;overflow:hidden;background:#fff}.seg button{font:600 12.5px system-ui;border:0;background:#fff;color:var(--ink);padding:.45em .9em;cursor:pointer}.seg button[aria-pressed=true]{background:var(--pri);color:#fff}
+.st{font-size:11.5px;border-radius:99px;padding:2px 9px;background:var(--ambbg);color:var(--amb);border:1px solid var(--ambline);font-weight:600}.st.ok{background:#e8f7ee;color:var(--ok);border-color:#b8e3c8}
+.new{position:relative;border:2px dashed var(--pri);border-radius:12px;padding:2px}
+.new:before{content:"NEW";position:absolute;top:-9px;left:10px;background:var(--pri);color:#fff;font:700 10px system-ui;border-radius:4px;padding:1px 6px;z-index:2}
+.x{margin-left:auto;position:relative;width:28px;height:28px;border-radius:8px;border:1px solid #c9ccf0;background:#fff;color:var(--mut);font-size:16px;line-height:1;cursor:pointer}
+.x:hover,.x:focus-visible{background:#fff;color:var(--ink);border-color:var(--pri)}.x:focus-visible,.seg button:focus-visible,.link:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.tip{position:absolute;right:0;bottom:calc(100% + 8px);width:250px;background:#1f2340;color:#fff;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.35;text-align:left;opacity:0;pointer-events:none;transition:opacity .12s;z-index:5}
+.tip:after{content:"";position:absolute;right:10px;top:100%;border:6px solid transparent;border-top-color:#1f2340}
+.x:hover .tip,.x:focus-visible .tip{opacity:1}
+.w{font-size:12.5px;border-radius:8px;padding:7px 10px;margin-top:8px;background:var(--ambbg);border:1px solid var(--ambline);color:#6b4a0f}
+.ta{width:100%;font:13px/1.45 system-ui;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;resize:vertical;background:#fff}
+.btn{font:600 12.5px system-ui;border:1px solid #c9ccf0;background:#fff;color:var(--ink);border-radius:8px;padding:.45em .9em;cursor:pointer}
+.collapsed{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f6f7fb;border:1px dashed #c9ccf0;border-radius:10px;padding:10px 12px}
+.link{border:0;background:none;color:var(--pri);font-weight:600;cursor:pointer;text-decoration:underline;font-size:13px;padding:0}
+.hint{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:6px}.grid div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;background:#fff}.grid small{display:block;color:var(--mut);font-size:11px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}@media(max-width:760px){.cmp,.grid{grid-template-columns:1fr}}
+.cmp .card{font-size:13px}.cmp h4{margin:0 0 6px;font-size:13px}.cmp ul{margin:0;padding-left:18px;color:#3a3f63}
+</style></head><body>
+<div class="notice">MOCKUP, not the real app<small>Scene Studio, one shot, People section. Hover or Tab to the × to see the tooltip. Try each choice.</small></div>
+<div class="wrap">
+ <div class="card">
+  <div class="sh"><b>Shot 1</b><span class="chip">UI close-up (demo)</span></div>
+  <div class="hint">Narration  Beli pulsa? Ada 5%.</div>
+  <div class="k">Shot description</div>
+  <div class="desc">Medium close-up of the lead in a huge empty industrial hall, steel columns, dusty light beams. He looks up and slightly aside, then says calmly: "Beli pulsa? Ada 5%." Slow push-in.</div>
+  <div class="k">People</div>
+  <div id="area"></div>
+  <div class="k">Video settings (this shot only)</div>
+  <div class="grid"><div><small>Model</small>Default (Seedance 2.5)</div><div><small>Resolution</small>Default (720p)</div><div><small>Model audio</small><span id="ma">Default (follows voiceover: Off)</span></div></div>
+ </div>
+ <div class="cmp"><div class="card"><h4>How it behaves</h4><ul>
+  <li><b>Voice-over / Spoken line</b> work as today.</li>
+  <li><b>Closing the section</b> means no voice-over text and no spoken line are written into the description, and nothing is overridden. The chosen video model decides whether anyone speaks and in what voice.</li>
+  <li>The shot is saved as <i>Voice: video model decides</i>. <b>Model audio</b> then follows the model's own default.</li>
+  <li><b>Add voice control</b> brings the section back with its last choice.</li></ul></div>
+  <div class="card"><h4>For Freud</h4><ul>
+  <li>New per-shot value: voice_mode = voiceover | spoken | model (default today: voiceover or spoken must be picked).</li>
+  <li>When voice_mode = model, skip the "Apply" step and skip the "no voice sample" warning.</li>
+  <li>The Compose and AI Voice steps treat such a shot as "no separate voice track" and keep the audio the model made.</li>
+  <li>Tooltip text on the × exactly: "Leave voice generation decision to the chosen video model."</li></ul></div></div>
+</div>
+<script>
+(function(){
+var mode='spoken',closed=false,$=function(i){return document.getElementById(i)};
+function draw(){
+ var a=$('area');
+ if(closed){a.innerHTML='<div class="new"><div class="collapsed"><b style="color:var(--pri);font-size:12px">Voice</b><span class="st ok">Video model decides</span><span class="hint">Nothing is added to the description. The model creates any voice and sound itself.</span><button class="link" id="back">Add voice control</button></div></div>';$('ma').textContent='Default (model decides)';return}
+ var body='';
+ if(mode==='vo')body='<div class="hint" style="margin-top:8px">The narration is read by the AI voice you pick in the AI Voice step.</div><div class="w">One voice per picture: the narration above is read over the video.</div>';
+ else body='<div class="hint" style="margin-top:8px">The people on screen say these lines. Click Apply to write them into the shot description.</div><div class="hint">character004-male-sales</div><textarea class="ta" rows="2" placeholder="What this person says in this shot"></textarea><div style="margin-top:6px"><button class="btn">Apply</button></div><div class="w">character004-male-sales has no voice sample yet, so this shot uses the model\'s own voice. <u>Add a voice sample</u></div>';
+ a.innerHTML='<div class="voice"><div class="vh"><b>Voice</b><div class="seg" role="group" aria-label="Voice type"><button data-m="vo" aria-pressed="'+(mode==='vo')+'">Voice-over</button><button data-m="spoken" aria-pressed="'+(mode==='spoken')+'">Spoken line</button></div><span class="st">Not applied</span><span class="new" style="margin-left:auto;padding:0;border:0"><button class="x" id="cls" aria-label="Close this section: leave voice generation decision to the chosen video model">×<span class="tip" role="tooltip">Leave voice generation decision to the chosen video model.</span></button></span></div>'+body+'</div>';
+ $('ma').textContent='Default (follows voiceover: Off)'}
+document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+ if(t.dataset.m){mode=t.dataset.m;draw()}else if(t.id==='cls'){closed=true;draw()}else if(t.id==='back'){closed=false;draw()}});
+draw();})();
+</script></body></html>

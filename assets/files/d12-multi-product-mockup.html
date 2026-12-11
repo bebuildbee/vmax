@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D12 mockup: more than one product in a scene</title>
+<style>
+:root{--ink:#1f2340;--mut:#6b7094;--line:#e3e5f2;--pri:#4f46e5;--soft:#eef0ff;--bg:#f4f5fb;--red:#dc2626;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.notice{background:var(--red);color:#fff;padding:8px 16px;font-weight:600;text-align:center}.notice small{font-weight:400;opacity:.9;margin-left:6px}
+.wrap{max-width:980px;margin:0 auto;padding:14px 16px 40px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:10px 0 6px}
+label.l{display:block;font-size:12px;color:var(--mut);font-weight:600;margin:0 0 4px}
+select,input{width:100%;font:13px system-ui;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}@media(max-width:800px){.g3{grid-template-columns:1fr}}
+.new{position:relative;border:2px dashed var(--pri);border-radius:12px;padding:12px;background:#fafaff}
+.new:before{content:"NEW";position:absolute;top:-9px;left:10px;background:var(--pri);color:#fff;font:700 10px system-ui;border-radius:4px;padding:1px 6px}
+.prow{display:grid;grid-template-columns:22px 1.3fr 1fr 28px;gap:8px;align-items:end;margin-bottom:8px}.prow i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:12px;margin-bottom:6px}
+.rm{border:1px solid #f1c3c3;background:#fff;color:#b91c1c;border-radius:8px;height:34px;cursor:pointer}.add{border:1px dashed var(--pri);background:#fff;color:var(--pri);border-radius:8px;padding:.45em .9em;font:600 13px system-ui;cursor:pointer}.add[disabled]{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.ro{border:1px dashed var(--pri);border-radius:10px;background:#f4f3ff;padding:10px 12px;font:12px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap}.ro b{font:700 12px system-ui;color:var(--pri)}
+.hint{font-size:12px;color:var(--mut)}.refs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.refs div{width:96px;font-size:11px;color:var(--mut)}.refs b{display:grid;place-items:center;height:58px;border-radius:8px;background:#e8ecf6;color:var(--pri);font-size:11px;margin-bottom:2px;text-align:center;padding:2px}
+.w{font-size:12.5px;border-radius:8px;padding:7px 10px;margin-top:8px;background:#fff7e6;border:1px solid #f5c36b;color:#6b4a0f}
+</style></head><body>
+<div class="notice">MOCKUP, not the real app<small>Scene Studio, one shot, Scene &amp; Objects. Add a second product and choose how each appears.</small></div>
+<div class="wrap"><div class="card">
+ <div class="k" style="margin-top:0">Scene &amp; objects</div>
+ <div class="g3"><div><label class="l">Location</label><select><option>Industrial_Background.png</option></select></div>
+  <div style="grid-column:span 1"><label class="l">Campaign</label><select><option>None</option></select></div><div></div></div>
+ <div class="k">Products in this shot</div>
+ <div class="new" id="box"></div>
+ <div class="k">Sent with the description · read-only</div>
+ <div class="ro" id="ro"></div>
+ <div class="hint" style="margin-top:6px" id="ri"></div><div class="refs" id="refs"></div>
+</div>
+<div class="card" style="font-size:13px"><b>For Freud</b><ul style="margin:6px 0 0;padding-left:18px;color:#3a3f63">
+ <li>Today the Product field takes one product. Make it a list, in order, each with a role: <i>On screen</i> (the app or page is shown on a phone or monitor), <i>In hand</i>, <i>On table</i>, <i>Background</i>.</li>
+ <li>The role is written into the shot description next to the product, so the model knows what to draw and where.</li>
+ <li>Each product sends its own reference image. Confirm the maximum reference images per shot with the video model and show a counter; the button stops at the limit.</li>
+ <li>Keep one product as it works today: no role needed, nothing changes for existing shots.</li>
+ <li>Same list should be allowed in Beginner mode's template slot {{product}} later.</li></ul></div></div>
+<script>
+(function(){
+var CAT=['Allo Bank PayLater, successful payment page','Coffee Bean Iced Coffee','50% Discount - Transaction Flow'],ROLES=['On screen','In hand','On table','Background'],MAXP=3,MAXREF=4;
+var P=[{n:CAT[0],r:'On screen'},{n:CAT[1],r:'In hand'}],$=function(i){return document.getElementById(i)};
+function opt(a,s){return a.map(function(x){return '<option'+(x===s?' selected':'')+'>'+x+'</option>'}).join('')}
+function draw(){
+ var h='';P.forEach(function(p,i){h+='<div class="prow"><i>'+(i+1)+'</i><div><label class="l" for="pn'+i+'">Product '+(i+1)+'</label><select id="pn'+i+'" data-n="'+i+'">'+opt(CAT,p.n)+'</select></div><div><label class="l" for="pr'+i+'">How it appears</label><select id="pr'+i+'" data-r="'+i+'">'+opt(ROLES,p.r)+'</select></div><button class="rm" data-d="'+i+'" aria-label="Remove product '+(i+1)+'"'+(P.length<2?' disabled style="opacity:.4"':'')+'>×</button></div>'});
+ h+='<button class="add" id="add"'+(P.length>=MAXP||2+P.length>=MAXREF?' disabled':'')+'>+ Add another product</button> <span class="hint">'+P.length+' products · the video model takes at most '+MAXREF+' reference images, so the button stops there (limit to confirm with Freud)</span>';
+ $('box').innerHTML=h;
+ var t='<b>Products</b>\n';P.forEach(function(p,i){t+=(i+1)+'. {{product'+(i+1)+'}} = '+p.n+' ('+p.r.toLowerCase()+')\n'});
+ t+='\nShot text gets:\n';
+ t+=P.map(function(p){var m={'On screen':'is clearly shown on a phone screen','In hand':'is held in the lead\'s hand','On table':'sits on the table in front of the lead','Background':'is visible in the background'};return '"'+p.n+'" '+m[p.r]+'.'}).join(' ');
+ $('ro').textContent=t.replace('<b>','').replace('</b>','');
+ var ref=2+P.length;$('ri').innerHTML='Reference images this shot sends: '+ref+' of '+MAXREF+(ref>MAXREF?' <b style="color:#b91c1c">over the limit</b>':'');
+ var r='<div><b>Lead</b>Image 1</div><div><b>Location</b>Image 2</div>';P.forEach(function(p,i){r+='<div><b>'+p.n.split(',')[0].split(' - ')[0]+'</b>Image '+(i+3)+'</div>'});$('refs').innerHTML=r}
+document.addEventListener('click',function(e){var t=e.target;
+ if(t.id==='add'&&P.length<MAXP){var u=CAT.filter(function(c){return !P.some(function(p){return p.n===c})})[0]||CAT[0];P.push({n:u,r:'On table'});draw()}
+ else if(t.dataset&&t.dataset.d!==undefined&&P.length>1){P.splice(+t.dataset.d,1);draw()}});
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset.n!==undefined)P[+t.dataset.n].n=t.value;else if(t.dataset.r!==undefined)P[+t.dataset.r].r=t.value;draw()});
+draw();})();
+</script></body></html>

@@ -26,7 +26,7 @@ body.review tr:last-child td.tc{border-bottom:2px solid var(--pri)}
 .foot .r{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.foot small{color:var(--mut);font-size:12px}
 .new{position:relative;border:2px dashed var(--pri);border-radius:10px;padding:10px 12px 12px;margin:10px 0;background:#fafaff}
 .new:before{content:"NEW";position:absolute;top:-9px;left:10px;background:var(--pri);color:#fff;font:700 10px system-ui;border-radius:4px;padding:1px 6px}
-.nonew{display:none}body.review .new{display:block}body.review .old{display:none}.old{margin:10px 0}
+.new{display:none}body.review .new{display:block}body.review .old{display:none}.old{margin:10px 0}
 .bd{position:fixed;inset:0;background:rgba(31,35,64,.55);display:none;align-items:flex-start;justify-content:center;padding:18px 10px;overflow:auto;z-index:20}.bd.on{display:flex}
 .dlg{background:#fff;border-radius:14px;width:min(820px,100%);box-shadow:0 12px 50px rgba(0,0,0,.3)}
 .dlg h3{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between}
@@ -40,33 +40,33 @@ mark{background:#fff3a8;border-radius:3px;padding:0 2px}
 .hint{font-size:12px;color:var(--mut);margin:4px 0 0}.undo{border:0;background:none;color:var(--pri);font-weight:600;cursor:pointer;font-size:12px;padding:0}
 .refs{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.refs div{width:92px;font-size:11px;color:var(--mut)}.refs b{display:grid;place-items:center;height:56px;border-radius:8px;background:#e8ecf6;color:var(--pri);font-size:11px;margin-bottom:2px}
 @media(max-width:700px){.row2,.mp{grid-template-columns:1fr}}
-</style></head><body>
+.pc{display:flex;flex-wrap:wrap;gap:4px;align-items:center;max-width:230px}.pc .pill{margin:0}.pc .pill button{border:0;background:none;color:var(--pri);cursor:pointer;font-weight:700;padding:0 0 0 4px}.pc select{width:auto;font-size:12px;padding:3px 6px}.rm{border:1px solid #f1c3c3;background:#fff;color:#b91c1c;border-radius:8px;font:600 12px system-ui;padding:.4em .7em;cursor:pointer}.rm[disabled]{opacity:.4;cursor:not-allowed}.tag{font-size:10.5px;color:var(--pri);font-weight:700;display:block}</style></head><body>
 <div class="notice">MOCKUP, not the real app<small>Shows the Review step of Beginner mode. Click through it; the rest of the app is as it is today.</small></div>
 <div class="wrap">
  <div class="try"><ol id="guide">
   <li data-s="0">Review step today-plus: Produce is hidden. Click <b>Template Review Confirmed</b>.</li>
   <li data-s="1">The Template column lights up. Open each row's template button (3 rows).</li>
   <li data-s="2">In the dialog: add a Storyline twist, apply it, set the locations, then Use this one.</li>
-  <li data-s="3">When all rows are reviewed, <b>Produce</b> appears with the price.</li></ol>
+  <li data-s="3">Also try: add a second persona to a row, remove a row with <b>Remove</b>. When all rows are reviewed, <b>Produce</b> appears with the price.</li></ol>
   <button class="btn" id="reset">Reset demo</button></div>
 
  <div class="steps"><span><i>✓</i><b>Templates</b> 3 picked</span><span><i>✓</i><b>Products</b> 1 product</span><span class="cur"><i>3</i><b>Review</b></span></div>
  <div class="panel">
-  <table><thead><tr><th>#</th><th>Brand</th><th>Product</th><th>Persona</th><th>Market</th><th>Campaign</th><th class="tc">Template<span class="tcnote">Review every row</span></th><th>Music</th><th>Overlay</th></tr></thead>
+  <table><thead><tr><th>#</th><th>Brand</th><th>Product</th><th>Persona</th><th>Market</th><th>Campaign</th><th class="tc">Template<span class="tcnote">Review every row</span></th><th>Music</th><th>Overlay</th><th>Remove</th></tr></thead>
   <tbody id="rows"></tbody></table>
   <div class="foot"><button class="btn">Back</button><div class="r" id="fr"></div></div>
  </div>
 </div>
 
 <div class="bd" id="bd"><div class="dlg" role="dialog" aria-modal="true" aria-label="Template for this row">
- <h3><span id="dt">Mega Travel Care × character015-female-tea-artist</span><button class="btn" id="cl0" aria-label="Close">×</button></h3>
+ <h3><span id="dt"></span><button class="btn" id="cl0" aria-label="Close">×</button></h3>
  <div class="db">
   <label class="l">Template</label><select disabled><option id="tn">SampleVideo-001</option></select>
   <div class="new"><label class="l" style="margin-top:0" for="tw">Storyline twist (optional)</label>
    <textarea id="tw" rows="2" placeholder="e.g. Her friend is secretly planning the trip as a surprise gift"></textarea>
    <div style="display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap"><button class="btn p" id="ap">Apply twist to the text</button><button class="undo" id="un" hidden>Undo twist</button></div>
    <p class="hint">Keeps the headings, the shot count and the order of the text below. Only the story lines change. You can still edit the text by hand.</p></div>
-  <label class="l">Yellow = what this rewrite changed</label><div class="prev" id="pv"></div>
+  <label class="l">Yellow = what changed in the text (story twist, personas, locations)</label><div class="prev" id="pv"></div>
   <label class="l" for="tx">Text (edit it and yours is what gets sent)</label><textarea id="tx" rows="9"></textarea>
   <div class="old"><label class="l">Reference images this row sends</label><div class="hint">Location (in the text): one place only, <b>travel-pegunungan.png</b>. Today the whole film is set in one location.</div></div>
   <div class="new"><label class="l" style="margin-top:0">Locations (always optional): where each of your places goes</label>
@@ -83,46 +83,69 @@ mark{background:#fff3a8;border-radius:3px;padding:0 2px}
 (function(){
 var PLACES=['Modern apartment living room','Cosmetics boutique','Restaurant entrance','Casual restaurant dining table','Mall ice cream parlor','Outdoor pedestrian shopping street'];
 var MINE=['travel-pegunungan','travel-pantai','travel-accommodation'];
-var BASE=["Generate a 20-second film from the provided first frame.","","Core concept:","A bright commercial lifestyle film for Mega Insurance's Mega Travel Care, presented by character015-female-tea-artist. Smooth tracking piece in 12 shots across 6 locations.","","Main character:","character015-female-tea-artist, the presenter of the film. Same face, same hairstyle, same outfit and identity in every shot.","","Storyline:","Shots 1-4: She plans a trip and checks Mega Travel Care on her phone.","Shots 5-8: She walks through the places on her way, calm because she is covered.","Shots 9-12: She ends the day happy, with Mega Travel Care in her hand."];
+var PEOPLE=['character015-female-tea-artist','character007-female-waitress','character004-male-sales','character005-male-entrepreneur'];
 var TW={9:"Shots 1-4: She finds a trip booking she did not make, and checks Mega Travel Care on her phone.",10:"Shots 5-8: She follows the clues through the places, calm because she is covered.",11:"Shots 9-12: Her friend appears: the trip was a surprise gift, and Mega Travel Care is in her hand."};
-var st={confirmed:false,rev:[0,0,0],cur:0,twisted:false};
+var NEXT=4;
+function newRows(){return [{id:1,n:1,rev:0,p:[PEOPLE[0]]},{id:2,n:2,rev:0,p:[PEOPLE[0]]},{id:3,n:3,rev:0,p:[PEOPLE[0]]}]}
+var st={confirmed:false,rows:newRows(),cur:null,twisted:false,lm:['','','','','','']};
 var $=function(i){return document.getElementById(i)};
 function money(n){return 'Rp '+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function row(id){return st.rows.filter(function(r){return r.id===id})[0]}
 function draw(){
  document.body.classList.toggle('review',st.confirmed);
- var n=st.rev.filter(Boolean).length,h='';
- for(var i=0;i<3;i++)h+='<tr><td>'+(i+1)+'</td><td><span class="brand">Mega Insurance</span></td><td>Mega Travel Care</td><td>character015-female-tea-artist</td><td>Auto</td><td>No campaign slot</td><td class="tc"><button class="tplbtn" data-i="'+i+'">SampleVideo-00'+(i+1)+' ▸</button>'+(st.confirmed?'<br><span class="chip '+(st.rev[i]?'yes':'no')+'">'+(st.rev[i]?'Reviewed ✓':'Not reviewed')+'</span>':'')+'</td><td>No music</td><td>None</td></tr>';
+ var R=st.rows,n=R.filter(function(r){return r.rev}).length,h='';
+ R.forEach(function(r,i){
+  var pc=r.p.map(function(p,k){return '<span class="pill">'+p+(r.p.length>1?'<button data-rp="'+r.id+'" data-k="'+k+'" aria-label="Remove '+p+'">×</button>':'')+'</span>'}).join('');
+  if(r.p.length<3)pc+='<select data-ap="'+r.id+'" aria-label="Add a persona to row '+(i+1)+'"><option value="">+ Add persona</option>'+PEOPLE.filter(function(p){return r.p.indexOf(p)<0}).map(function(p){return '<option>'+p+'</option>'}).join('')+'</select>';
+  h+='<tr><td>'+(i+1)+'</td><td><span class="brand">Mega Insurance</span></td><td>Mega Travel Care</td><td><div class="pc">'+pc+'</div><span class="tag">Pick up to 3 personas</span></td><td>Auto</td><td>No campaign slot</td><td class="tc"><button class="tplbtn" data-id="'+r.id+'">SampleVideo-00'+r.n+' ▸</button>'+(st.confirmed?'<br><span class="chip '+(r.rev?'yes':'no')+'">'+(r.rev?'Reviewed ✓':'Not reviewed')+'</span>':'')+'</td><td>No music</td><td>None</td><td><button class="rm" data-rm="'+r.id+'"'+(R.length<2?' disabled title="Keep at least one video"':'')+' aria-label="Remove video '+(i+1)+' from this batch">Remove</button></td></tr>'});
  $('rows').innerHTML=h;
- var f=$('fr');
- if(!st.confirmed)f.innerHTML='<small>Check every template before you can produce.</small><button class="btn p" id="conf">Template Review Confirmed</button>';
- else if(n<3)f.innerHTML='<small>'+n+' of 3 templates reviewed. Open each highlighted template.</small><button class="btn" disabled>Template Review Confirmed ✓</button>';
- else f.innerHTML='<small>'+money(34002)+' each · 3 videos</small><button class="btn p">Produce · about '+money(34002*3)+'</button>';
- var s=!st.confirmed?0:n<3?(n?2:1):3;
+ var f=$('fr'),c=R.length;
+ if(!st.confirmed)f.innerHTML='<small>'+c+' video'+(c>1?'s':'')+' in this batch. Check every template before you can produce.</small><button class="btn p" id="conf">Template Review Confirmed</button>';
+ else if(n<c)f.innerHTML='<small>'+n+' of '+c+' templates reviewed. Open each highlighted template.</small><button class="btn" disabled>Template Review Confirmed ✓</button>';
+ else f.innerHTML='<small>'+money(34002)+' each · '+c+' video'+(c>1?'s':'')+'</small><button class="btn p">Produce · about '+money(34002*c)+'</button>';
+ var s=!st.confirmed?0:n<c?(n?2:1):3;
  [].forEach.call(document.querySelectorAll('#guide li'),function(li){var k=+li.dataset.s;li.className=k<s?'done':k===s?'now':''});
 }
-function text(){var a=BASE.slice();if(st.twisted)for(var k in TW)a[k]=TW[k];return a}
-function show(){var a=text();$('tx').value=a.join('\n');
- $('pv').innerHTML=a.map(function(l,i){var e=l.replace(/&/g,'&amp;').replace(/</g,'&lt;');return (st.twisted&&TW[i])?'<mark>'+e+'</mark>':e}).join('\n');
- $('un').hidden=!st.twisted;var m=$('pv').querySelector('mark');$('pv').scrollTop=m?Math.max(0,m.offsetTop-30):0}
-function locs(){var sel=[].map.call(document.querySelectorAll('#mp select'),function(s){return s.value}),used=[];sel.forEach(function(v){if(v&&used.indexOf(v)<0)used.push(v)});
+/* Text is built from the row: personas, twisted story, mapped locations. changed[] marks lines to highlight */
+function build(){var r=row(st.cur),a=[],ch={};
+ function add(l,c){if(c)ch[a.length]=1;a.push(l)}
+ add("Generate a 20-second film from the provided first frame.");add("");add("Core concept:");
+ add("A bright commercial lifestyle film for Mega Insurance's Mega Travel Care, presented by "+r.p[0]+". Smooth tracking piece in 12 shots across 6 locations.");add("");
+ if(r.p.length===1){add("Main character:");add(r.p[0]+", the presenter of the film. Same face, same hairstyle, same outfit and identity in every shot.")}
+ else{add("Main character:");add(r.p[0]+", the presenter of the film (lead).");add("Also in the film: "+r.p.slice(1).join(", ")+". Each keeps the same face, hairstyle and outfit in every shot.",1)}
+ add("");add("Storyline:");
+ add(st.twisted?TW[9]:"Shots 1-4: She plans a trip and checks Mega Travel Care on her phone.",st.twisted);
+ add(st.twisted?TW[10]:"Shots 5-8: She walks through the places on her way, calm because she is covered.",st.twisted);
+ add(st.twisted?TW[11]:"Shots 9-12: She ends the day happy, with Mega Travel Care in her hand.",st.twisted);
+ add("");add("Locations ({{scene}}):");
+ PLACES.forEach(function(p,k){var m=st.lm[k];add((k+1)+". "+(m?m+".png  (replaces: "+p+")":p+"  (template place kept)"),!!m)});
+ return {a:a,ch:ch}}
+function show(){var b=build();$('tx').value=b.a.join('\n');
+ $('pv').innerHTML=b.a.map(function(l,i){var e=l.replace(/&/g,'&amp;').replace(/</g,'&lt;');return b.ch[i]?'<mark>'+e+'</mark>':e}).join('\n');
+ $('un').hidden=!st.twisted;var m=$('pv').querySelector('mark');$('pv').scrollTop=m?Math.max(0,m.offsetTop-30):0;
+ $('dt').textContent='Mega Travel Care × '+row(st.cur).p.join(' + ')}
+function locs(){var used=[];st.lm.forEach(function(v){if(v&&used.indexOf(v)<0)used.push(v)});
  $('cnt').textContent=used.length?used.length+' of your locations used in this row':'Template places kept as they are';
- var r='<div><b>Portrait</b>Image 1</div><div><b>Product</b>Image 2</div>';used.forEach(function(u,i){r+='<div><b>'+u.replace('travel-','')+'</b>Image '+(i+3)+'</div>'});$('refs').innerHTML=r.replace(/<div>/g,'<div>')}
-function open(i){st.cur=i;st.twisted=false;$('tn').textContent='SampleVideo-00'+(i+1);$('tw').value='';
+ var r='<div><b>Portrait</b>Image 1</div><div><b>Product</b>Image 2</div>';used.forEach(function(u,i){r+='<div><b>'+u.replace('travel-','')+'</b>Image '+(i+3)+'</div>'});$('refs').innerHTML=r}
+function open(id){st.cur=id;st.twisted=false;st.lm=['','','','','',''];var r=row(id);$('tn').textContent='SampleVideo-00'+r.n;$('tw').value='';
  var mp='';PLACES.forEach(function(p,k){mp+='<span>'+(k+1)+'. '+p+'</span><select data-k="'+k+'"><option value="">Keep template place</option>'+MINE.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select>'});$('mp').innerHTML=mp;
- var al=$('all');al.innerHTML='<option value="">Use one location everywhere…</option>'+MINE.map(function(m){return '<option>'+m+'</option>'}).join('');
+ $('all').innerHTML='<option value="">Use one location everywhere…</option>'+MINE.map(function(m){return '<option>'+m+'</option>'}).join('');
  show();locs();$('bd').classList.add('on');$('use').focus()}
 function close(){$('bd').classList.remove('on')}
-document.addEventListener('click',function(e){var t=e.target;
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset||{};
  if(t.id==='conf'){st.confirmed=true;draw()}
- else if(t.classList&&t.classList.contains('tplbtn'))open(+t.dataset.i);
+ else if(t.classList&&t.classList.contains('tplbtn'))open(+d.id);
+ else if(d.rm){if(st.rows.length>1){st.rows=st.rows.filter(function(r){return r.id!==+d.rm});draw()}}
+ else if(d.rp){var r=row(+d.rp);r.p.splice(+d.k,1);r.rev=0;draw()}
  else if(t.id==='ap'){st.twisted=true;show()}
  else if(t.id==='un'){st.twisted=false;show()}
- else if(t.id==='use'){if(st.confirmed)st.rev[st.cur]=1;close();draw()}
+ else if(t.id==='use'){if(st.confirmed)row(st.cur).rev=1;close();draw()}
  else if(t.id==='cl0'||t.id==='cl1'||t===$('bd'))close();
- else if(t.id==='reset'){st={confirmed:false,rev:[0,0,0],cur:0,twisted:false};close();draw()}});
+ else if(t.id==='reset'){st={confirmed:false,rows:newRows(),cur:null,twisted:false,lm:['','','','','','']};close();draw()}});
 document.addEventListener('change',function(e){var t=e.target;
- if(t.id==='all'){[].forEach.call(document.querySelectorAll('#mp select'),function(s){s.value=t.value});locs()}
- else if(t.closest&&t.closest('#mp'))locs()});
+ if(t.dataset&&t.dataset.ap){var r=row(+t.dataset.ap);if(t.value){r.p.push(t.value);r.rev=0;draw()}}
+ else if(t.id==='all'){[].forEach.call(document.querySelectorAll('#mp select'),function(s,k){s.value=t.value;st.lm[k]=t.value});show();locs()}
+ else if(t.closest&&t.closest('#mp')){st.lm[+t.dataset.k]=t.value;show();locs()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 draw();
 })();
