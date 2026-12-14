@@ -29,15 +29,10 @@ h4{margin:0 0 4px;font-size:14px}.hint{font-size:12.5px;color:var(--mut)}
 ul{margin:4px 0 0;padding-left:18px;color:#3a3f63;font-size:13px}.btn{font:600 12.5px system-ui;border:1px solid #c9ccf0;background:#fff;border-radius:8px;padding:.45em .9em;cursor:pointer}
 .sel{outline:2px solid #fff;box-shadow:0 0 0 2px var(--pri)}
 </style></head><body>
-<div class="notice">MOCKUP, not the real app<small>Compose › Edit timeline. Drag any tip (or focus a tip and press ← →). The dashed boxes are what is new.</small></div>
+<div class="notice">MOCKUP, not the real app<small>Compose › Edit timeline. Drag any tip (or focus a tip and press ← →). The dashed box and the highlighted left tips are what is new.</small></div>
 <div class="wrap">
  <div class="card">
-  <h4>Today</h4>
-  <div class="hint">Only the right tip of a Video shot or an Overlay can be dragged. The Subtitle has no bar at all.</div>
-  <div class="tl" id="old"></div>
- </div>
- <div class="card">
-  <h4>Requested</h4>
+  <h4>Edit timeline</h4>
   <div class="hint">All three rows (Video, Overlay, Subtitle) have a bar with a draggable tip at both ends. Trimming never changes the other clips. Each clip keeps at least 0.5 s and cannot grow past its source length (the pale ghost bar shows what was trimmed off).</div>
   <div class="tl" id="neu"></div>
   <div class="info" id="info"><div><small>Selected</small><b id="i1">Click a clip</b></div><div><small>Starts at</small><b id="i2">-</b></div><div><small>Length</small><b id="i3">-</b></div></div>
@@ -106,7 +101,7 @@ function build(id,both,showSub){
 }
 function snap(t,c,data){var pts=[0];data.forEach(function(o){if(o!==c){pts.push(o.s,o.e)}});var best=t;pts.forEach(function(p){if(Math.abs(p-t)<.25)best=p});return best}
 function info(c){if(this&&0)return;document.getElementById('i1').textContent=NAMES[c.r]+': '+c.n+(c.t?' ("'+c.t+'")':'');document.getElementById('i2').textContent=c.s.toFixed(1)+' s';document.getElementById('i3').textContent=(c.e-c.s).toFixed(1)+' s (source '+(c.b-c.a).toFixed(1)+' s)'}
-function init(){build('old',false,false);build('neu',true,true);
+function init(){build('neu',true,true);
  // mark new handles: left tips on all rows
  document.querySelectorAll('#neu .h.l').forEach(function(h){h.style.boxShadow='0 0 0 2px var(--pri)'});
  document.querySelectorAll('#neu .row').forEach(function(r,i){});
