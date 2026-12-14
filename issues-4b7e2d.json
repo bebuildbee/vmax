@@ -821,10 +821,10 @@
   },
   {
    "id": "D4",
-   "status": "Not fixed",
-   "priority": "P1",
-   "manualPriority": true,
-   "score": 15,
+   "status": "Fixed",
+   "priority": null,
+   "manualPriority": false,
+   "score": null,
    "severity": 3,
    "reach": 4,
    "ease": 3,
@@ -1319,7 +1319,7 @@
   {
    "id": "B9",
    "status": "Not fixed",
-   "priority": "P1",
+   "priority": "P2",
    "manualPriority": true,
    "score": 15,
    "severity": 3,
