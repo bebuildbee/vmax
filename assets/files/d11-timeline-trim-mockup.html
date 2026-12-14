@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D11 mockup: trim both tips on the Edit timeline</title>
+<style>
+:root{--ink:#1f2340;--mut:#6b7094;--line:#e3e5f2;--pri:#4f46e5;--soft:#eef0ff;--bg:#f4f5fb;--red:#dc2626;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.notice{background:var(--red);color:#fff;padding:8px 16px;font-weight:600;text-align:center}.notice small{font-weight:400;opacity:.9;margin-left:6px}
+.wrap{max-width:980px;margin:0 auto;padding:14px 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+h4{margin:0 0 4px;font-size:14px}.hint{font-size:12.5px;color:var(--mut)}
+.tl{margin-top:10px;position:relative;user-select:none;touch-action:none}
+.ruler{display:flex;margin-left:74px;font-size:11px;color:var(--mut);position:relative;height:18px}
+.ruler span{position:absolute;transform:translateX(-50%)}
+.row{display:flex;align-items:center;margin-top:6px}.row>b{width:74px;font-size:12px;color:var(--mut)}
+.lane{position:relative;height:46px;flex:1;background:repeating-linear-gradient(90deg,#f6f7fb 0 1px,transparent 1px 40px),#fbfbfe;border:1px solid var(--line);border-radius:8px}
+.clip{position:absolute;top:4px;height:36px;border-radius:7px;color:#fff;font:600 12px system-ui;display:flex;align-items:center;padding:0 16px;white-space:nowrap;overflow:hidden}
+.clip.v{background:#6366f1}.clip.o{background:#0ea5a4}.clip.s{background:#d97706}
+.clip small{font-weight:400;opacity:.85;margin-left:6px;overflow:hidden;text-overflow:ellipsis}
+.h{position:absolute;top:0;bottom:0;width:12px;background:rgba(255,255,255,.35);cursor:ew-resize;border:0;padding:0}
+.h:before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:2px;margin-left:-1px;background:#fff;border-radius:2px}
+.h.l{left:0;border-radius:7px 0 0 7px}.h.r{right:0;border-radius:0 7px 7px 0}
+.h:hover,.h:focus-visible{background:rgba(255,255,255,.65)}.h:focus-visible{outline:3px solid #f59e0b;outline-offset:1px;z-index:3}
+.h.old{background:rgba(255,255,255,.35)}
+.dis{opacity:.45;cursor:not-allowed}
+.new{position:relative;border:2px dashed var(--pri);border-radius:10px;padding:1px}
+.new:before{content:"NEW";position:absolute;top:-9px;left:8px;background:var(--pri);color:#fff;font:700 10px system-ui;border-radius:4px;padding:1px 6px;z-index:5}
+.tag{position:absolute;top:-22px;background:#1f2340;color:#fff;font-size:11.5px;border-radius:6px;padding:2px 7px;pointer-events:none;white-space:nowrap;transform:translateX(-50%);z-index:6;display:none}
+.info{margin-top:10px;font-size:13px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.info div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fafbff}.info small{display:block;color:var(--mut)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.cmp,.info{grid-template-columns:1fr}}
+ul{margin:4px 0 0;padding-left:18px;color:#3a3f63;font-size:13px}.btn{font:600 12.5px system-ui;border:1px solid #c9ccf0;background:#fff;border-radius:8px;padding:.45em .9em;cursor:pointer}
+.sel{outline:2px solid #fff;box-shadow:0 0 0 2px var(--pri)}
+</style></head><body>
+<div class="notice">MOCKUP, not the real app<small>Compose › Edit timeline. Drag any tip (or focus a tip and press ← →). The dashed boxes are what is new.</small></div>
+<div class="wrap">
+ <div class="card">
+  <h4>Today</h4>
+  <div class="hint">Only the right tip of a Video shot or an Overlay can be dragged. The Subtitle has no bar at all.</div>
+  <div class="tl" id="old"></div>
+ </div>
+ <div class="card">
+  <h4>Requested</h4>
+  <div class="hint">All three rows (Video, Overlay, Subtitle) have a bar with a draggable tip at both ends. Trimming never changes the other clips. Each clip keeps at least 0.5 s and cannot grow past its source length (the pale ghost bar shows what was trimmed off).</div>
+  <div class="tl" id="neu"></div>
+  <div class="info" id="info"><div><small>Selected</small><b id="i1">Click a clip</b></div><div><small>Starts at</small><b id="i2">-</b></div><div><small>Length</small><b id="i3">-</b></div></div>
+  <p style="margin:10px 0 0"><button class="btn" id="reset">Reset all</button></p>
+ </div>
+ <div class="cmp">
+  <div class="card"><h4>Request</h4><ul>
+   <li>Left tip on Video and Overlay: trims the beginning (the start moves right, the clip keeps its source audio and picture in sync).</li>
+   <li>Subtitle: new bar on the timeline, same look and behaviour as Video and Overlay, both tips draggable. Trimming it only changes when the text shows; the words stay in the subtitle editor.</li>
+   <li>Snap to the playhead and to neighbouring clip edges (hold Alt to turn off).</li>
+   <li>Keyboard: Tab to a tip, ← → move 0.1 s, Shift+← → move 1 s.</li>
+  </ul></div>
+  <div class="card"><h4>Please confirm</h4><ul>
+   <li>Request: after trimming a start, should the gap stay (as in this mockup) or close up automatically?</li>
+   <li>Request: does the exported video use the trimmed range exactly (frame accurate)?</li>
+   <li>Request: should long subtitles split when the bar is made shorter, or only fade out early?</li>
+  </ul></div>
+ </div>
+</div>
+<script>
+var PX=30,TOT=30,MIN=.5;
+var BASE=[
+ {r:'v',n:'Shot 1',s:0,e:8,a:0,b:8},{r:'v',n:'Shot 2',s:8,e:17,a:8,b:17},{r:'v',n:'Shot 3',s:17,e:25,a:17,b:25},
+ {r:'o',n:'Promo banner',s:2,e:12,a:1,b:14},{r:'o',n:'App store badge',s:20,e:25,a:19,b:26},
+ {r:'s',n:'Subtitle',s:1,e:7,a:0.5,b:8,t:'Beli pulsa? Ada 5%.'},{r:'s',n:'Subtitle',s:9,e:16,a:8.5,b:17,t:'Diskon 5% setiap hari.'}
+];
+var NAMES={v:'Video',o:'Overlay',s:'Subtitle'};
+function build(id,both,showSub){
+ var host=document.getElementById(id);host.innerHTML='';
+ var ru=document.createElement('div');ru.className='ruler';ru.style.width=(74+TOT*PX)+'px';
+ for(var t=0;t<=TOT;t+=5){var sp=document.createElement('span');sp.style.left=(t*PX)+'px';sp.textContent=t+'s';ru.appendChild(sp)}
+ host.appendChild(ru);
+ var data=BASE.map(function(c){return Object.assign({},c)});
+ ['v','o','s'].forEach(function(r){
+  var row=document.createElement('div');row.className='row';row.innerHTML='<b>'+NAMES[r]+'</b>';
+  var lane=document.createElement('div');lane.className='lane';lane.style.maxWidth=(TOT*PX)+'px';
+  if(r==='s'&&!showSub){lane.innerHTML='<span class="hint" style="position:absolute;left:10px;top:12px">No Subtitle bar on the timeline today</span>';row.appendChild(lane);host.appendChild(row);return}
+  data.filter(function(c){return c.r===r}).forEach(function(c){
+   var gh=document.createElement('div');gh.className='clip';gh.style.cssText='left:'+c.a*PX+'px;width:'+(c.b-c.a)*PX+'px;background:rgba(120,125,170,.14);border:1px dashed #b9bcd8;color:transparent';
+   if(both)lane.appendChild(gh);
+   var el=document.createElement('div');el.className='clip '+c.r;el.tabIndex=-1;
+   el.innerHTML='<span>'+c.n+'</span>'+(c.t?'<small>'+c.t+'</small>':'');
+   var tag=document.createElement('div');tag.className='tag';lane.appendChild(tag);
+   function paint(){el.style.left=c.s*PX+'px';el.style.width=(c.e-c.s)*PX+'px'}
+   function mk(side,enabled){
+    var h=document.createElement('button');h.className='h '+side+(enabled?'':' dis');h.setAttribute('aria-label',(side==='l'?'Trim start of ':'Trim end of ')+c.n);
+    if(!enabled){h.disabled=true;h.title='Not available today';el.appendChild(h);return}
+    function move(dx,fin){
+     if(side==='l'){c.s=Math.min(Math.max(c.a,dx),c.e-MIN)}else{c.e=Math.max(Math.min(c.b,dx),c.s+MIN)}
+     c.s=Math.round(c.s*10)/10;c.e=Math.round(c.e*10)/10;paint();
+     tag.style.display='block';tag.style.left=((side==='l'?c.s:c.e)*PX)+'px';tag.textContent=(side==='l'?'start ':'end ')+(side==='l'?c.s:c.e).toFixed(1)+'s';
+     info(c);if(fin)setTimeout(function(){tag.style.display='none'},700)}
+    h.addEventListener('pointerdown',function(ev){ev.preventDefault();h.setPointerCapture(ev.pointerId);var L=lane.getBoundingClientRect().left;
+     function mv(e){var t=(e.clientX-L)/PX;if(!e.altKey)t=snap(t,c,data);move(t)}
+     function up(){h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);move(side==='l'?c.s:c.e,true)}
+     h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up)});
+    h.addEventListener('keydown',function(e){var st=e.shiftKey?1:.1;if(e.key==='ArrowLeft'){e.preventDefault();move((side==='l'?c.s:c.e)-st,true)}if(e.key==='ArrowRight'){e.preventDefault();move((side==='l'?c.s:c.e)+st,true)}});
+    el.appendChild(h)}
+   mk('l',both);mk('r',true);
+   el.addEventListener('click',function(){info(c);document.querySelectorAll('#neu .clip').forEach(function(x){x.classList.remove('sel')});if(both)el.classList.add('sel')});
+   paint();lane.appendChild(el);
+   if(both&&(r==='s'||true)){ }
+  });
+  if(both&&(r==='s')){lane.classList.add('new')}
+  row.appendChild(lane);host.appendChild(row)});
+}
+function snap(t,c,data){var pts=[0];data.forEach(function(o){if(o!==c){pts.push(o.s,o.e)}});var best=t;pts.forEach(function(p){if(Math.abs(p-t)<.25)best=p});return best}
+function info(c){if(this&&0)return;document.getElementById('i1').textContent=NAMES[c.r]+': '+c.n+(c.t?' ("'+c.t+'")':'');document.getElementById('i2').textContent=c.s.toFixed(1)+' s';document.getElementById('i3').textContent=(c.e-c.s).toFixed(1)+' s (source '+(c.b-c.a).toFixed(1)+' s)'}
+function init(){build('old',false,false);build('neu',true,true);
+ // mark new handles: left tips on all rows
+ document.querySelectorAll('#neu .h.l').forEach(function(h){h.style.boxShadow='0 0 0 2px var(--pri)'});
+ document.querySelectorAll('#neu .row').forEach(function(r,i){});
+}
+document.getElementById('reset').onclick=init;init();
+</script></body></html>

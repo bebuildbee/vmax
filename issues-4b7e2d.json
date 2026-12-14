@@ -1060,7 +1060,7 @@
    "group": "Director mode",
    "source": "Live review",
    "title": "Subtitle controls and drag-to-crop on the Edit timeline: crop from the start tip, and a subtitle bar with both tips",
-   "note": "On the Edit timeline, dragging the right tip shortens a Video shot or an Overlay today (green boxes). Users also need to crop from the start tip, and the Subtitle bar needs both tips (red boxes). Needed on all three rows, at both tips, so users can trim the beginning or the end of any clip, overlay or subtitle. Merged from #15: subtitle editing exists in a later build, but there is no control over cropping the subtitle and no subtitle bar on the timeline. The Subtitle bar should appear on the timeline like Video and Overlay, with both tips draggable.",
+   "note": "On the Edit timeline, dragging the right tip shortens a Video shot or an Overlay today (green boxes). Users also need to crop from the start tip, and the Subtitle bar needs both tips (red boxes). Needed on all three rows, at both tips, so users can trim the beginning or the end of any clip, overlay or subtitle. Mockup attached below for the request. Merged from #15: subtitle editing exists in a later build, but there is no control over cropping the subtitle and no subtitle bar on the timeline. The Subtitle bar should appear on the timeline like Video and Overlay, with both tips draggable.",
    "related": "Merged with #15.",
    "details": null,
    "promptTemplate": null,
@@ -1070,7 +1070,12 @@
     "assets/img/tracker/t15-1.jpg",
     "assets/img/tracker/t15-2.jpg"
    ],
-   "files": []
+   "files": [
+    {
+     "url": "assets/files/d11-timeline-trim-mockup.html",
+     "label": "Download the timeline trim mockup (.html)"
+    }
+   ]
   },
   {
    "id": "B1",
