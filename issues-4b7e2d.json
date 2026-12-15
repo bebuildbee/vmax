@@ -1,6 +1,6 @@
 {
  "name": "VMax issue tracker",
- "updated": "Mon 14 Dec 2026",
+ "updated": "Tue 15 Dec 2026",
  "statuses": {
   "solved": "Fixed",
   "pending": "Not fixed",
@@ -253,7 +253,7 @@
   {
    "id": "#10",
    "status": "Not fixed",
-   "priority": "P1",
+   "priority": "P2",
    "manualPriority": true,
    "score": 16,
    "severity": 3,
