@@ -16,13 +16,16 @@ select,input{width:100%;font:13px system-ui;border:1px solid var(--line);border-
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .ro{border:1px dashed var(--pri);border-radius:10px;background:#f4f3ff;padding:10px 12px;font:12px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap}.ro b{font:700 12px system-ui;color:var(--pri)}
 .hint{font-size:12px;color:var(--mut)}.refs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.refs div{width:96px;font-size:11px;color:var(--mut)}.refs b{display:grid;place-items:center;height:58px;border-radius:8px;background:#e8ecf6;color:var(--pri);font-size:11px;margin-bottom:2px;text-align:center;padding:2px}
+.lock{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12.5px;border-radius:8px;padding:8px 10px;background:#fff7e6;border:1px solid #f5c36b;color:#6b4a0f}.lock button{font:600 12.5px system-ui;border:1px solid #d9a441;background:#fff;color:#6b4a0f;border-radius:8px;padding:.35em .8em;cursor:pointer}.ok{font-size:12.5px;border-radius:8px;padding:7px 10px;margin-top:8px;background:#e8f7ee;border:1px solid #b8e3c8;color:#14532d}
 .w{font-size:12.5px;border-radius:8px;padding:7px 10px;margin-top:8px;background:#fff7e6;border:1px solid #f5c36b;color:#6b4a0f}
 </style></head><body>
-<div class="notice">MOCKUP, not the real app<small>Scene Studio, one shot, Scene &amp; Objects. Add a second product and choose how each appears.</small></div>
+<div class="notice">MOCKUP, not the real app<small>Scene Studio, one shot. Pick the Model first: more than one product works only with Seedance 2.5.</small></div>
 <div class="wrap"><div class="card">
  <div class="k" style="margin-top:0">Scene &amp; objects</div>
  <div class="g3"><div><label class="l">Location</label><select><option>Industrial_Background.png</option></select></div>
   <div style="grid-column:span 1"><label class="l">Campaign</label><select><option>None</option></select></div><div></div></div>
+ <div class="k">Video settings (this shot only)</div>
+ <div class="g3"><div><label class="l" for="model">Model</label><select id="model"></select></div><div></div><div></div></div>
  <div class="k">Products in this shot</div>
  <div class="new" id="box"></div>
  <div class="k">Sent with the description · read-only</div>
@@ -32,27 +35,35 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="card" style="font-size:13px"><b>Request</b><ul style="margin:6px 0 0;padding-left:18px;color:#3a3f63">
  <li>Today the Product field takes one product. Make it a list, in order, each with a role: <i>On screen</i> (the app or page is shown on a phone or monitor), <i>In hand</i>, <i>On table</i>, <i>Background</i>.</li>
  <li>The role is written into the shot description next to the product, so the model knows what to draw and where.</li>
- <li>Each product sends its own reference image. Confirm the maximum reference images per shot with the video model and show a counter; the button stops at the limit.</li>
+ <li><b>More than one product only with Seedance 2.5.</b> Other models take at most 3 reference images (lead, location and one product), so with them the Product list shows one product and the + button is disabled with the reason. Seedance 2.5 (also when Model is Default) allows the list.</li>
+ <li>Switching the model from Seedance 2.5 to another one keeps Product 1 and tells the user the others are on hold; switching back restores them. Nothing is deleted silently.</li>
+ <li>Each product sends its own reference image. Show a counter; the button stops at the limit of the chosen model (assumed 3 images for the other models and 9 for Seedance 2.5; Request: please confirm both numbers, and whether Seedance 2.5 Flash counts as Seedance 2.5).</li>
  <li>Keep one product as it works today: no role needed, nothing changes for existing shots.</li>
  <li>Same list should be allowed in Beginner mode's template slot {{product}} later.</li></ul></div></div>
 <script>
 (function(){
-var CAT=['Allo Bank PayLater, successful payment page','Coffee Bean Iced Coffee','50% Discount - Transaction Flow'],ROLES=['On screen','In hand','On table','Background'],MAXP=3,MAXREF=4;
-var P=[{n:CAT[0],r:'On screen'},{n:CAT[1],r:'In hand'}],$=function(i){return document.getElementById(i)};
+var CAT=['Allo Bank PayLater, successful payment page','Coffee Bean Iced Coffee','50% Discount - Transaction Flow','Allo Bank PayLater, limit page','Allo Bank card','Pulsa top-up page','Bill payment page'],ROLES=['On screen','In hand','On table','Background'];
+var MODELS=[['Default (Seedance 2.5)',9],['Seedance 2.0 · up to 15s',3],['Seedance 2.5 · up to 30s',9],['Seedance 2.5 Flash · up to 30s · max 720p',3],['Omni · up to 15s · audio built in',3],['VMAX Model · up to 15s · 720p · audio built in',3]];
+var model=0,P=[{n:CAT[0],r:'On screen'},{n:CAT[1],r:'In hand'}],$=function(i){return document.getElementById(i)};
+function maxref(){return MODELS[model][1]}function multi(){return maxref()>3}
 function opt(a,s){return a.map(function(x){return '<option'+(x===s?' selected':'')+'>'+x+'</option>'}).join('')}
 function draw(){
- var h='';P.forEach(function(p,i){h+='<div class="prow"><i>'+(i+1)+'</i><div><label class="l" for="pn'+i+'">Product '+(i+1)+'</label><select id="pn'+i+'" data-n="'+i+'">'+opt(CAT,p.n)+'</select></div><div><label class="l" for="pr'+i+'">How it appears</label><select id="pr'+i+'" data-r="'+i+'">'+opt(ROLES,p.r)+'</select></div><button class="rm" data-d="'+i+'" aria-label="Remove product '+(i+1)+'"'+(P.length<2?' disabled style="opacity:.4"':'')+'>×</button></div>'});
- h+='<button class="add" id="add"'+(P.length>=MAXP||2+P.length>=MAXREF?' disabled':'')+'>+ Add another product</button> <span class="hint">'+P.length+' products · the video model takes at most '+MAXREF+' reference images, so the button stops there (limit to be confirmed: request)</span>';
+ $('model').innerHTML=MODELS.map(function(m,i){return '<option value="'+i+'"'+(i===model?' selected':'')+'>'+m[0]+'</option>'}).join('');
+ var MAXREF=maxref(),V=multi()?P:P.slice(0,1),held=P.length-V.length,h='';V.forEach(function(p,i){h+='<div class="prow"><i>'+(i+1)+'</i><div><label class="l" for="pn'+i+'">Product '+(i+1)+'</label><select id="pn'+i+'" data-n="'+i+'">'+opt(CAT,p.n)+'</select></div><div><label class="l" for="pr'+i+'">How it appears</label><select id="pr'+i+'" data-r="'+i+'">'+opt(ROLES,p.r)+'</select></div><button class="rm" data-d="'+i+'" aria-label="Remove product '+(i+1)+'"'+(V.length<2?' disabled style="opacity:.4"':'')+'>×</button></div>'});
+ h+='<button class="add" id="add"'+(!multi()||2+V.length>=MAXREF?' disabled':'')+'>+ Add another product</button> <span class="hint">'+V.length+(V.length===1?' product':' products')+' · '+MAXREF+' reference images at most with this model</span>';
+ if(!multi())h+='<div class="lock"><span><b>One product only with this model.</b> More than one product (more than 3 reference images) is available only with Seedance 2.5.'+(held?' '+held+' other '+(held===1?'product is on hold and comes':'products are on hold and come')+' back if you switch to Seedance 2.5.':'')+'</span><button id="sw">Use Seedance 2.5</button></div>';
+ else h+='<div class="ok">Seedance 2.5 selected: you can add more than one product.</div>';
  $('box').innerHTML=h;
- var t='<b>Products</b>\n';P.forEach(function(p,i){t+=(i+1)+'. {{product'+(i+1)+'}} = '+p.n+' ('+p.r.toLowerCase()+')\n'});
+ var t='<b>Products</b>\n';V.forEach(function(p,i){t+=(i+1)+'. {{product'+(i+1)+'}} = '+p.n+' ('+p.r.toLowerCase()+')\n'});
  t+='\nShot text gets:\n';
- t+=P.map(function(p){var m={'On screen':'is clearly shown on a phone screen','In hand':'is held in the lead\'s hand','On table':'sits on the table in front of the lead','Background':'is visible in the background'};return '"'+p.n+'" '+m[p.r]+'.'}).join(' ');
+ t+=V.map(function(p){var m={'On screen':'is clearly shown on a phone screen','In hand':'is held in the lead\'s hand','On table':'sits on the table in front of the lead','Background':'is visible in the background'};return '"'+p.n+'" '+m[p.r]+'.'}).join(' ');
  $('ro').textContent=t.replace('<b>','').replace('</b>','');
- var ref=2+P.length;$('ri').innerHTML='Reference images this shot sends: '+ref+' of '+MAXREF+(ref>MAXREF?' <b style="color:#b91c1c">over the limit</b>':'');
- var r='<div><b>Lead</b>Image 1</div><div><b>Location</b>Image 2</div>';P.forEach(function(p,i){r+='<div><b>'+p.n.split(',')[0].split(' - ')[0]+'</b>Image '+(i+3)+'</div>'});$('refs').innerHTML=r}
+ var ref=2+V.length;$('ri').innerHTML='Reference images this shot sends: '+ref+' of '+MAXREF+(ref>MAXREF?' <b style="color:#b91c1c">over the limit</b>':'');
+ var r='<div><b>Lead</b>Image 1</div><div><b>Location</b>Image 2</div>';V.forEach(function(p,i){r+='<div><b>'+p.n.split(',')[0].split(' - ')[0]+'</b>Image '+(i+3)+'</div>'});$('refs').innerHTML=r}
 document.addEventListener('click',function(e){var t=e.target;
- if(t.id==='add'&&P.length<MAXP){var u=CAT.filter(function(c){return !P.some(function(p){return p.n===c})})[0]||CAT[0];P.push({n:u,r:'On table'});draw()}
- else if(t.dataset&&t.dataset.d!==undefined&&P.length>1){P.splice(+t.dataset.d,1);draw()}});
-document.addEventListener('change',function(e){var t=e.target;if(t.dataset.n!==undefined)P[+t.dataset.n].n=t.value;else if(t.dataset.r!==undefined)P[+t.dataset.r].r=t.value;draw()});
+ if(t.id==='sw'){model=0;draw()}
+ else if(t.id==='add'&&multi()&&2+P.length<maxref()){var u=CAT.filter(function(c){return !P.some(function(p){return p.n===c})})[0]||CAT[0];P.push({n:u,r:'On table'});draw()}
+ else if(t.dataset&&t.dataset.d!==undefined&&P.length>1&&multi()){P.splice(+t.dataset.d,1);draw()}});
+document.addEventListener('change',function(e){var t=e.target;if(t.id==='model'){model=+t.value;draw();return}if(t.dataset.n!==undefined)P[+t.dataset.n].n=t.value;else if(t.dataset.r!==undefined)P[+t.dataset.r].r=t.value;draw()});
 draw();})();
 </script></body></html>
