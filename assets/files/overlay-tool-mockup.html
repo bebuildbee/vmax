@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VMax Overlay tool – mockup</title>
+<style>
+:root{--ind:#4f46e5;--indl:#eef0ff;--ink:#1c1f2e;--mut:#6b7186;--line:#e4e6ef;--bg:#f6f7fb;--red:#c62828}
+*{box-sizing:border-box}body{margin:0;font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.banner{background:var(--red);color:#fff;text-align:center;padding:6px 10px;font-weight:700;letter-spacing:.3px}
+.app{display:grid;grid-template-columns:200px 1fr;min-height:calc(100vh - 31px)}
+.side{background:#fff;border-right:1px solid var(--line);padding:14px}
+.logo{display:flex;gap:8px;align-items:center;font-weight:800;margin-bottom:16px}.logo i{width:26px;height:26px;border-radius:7px;background:var(--ind);display:inline-block}
+.side a{display:block;padding:8px 10px;border-radius:8px;color:var(--mut);margin-bottom:2px}.side a.on{background:var(--indl);color:var(--ind);font-weight:700}
+.main{padding:16px 20px;min-width:0}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:600}.tab.on{background:var(--ind);color:#fff;border-color:var(--ind)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.btn{color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-weight:600}.btn.pri{background:var(--ind);border-color:var(--ind);color:#fff}
+.btn.sm{padding:4px 8px;font-size:12px}
+.new{border:2px dashed var(--ind);border-radius:10px;padding:8px;background:#fafaff;position:relative}
+.new>.tag,.tag{position:absolute;top:-9px;left:8px;background:var(--ind);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px}
+.tagi{display:inline-block;background:var(--ind);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px;margin-left:4px}
+.screen{display:none}.screen.on{display:block}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+h1{font-size:18px;margin:0 0 4px}h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:12px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ov{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.ov .th{height:120px;background:repeating-conic-gradient(#e8e9ef 0 25%,#fff 0 50%) 0 0/16px 16px;position:relative}
+.ov .b{padding:8px}.chip{display:inline-block;border:1px solid var(--ind);color:var(--ind);border-radius:999px;padding:0 7px;font-size:11px;margin-right:3px}
+.req{background:#fff8e1;border:1px solid #f3d27a;border-radius:10px;padding:10px 12px;margin-top:12px}.req b{color:#8a5a00}
+/* editor */
+.ed{display:grid;grid-template-columns:200px minmax(0,1fr) 270px;gap:12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.tools button{display:block;width:100%;text-align:left;margin-bottom:6px}
+.stagewrap{background:#2a2d3a;border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center}
+.stagebar{width:100%;display:flex;gap:8px;align-items:center;margin-bottom:10px;color:#fff;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid #555a70;border-radius:8px;overflow:hidden}.seg button{background:transparent;border:0;color:#cfd3e6;padding:5px 10px}.seg button.on{background:var(--ind);color:#fff}
+.stagebar label{color:#cfd3e6;font-size:12px;display:flex;gap:5px;align-items:center}
+.frame{position:relative;height:430px;background:repeating-conic-gradient(#d9dbe4 0 25%,#fff 0 50%) 0 0/18px 18px;overflow:hidden;box-shadow:0 0 0 1px #000}
+.frame.scene{background:linear-gradient(160deg,#6b8fb5 0%,#c9a27a 55%,#3a2f2a 100%)}
+.frame .safe{position:absolute;inset:6% 5%;border:1px dashed rgba(255,255,255,.7);pointer-events:none;mix-blend-mode:difference}
+.layer{position:absolute;cursor:move;user-select:none;touch-action:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.layer.sel{outline:2px solid var(--ind);outline-offset:0;overflow:visible}
+.layer .h{position:absolute;right:-6px;bottom:-6px;width:12px;height:12px;background:#fff;border:2px solid var(--ind);border-radius:3px;cursor:nwse-resize;display:none}
+.layer.sel .h{display:block}
+.timeline{width:100%;margin-top:10px;color:#cfd3e6;display:flex;gap:10px;align-items:center}
+.track{flex:1;height:8px;background:#444a60;border-radius:5px;position:relative}.track i{position:absolute;left:0;top:-3px;width:3px;height:14px;background:#fff;border-radius:2px}
+.f{margin-bottom:9px}.f label{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
+.f input[type=text],.f select,.f input[type=number]{width:100%;border:1px solid var(--line);border-radius:7px;padding:5px 7px;background:#fff}
+.f input[type=range]{width:100%}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.layers .li{display:flex;gap:6px;align-items:center;padding:5px 6px;border:1px solid var(--line);border-radius:7px;margin-bottom:4px;background:#fff;cursor:pointer}.layers .li.on{border-color:var(--ind);background:var(--indl)}
+.pre{display:grid;gap:6px}.pre button{text-align:left}
+.lock{font-size:10px;background:#eceef6;color:var(--mut);border-radius:5px;padding:1px 5px;margin-left:4px}
+.prog{height:10px;background:#eceef6;border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--ind);transition:width .2s}
+.drop{border:2px dashed #b8bdd6;border-radius:12px;padding:20px;text-align:center;color:var(--mut)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-size:12px}
+.ok{color:#1b7f3b;font-weight:700}.warn{color:#b26a00;font-weight:700}
+.note{font-size:12px;color:var(--mut)}
+.pngbox{position:relative;width:240px;height:426px;background:repeating-conic-gradient(#d9dbe4 0 25%,#fff 0 50%) 0 0/18px 18px;box-shadow:0 0 0 1px #aaa;margin:0 auto}
+.pngbox .el{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:800}
+.pngbox .bb{position:absolute;border:2px solid var(--ind);background:rgba(79,70,229,.08);display:none}.pngbox.det .bb{display:block}
+.pngbox .bb b{position:absolute;top:-16px;left:-2px;background:var(--ind);color:#fff;font-size:10px;padding:0 4px;border-radius:3px;white-space:nowrap}
+.el-li{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:5px}
+</style></head><body>
+<div class="banner">MOCKUP, not the real app. Dashed indigo boxes marked NEW are the proposed Overlay tool.</div>
+<div class="app">
+<aside class="side"><div class="logo"><i></i>VMAX</div><a>Create</a><a>My Videos</a><a class="on">Library</a><a>Account</a><a>Settings</a><a>Getting started</a></aside>
+<main class="main">
+<div class="tabs" role="tablist">
+<button class="tab on" data-s="s1">1 · Overlays library</button>
+<button class="tab" data-s="s2">2 · Overlay editor</button>
+<button class="tab" data-s="s3">3 · Export and converter</button>
+<button class="tab" data-s="s4">4 · PNG to .mov (AI split)</button>
+</div>
+
+<!-- SCREEN 1 -->
+<section class="screen on" id="s1">
+<div class="card">
+<div class="row"><div><h1>Allo Bank PayLater › Overlays</h1><div class="note">Finished assets with an alpha channel, laid over the whole frame after the film is made.</div></div><span class="sp"></span>
+<button class="btn">Pick from shared</button><button class="btn">Upload an overlay</button>
+<span class="new" style="display:flex;gap:6px"><span class="tag">NEW</span><button class="btn pri" data-go="s2">+ Create an overlay</button><button class="btn" data-go="s3">Convert a file to .mov</button><button class="btn" data-go="s4">PNG to .mov (AI split)</button></span></div>
+<h3>7 in total</h3>
+<div class="grid" id="lib"></div>
+<div class="req"><b>Request: please confirm.</b> Create, convert and export all run on the PC version of VMax, using a converter installed with it. Please confirm the browser version only keeps Upload, and shows these three buttons disabled with “Install the PC version”.</div>
+</div></section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="s2">
+<div class="ed">
+<div>
+ <div class="panel new"><span class="tag">NEW</span><h3 style="margin-top:0">Add</h3><div class="tools">
+  <button class="btn" data-add="shape">▭ Shape (gradient)</button><button class="btn" data-add="text">T Text</button><button class="btn" data-add="logo">◎ Brand logo</button><button class="btn" data-add="icon">★ Icon</button><button class="btn" data-add="media">▣ Image / media</button><button class="btn" data-go="s4">✦ Import PNG, split by AI</button></div>
+  <h3>Layout presets <span class="lock">per brand</span></h3><div class="pre"><button class="btn sm" data-pre="scrim">Bottom scrim + CTA</button><button class="btn sm" data-pre="badge">Discount badge, top right</button><button class="btn sm" data-pre="legal">Logo + legal line</button></div>
+  <button class="btn sm" style="margin-top:8px;width:100%" id="savepre">Save layout as preset</button>
+  <h3>Layers</h3><div class="layers" id="layers"></div>
+ </div>
+</div>
+<div class="stagewrap new" style="padding:12px"><span class="tag">NEW</span>
+ <div class="stagebar"><div class="seg" id="ratio"><button data-r="916" class="on">9:16</button><button data-r="169">16:9</button><button data-r="11">1:1</button></div>
+ <label><input type="checkbox" id="sceneOn"> Preview over a sample scene</label><label><input type="checkbox" id="safeOn" checked> Safe area</label><span class="sp"></span>
+ <button class="btn sm" data-go="s3">Export…</button></div>
+ <div class="frame" id="frame"><div class="safe" id="safe"></div></div>
+ <div class="timeline"><button class="btn sm" id="play">▶ Play</button><div class="track"><i id="head"></i></div><span id="tc">0.0 / 15.0 s</span></div>
+ <div class="note" style="color:#aab0c8;margin-top:6px">Position is set by your design: the overlay covers the full frame. Each ratio keeps its own layout.</div>
+</div>
+<div class="panel new"><span class="tag">NEW</span><div id="props"><div class="note">Select a layer to edit it.</div></div></div>
+</div>
+<div class="req"><b>Request: please confirm.</b> (1) Fonts in the text list come from the brand and cannot be changed by users. (2) Maximum length 15 s, 30 fps, to match the samples in the library. (3) Animation is limited to ready-made effects per layer (fly in, fly out, fade, zoom, pop, floating, pulse, wiggle, blink) with a start and end time, no keyframe editing.</div>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="s3">
+<div class="two" style="gap:12px;align-items:start">
+<div class="card new"><span class="tag">NEW</span><h1>Export overlay</h1>
+ <div class="f"><label>Name</label><input type="text" id="oname" value="5p-discount"></div>
+ <div class="f"><label>Ratios to export (you do not need all three)</label><label style="display:inline-flex;gap:4px;margin-right:12px"><input type="checkbox" class="rt" value="9x16" checked> 9:16</label><label style="display:inline-flex;gap:4px;margin-right:12px"><input type="checkbox" class="rt" value="16x9"> 16:9</label><label style="display:inline-flex;gap:4px"><input type="checkbox" class="rt" value="1x1"> 1:1</label></div>
+ <div class="two"><div class="f"><label>Format</label><select disabled><option>Apple ProRes 4444 .mov (alpha)</option></select></div><div class="f"><label>Length / frame rate</label><select><option>15 s · 30 fps</option></select></div></div>
+ <div class="f"><label>Save to</label><select><option>Allo Bank PayLater › Overlays</option><option>Download to this computer only</option></select></div>
+ <div class="row" style="margin:8px 0"><span class="ok">● Converter installed</span><span class="note">Runs on this PC, no upload needed</span></div>
+ <div class="prog"><i id="pbar"></i></div><div class="note" id="pmsg" style="margin:6px 0">Ready.</div>
+ <button class="btn pri" id="doexp">Export</button>
+</div>
+<div class="card new"><span class="tag">NEW</span><h1>Convert a file to .mov</h1>
+ <div class="drop">Drop a transparent file here<br><span class="note">.mov (HEVC with alpha), .webm (VP9 alpha), PNG sequence (.zip)</span></div>
+ <table style="margin-top:10px"><tr><th>File</th><th>From</th><th>To</th><th>Status</th></tr>
+ <tr><td>badge_legal.webm</td><td>VP9 alpha</td><td>ProRes 4444</td><td class="ok">Done · 4.1 MB</td></tr>
+ <tr><td>promo_intro.mov</td><td>HEVC alpha</td><td>ProRes 4444</td><td class="warn">Converting 62%</td></tr>
+ <tr><td>frames_5p.zip</td><td>PNG sequence</td><td>ProRes 4444</td><td class="note">Waiting</td></tr></table>
+ <div class="note" style="margin-top:8px">Files already in ProRes 4444 are checked for alpha and uploaded as they are.</div>
+</div></div>
+<div class="req"><b>Request: please confirm.</b> Which source formats to support first (suggested order: ProRes 4444 .mov, then HEVC alpha .mov, then VP9 .webm, then PNG sequences), and whether the converter should also run on Mac.</div>
+</section>
+<section class="screen" id="s4">
+<div class="two" style="gap:12px;align-items:start">
+<div class="card new"><span class="tag">NEW</span><h1>1 · Your transparent PNG</h1>
+ <div class="note" style="margin-bottom:12px">Example file: promo_5p_9x16.png (1080×1920, transparent background)</div>
+ <div class="pngbox" id="pngbox">
+  <div class="el" style="left:30%;top:4%;width:40%;height:7%;background:#fff;color:#023047;border-radius:6px;font-size:10px;box-shadow:0 0 0 1px #ddd">allo bank PayLater</div>
+  <div class="el" style="left:58%;top:14%;width:36%;height:11%;background:linear-gradient(135deg,#f9ca67,#ffaf03);color:#023047;border-radius:22px;font-size:15px">Diskon 5%</div>
+  <div class="el" style="left:8%;top:76%;width:84%;height:9%;background:#023047;color:#fff;border-radius:8px;font-size:13px">Pay later at Kopi Nusantara</div>
+  <div class="el" style="left:5%;top:92%;width:90%;height:4%;color:#023047;font-size:8px;font-weight:600">PT Contoh Sejahtera Tbk berizin dan diawasi oleh OJK</div>
+  <div class="bb" style="left:29%;top:3%;width:42%;height:9%"><b>1 Logo</b></div>
+  <div class="bb" style="left:57%;top:13%;width:38%;height:13%"><b>2 Badge</b></div>
+  <div class="bb" style="left:7%;top:75%;width:86%;height:11%"><b>3 CTA bar</b></div>
+  <div class="bb" style="left:4%;top:91%;width:92%;height:6%"><b>4 Legal line</b></div>
+ </div>
+ <div class="row" style="margin-top:10px;justify-content:center"><button class="btn">Choose another PNG</button><button class="btn pri" id="aisplit">✦ Separate elements with AI</button></div>
+ <div class="prog" style="margin-top:8px"><i id="aibar"></i></div><div class="note" id="aimsg" style="margin-top:4px">Waiting for the AI step.</div>
+</div>
+<div class="card new"><span class="tag">NEW</span><h1>2 · Elements found <span class="note" id="cnt"></span></h1>
+ <div id="elist"><div class="note">Run “Separate elements with AI”. Each element becomes its own transparent layer.</div></div>
+ <h3>3 · What to do with them</h3>
+ <div class="f"><label style="display:flex;gap:6px;align-items:center"><input type="radio" name="out" checked> Open as separate layers in the editor (to animate and move them)</label></div>
+ <div class="f"><label style="display:flex;gap:6px;align-items:center"><input type="radio" name="out"> Export as one .mov (ProRes 4444), as the PNG looks now</label></div>
+ <div class="f"><label style="display:flex;gap:6px;align-items:center"><input type="radio" name="out"> Export each selected element as its own .mov overlay</label></div>
+ <div class="row"><button class="btn pri" id="toed" disabled>Continue</button><span class="note" id="tomsg"></span></div>
+ <div class="note" style="margin-top:8px">The AI can cut an edge or merge two elements. Check each box, rename it, or untick what you do not need before continuing.</div>
+</div></div>
+<div class="req"><b>Request: please confirm.</b> (1) Which model separates the elements, and does it run on the PC or use account credits (the balance in the top bar)? (2) Text found by the AI becomes an editable text layer when it is in a brand font, otherwise a picture layer. (3) A PNG without a transparent background is refused with a clear message.</div>
+</section>
+</main></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function go(id){$$('.screen').forEach(x=>x.classList.toggle('on',x.id===id));$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.s===id))}
+$$('.tab').forEach(t=>t.onclick=()=>go(t.dataset.s));$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+// library
+const lib=[['5p-discount','5%','#c99a2e'],['20p-discount','20%','#c99a2e'],['50p-discount','50%','#c99a2e'],['LogoLegalline','','#fff'],['36mo-installment','36','#f5f1e6'],['OL-S02S04','','#f3a712'],['5p-discount-nobumper','5%','#c99a2e']];
+$('#lib').innerHTML=lib.map(l=>`<div class="ov"><div class="th"><div style="position:absolute;left:25%;right:25%;bottom:8px;height:44px;background:${l[2]};border-radius:6px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">${l[1]}</div></div><div class="b"><b>${l[0]}</b><div><span class="chip">9:16</span><span class="chip">16:9</span><span class="chip">1:1</span></div><div class="note">15.0s · .mov</div><div class="row" style="margin-top:6px"><button class="btn sm">Download</button><button class="btn sm" data-go="s2">Edit</button></div></div></div>`).join('');
+$$('#lib [data-go]').forEach(b=>b.onclick=()=>go('s2'));
+// editor
+let L=[],sel=null,ratio='916',id=0,t0=null;
+const RS={916:[240,426],169:[640,360],11:[400,400]};
+function mk(type,o){const l=Object.assign({id:++id,type,name:type,vis:true,pos:{},x:20,y:40,w:60,h:14,fill:'linear',c1:'#023047',o1:90,c2:'#023047',o2:0,ang:180,rad:10,op:100,an:{in:'none',out:'none',loop:'none',st:0,en:15,idur:0.6,odur:0.6},txt:'Diskon 5%',font:'Satoshi Bold',size:28,col:'#ffffff',al:'center'},o);L.push(l);return l}
+function P(l){return l.pos[ratio]||(l.pos[ratio]={x:l.x,y:l.y,w:l.w,h:l.h})}
+function bg(l){const a=(h,o)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${o/100})`};
+ if(l.fill==='solid')return a(l.c1,l.o1);if(l.fill==='linear')return `linear-gradient(${l.ang}deg,${a(l.c1,l.o1)},${a(l.c2,l.o2)})`;return `radial-gradient(circle,${a(l.c1,l.o1)},${a(l.c2,l.o2)})`}
+function draw(){const f=$('#frame');const [w,h]=RS[ratio];f.style.width=w+'px';f.style.height=h+'px';f.classList.toggle('scene',$('#sceneOn').checked);$('#safe').style.display=$('#safeOn').checked?'block':'none';
+ f.querySelectorAll('.layer').forEach(x=>x.remove());
+ L.forEach(l=>{if(!l.vis)return;const p=P(l);const d=document.createElement('div');d.className='layer'+(l===sel?' sel':'');d.dataset.id=l.id;
+  Object.assign(d.style,{left:p.x+'%',top:p.y+'%',width:p.w+'%',height:p.h+'%',opacity:l.op/100});
+  if(l.type==='shape'){d.style.background=bg(l);d.style.borderRadius=l.rad+'px'}
+  else if(l.type==='text'){d.textContent=l.txt;Object.assign(d.style,{color:l.col,fontWeight:/Bold/.test(l.font)?800:400,fontSize:l.size*(w/240)*0.6+'px',justifyContent:l.al==='left'?'flex-start':l.al==='right'?'flex-end':'center',textAlign:l.al,padding:'0 4px'})}
+  else if(l.type==='logo'){d.innerHTML='<b style="background:#fff;color:#023047;border-radius:6px;padding:2px 8px;font-size:11px">allo bank PayLater</b>'}
+  else if(l.type==='icon'){d.innerHTML='<span style="font-size:26px;color:#fff">★</span>'}
+  else {d.style.background='#bbb';d.innerHTML='<span style="font-size:11px">image</span>'}
+  d.innerHTML+='<span class="h"></span>';f.appendChild(d);bind(d,l)});
+ $('#layers').innerHTML=[...L].reverse().map(l=>`<div class="li ${l===sel?'on':''}" data-id="${l.id}"><input type="checkbox" ${l.vis?'checked':''} aria-label="Show ${l.name}"><span class="sp">${l.type==='text'?l.txt.slice(0,16):l.name}</span><button class="btn sm" data-del="${l.id}" aria-label="Delete">×</button></div>`).join('')||'<div class="note">No layers yet.</div>';
+ $$('#layers .li').forEach(e=>{const l=L.find(x=>x.id==e.dataset.id);e.onclick=ev=>{if(ev.target.dataset.del){L=L.filter(x=>x!==l);if(sel===l)sel=null}else if(ev.target.type==='checkbox'){l.vis=ev.target.checked}else sel=l;draw();props()}});props();applyAnim()}
+function bind(d,l){d.onpointerdown=e=>{sel=l;const f=$('#frame').getBoundingClientRect(),p=P(l),res=e.target.classList.contains('h'),sx=e.clientX,sy=e.clientY,o={...p};d.setPointerCapture(e.pointerId);
+ d.onpointermove=m=>{const dx=(m.clientX-sx)/f.width*100,dy=(m.clientY-sy)/f.height*100;if(res){p.w=Math.max(4,o.w+dx);p.h=Math.max(3,o.h+dy)}else{p.x=Math.min(100-p.w,Math.max(0,o.x+dx));p.y=Math.min(100-p.h,Math.max(0,o.y+dy))}Object.assign(d.style,{left:p.x+'%',top:p.y+'%',width:p.w+'%',height:p.h+'%'})};
+ d.onpointerup=()=>{d.onpointermove=null;draw()};draw()}}
+function props(){const l=sel,el=$('#props');if(!l){el.innerHTML='<div class="note">Select a layer to edit it.</div>';return}
+ const p=P(l);let h=`<h3 style="margin-top:0">${l.type[0].toUpperCase()+l.type.slice(1)}</h3><div class="two"><div class="f"><label>X %</label><input type="number" data-k="x" value="${Math.round(p.x)}"></div><div class="f"><label>Y %</label><input type="number" data-k="y" value="${Math.round(p.y)}"></div><div class="f"><label>Width %</label><input type="number" data-k="w" value="${Math.round(p.w)}"></div><div class="f"><label>Height %</label><input type="number" data-k="h" value="${Math.round(p.h)}"></div></div><div class="f"><label>Layer opacity ${l.op}%</label><input type="range" data-k="op" min="0" max="100" value="${l.op}"></div>`;
+ if(l.type==='shape')h+=`<h3>Fill</h3><div class="f"><label>Type</label><select data-k="fill"><option ${l.fill==='solid'?'selected':''} value="solid">Solid</option><option ${l.fill==='linear'?'selected':''} value="linear">Linear gradient</option><option ${l.fill==='radial'?'selected':''} value="radial">Radial gradient</option></select></div>
+ <div class="two"><div class="f"><label>Colour 1</label><input type="color" data-k="c1" value="${l.c1}"></div><div class="f"><label>Opacity ${l.o1}%</label><input type="range" data-k="o1" min="0" max="100" value="${l.o1}"></div>
+ ${l.fill!=='solid'?`<div class="f"><label>Colour 2</label><input type="color" data-k="c2" value="${l.c2}"></div><div class="f"><label>Opacity ${l.o2}%</label><input type="range" data-k="o2" min="0" max="100" value="${l.o2}"></div>`:''}</div>
+ ${l.fill==='linear'?`<div class="f"><label>Angle ${l.ang}°</label><input type="range" data-k="ang" min="0" max="360" value="${l.ang}"></div>`:''}<div class="f"><label>Corner radius ${l.rad}px</label><input type="range" data-k="rad" min="0" max="60" value="${l.rad}"></div><div class="note">Tip: a transparent-to-dark gradient behind text makes it readable.</div>`;
+ if(l.type==='text')h+=`<h3>Text</h3><div class="f"><label>Content</label><input type="text" data-k="txt" value="${l.txt}"></div><div class="f"><label>Font <span class="lock">locked by brand</span></label><select data-k="font"><option>Satoshi Bold</option><option>Satoshi Regular</option></select></div><div class="two"><div class="f"><label>Size ${l.size}</label><input type="range" data-k="size" min="12" max="64" value="${l.size}"></div><div class="f"><label>Colour</label><input type="color" data-k="col" value="${l.col}"></div></div><div class="f"><label>Align</label><select data-k="al"><option>left</option><option ${l.al==='center'?'selected':''}>center</option><option>right</option></select></div>`;
+ if(l.type==='logo'||l.type==='icon'||l.type==='media')h+=`<div class="note">${l.type==='logo'?'Uses the logo from the brand.':'Choose a file from the brand library or upload a PNG / SVG.'}</div>`;
+ const A=l.an,opt=(arr,v)=>arr.map(x=>`<option value="${x[0]}" ${x[0]===v?'selected':''}>${x[1]}</option>`).join('');
+ h+=`<h3>Animation <span class="tagi">NEW</span></h3>
+ <div class="f"><label>Fly / fade in</label><select data-a="in">${opt([['none','None'],['fade','Fade in'],['flyL','Fly in from left'],['flyR','Fly in from right'],['flyT','Fly in from top'],['flyB','Fly in from bottom'],['zoom','Zoom in'],['pop','Pop (bounce)']],A.in)}</select></div>
+ <div class="f"><label>Fly / fade out</label><select data-a="out">${opt([['none','None'],['fade','Fade out'],['flyL','Fly out to left'],['flyR','Fly out to right'],['flyT','Fly out to top'],['flyB','Fly out to bottom'],['zoom','Zoom out']],A.out)}</select></div>
+ <div class="f"><label>While on screen</label><select data-a="loop">${opt([['none','None'],['float','Floating'],['pulse','Pulse'],['wiggle','Wiggle'],['blink','Blink']],A.loop)}</select></div>
+ <div class="two"><div class="f"><label>Appears at ${A.st}s</label><input type="range" data-a="st" min="0" max="14" step="0.5" value="${A.st}"></div><div class="f"><label>Leaves at ${A.en}s</label><input type="range" data-a="en" min="1" max="15" step="0.5" value="${A.en}"></div>
+ <div class="f"><label>In takes ${A.idur}s</label><input type="range" data-a="idur" min="0.2" max="2" step="0.1" value="${A.idur}"></div><div class="f"><label>Out takes ${A.odur}s</label><input type="range" data-a="odur" min="0.2" max="2" step="0.1" value="${A.odur}"></div></div>
+ <button class="btn sm" id="prev" style="width:100%">▶ Preview this animation</button>`;
+ el.innerHTML=h;el.querySelectorAll('[data-a]').forEach(i=>i.oninput=()=>{const k=i.dataset.a;l.an[k]=i.type==='range'?+i.value:i.value;if(i.type==='range'){i.previousElementSibling.textContent=i.previousElementSibling.textContent.replace(/[\d.]+s/,l.an[k]+'s')}});el.querySelectorAll('select[data-a]').forEach(i=>i.onchange=()=>{props();preview(l)});const pv=$('#prev');if(pv)pv.onclick=()=>preview(l);el.querySelectorAll('[data-k]').forEach(i=>i.oninput=()=>{const k=i.dataset.k,v=i.type==='number'||i.type==='range'?+i.value:i.value;if('xywh'.includes(k)&&k.length===1)p[k]=v;else l[k]=v;draw();if(i.dataset.k==='fill')props()})}
+$$('[data-add]').forEach(b=>b.onclick=()=>{const t=b.dataset.add;sel=mk(t,t==='shape'?{x:0,y:62,w:100,h:38,name:'Gradient shape'}:t==='text'?{x:10,y:75,w:80,h:12}:t==='logo'?{x:30,y:4,w:40,h:7,name:'Brand logo'}:{x:38,y:30,w:24,h:12,name:t});draw()});
+const PRE={scrim:()=>{mk('shape',{x:0,y:58,w:100,h:42,name:'Scrim',fill:'linear',ang:0,c1:'#023047',o1:0,c2:'#023047',o2:85});sel=mk('text',{x:8,y:80,w:84,h:10,txt:'Pay later at Kopi Nusantara',size:22})},
+ badge:()=>{mk('shape',{x:62,y:5,w:34,h:12,name:'Badge',fill:'linear',ang:135,c1:'#f9ca67',o1:100,c2:'#ffaf03',o2:100,rad:22});sel=mk('text',{x:62,y:5,w:34,h:12,txt:'Diskon 5%',col:'#023047',size:26})},
+ legal:()=>{mk('logo',{x:30,y:4,w:40,h:7,name:'Brand logo'});sel=mk('text',{x:5,y:92,w:90,h:5,txt:'PT Contoh Sejahtera Tbk berizin dan diawasi oleh OJK',size:12})}};
+$$('[data-pre]').forEach(b=>b.onclick=()=>{L=[];PRE[b.dataset.pre]();draw()});
+$('#savepre').onclick=()=>alert('Mockup only: this would save the layers as a preset for this brand.');
+$$('#ratio button').forEach(b=>b.onclick=()=>{ratio=b.dataset.r;$$('#ratio button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+$('#sceneOn').onchange=$('#safeOn').onchange=draw;
+const ez=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+function animState(l,t){const a=l.an,fw=$('#frame').offsetWidth,fh=$('#frame').offsetHeight;let tx=0,ty=0,sc=1,op=1,rot=0;
+ if(t<a.st||t>a.en)return{op:0,tx,ty,sc,rot};
+ const p=ez((t-a.st)/a.idur),q=ez((t-(a.en-a.odur))/a.odur);
+ const dir=(k,f)=>{const m=k==='flyL'?[-1,0]:k==='flyR'?[1,0]:k==='flyT'?[0,-1]:[0,1];tx+=m[0]*fw*1.1*f;ty+=m[1]*fh*1.1*f};
+ if(a.in==='fade')op*=p;else if(a.in==='zoom'){sc*=p;op*=p}else if(a.in==='pop'){sc*=p<1?p*1.15:1;op*=Math.min(1,p*3)}else if(a.in!=='none')dir(a.in,1-p);
+ if(a.out==='fade')op*=1-q;else if(a.out==='zoom'){sc*=1-q;op*=1-q}else if(a.out!=='none')dir(a.out,q);
+ if(a.loop==='float')ty+=Math.sin(t*2.2)*fh*0.015;else if(a.loop==='pulse')sc*=1+0.05*Math.sin(t*5);else if(a.loop==='wiggle')rot=Math.sin(t*10)*3;else if(a.loop==='blink')op*=0.5+0.5*Math.abs(Math.sin(t*3));
+ return{op,tx,ty,sc,rot}}
+let T=0;
+function applyAnim(){$$('#frame .layer').forEach(d=>{const l=L.find(x=>x.id==d.dataset.id);if(!l)return;if(T===0){d.style.transform='';d.style.opacity=l.op/100;return}const s=animState(l,T);d.style.transform=`translate(${s.tx}px,${s.ty}px) scale(${s.sc}) rotate(${s.rot}deg)`;d.style.opacity=s.op*l.op/100})}
+function setT(v){T=v;$('#head').style.left=(v/15*100)+'%';$('#tc').textContent=v.toFixed(1)+' / 15.0 s';applyAnim()}
+function preview(l){if(t0){clearInterval(t0);t0=null}$('#play').textContent='❚❚ Pause';let s=Math.max(0.01,l?l.an.st:0.01);const end=l?Math.min(15,l.an.en+0.5):15;t0=setInterval(()=>{s+=0.05;if(s>end){clearInterval(t0);t0=null;$('#play').textContent='▶ Play';setT(0);return}setT(s)},50)}
+$('#play').onclick=()=>{if(t0){clearInterval(t0);t0=null;$('#play').textContent='▶ Play';setT(0);return}preview(null)};
+// export
+$('#doexp').onclick=()=>{const n=$$('.rt:checked').length;if(!n){$('#pmsg').textContent='Choose at least one ratio.';return}let p=0;$('#doexp').disabled=true;const iv=setInterval(()=>{p+=8;$('#pbar').style.width=Math.min(p,100)+'%';$('#pmsg').textContent='Converting to ProRes 4444 on this PC… '+Math.min(p,100)+'%';if(p>=100){clearInterval(iv);$('#doexp').disabled=false;$('#pmsg').innerHTML='<span class="ok">Done.</span> '+n+' file(s) saved to Overlays: '+$$('.rt:checked').map(c=>$('#oname').value+'_'+c.value+'.mov').join(', ')}},180)};
+const EL=[['Logo','Picture layer','allo bank PayLater','logo',{x:30,y:4,w:40,h:7,name:'Brand logo'}],['Badge','Shape + text','Diskon 5%','shape',{x:58,y:14,w:36,h:11,name:'Badge',fill:'linear',ang:135,c1:'#f9ca67',o1:100,c2:'#ffaf03',o2:100,rad:22}],['CTA bar','Shape + text','Pay later at Kopi Nusantara','shape',{x:8,y:76,w:84,h:9,name:'CTA bar',fill:'solid',c1:'#023047',o1:100,rad:8}],['Legal line','Text','PT Contoh Sejahtera Tbk berizin dan diawasi oleh OJK','text',{x:5,y:92,w:90,h:4,txt:'PT Contoh Sejahtera Tbk berizin dan diawasi oleh OJK',col:'#023047',size:12}]];
+$('#aisplit').onclick=()=>{let p=0;$('#aisplit').disabled=true;const iv=setInterval(()=>{p+=10;$('#aibar').style.width=p+'%';$('#aimsg').textContent='AI is finding the separate elements… '+p+'%';if(p>=100){clearInterval(iv);$('#pngbox').classList.add('det');$('#aimsg').innerHTML='<span class="ok">Done.</span> 4 elements found.';
+ $('#elist').innerHTML=EL.map(e=>`<div class="el-li"><input type="checkbox" checked aria-label="Use ${e[0]}"><input type="text" value="${e[0]}" style="flex:1;border:1px solid var(--line);border-radius:6px;padding:3px 6px"><span class="note">${e[1]} · “${e[2].slice(0,20)}${e[2].length>20?'…':''}”</span></div>`).join('')+'<div class="row"><button class="btn sm">Merge selected</button><button class="btn sm">Draw a box to add one</button></div>';
+ $('#cnt').textContent='(4)';$('#toed').disabled=false;$('#aisplit').disabled=false}},150)};
+$('#toed').onclick=()=>{const radios=$$('input[name=out]'),mode=radios.findIndex(r=>r.checked);if(mode>0){go('s3');return}
+ const picks=$$('#elist .el-li input[type=checkbox]').map(c=>c.checked);L=[];
+ EL.forEach((e,i)=>{if(!picks[i])return;const o=mk(e[3],{...e[4]});o.name=e[0];if(i===0)o.an.in='flyT';if(i===1){o.an.in='pop';o.an.loop='float'}});
+ if(picks[1])mk('text',{x:58,y:14,w:36,h:11,txt:'Diskon 5%',col:'#023047',size:26,name:'Diskon 5%'});
+ if(picks[2])mk('text',{x:8,y:76,w:84,h:9,txt:'Pay later at Kopi Nusantara',size:20,name:'CTA text'});
+ sel=L[0]||null;draw();go('s2')};
+PRE.scrim();draw();
+</script></body></html>

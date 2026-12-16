@@ -1596,6 +1596,64 @@
    "files": []
   },
   {
+   "id": "L5",
+   "status": "Not fixed",
+   "priority": "P2",
+   "manualPriority": false,
+   "score": 15,
+   "severity": 3,
+   "reach": 4,
+   "ease": 3,
+   "mode": null,
+   "area": "Library › Brands › Overlays",
+   "group": "Others",
+   "source": "Request",
+   "title": "Overlay tool: create overlays inside VMax, convert transparent .png and .mov to ProRes 4444, animate elements, export locally",
+   "note": "Overlays must be .mov files with transparency (Apple ProRes 4444). Making and converting them outside VMax is slow, and converting online takes a long time. Proposal: a PC version of VMax with a converter installed with it, so overlays are made, converted, previewed and exported on the user's computer (Compose is also expected to run faster). Mockup attached below with four screens: Overlays library, Overlay editor, Export and converter, and PNG to .mov (AI split). Transitions and pacing (basic transitions, clip trimming, minor speed changes) are a separate item and are not part of this ticket.",
+   "related": "Related: transitions and pacing (separate item).",
+   "details": [
+    [
+     "Transparent .mov converter.",
+     "Convert alpha-channel files (.mov HEVC alpha, .webm VP9 alpha, PNG sequences) to ProRes 4444 .mov on the PC. Files already in ProRes 4444 are checked for alpha and used as they are."
+    ],
+    [
+     "PNG to .mov with AI split.",
+     "Upload a transparent PNG; AI separates the elements (logo, badge, CTA bar, legal line). The user can rename, merge or untick elements, then open them as separate layers in the editor, export one .mov, or export each element as its own .mov."
+    ],
+    [
+     "Element placement.",
+     "Add shapes, text, brand logo, icons and images; drag, resize, show or hide layers. Each ratio (9:16, 16:9, 1:1) keeps its own layout. Layout presets are saved per brand."
+    ],
+    [
+     "Gradient shapes.",
+     "Solid, linear and radial fills with colour and opacity on each stop, angle, corner radius and layer opacity, so text and calls to action stay readable."
+    ],
+    [
+     "Animation effects.",
+     "Per layer: fly in or out from any side, fade, zoom, pop; while on screen floating, pulse, wiggle or blink; start time, end time and in/out duration."
+    ],
+    [
+     "Local preview and export.",
+     "Preview over a sample scene with a safe-area guide, then export ProRes 4444 .mov in the chosen ratios (15 s, 30 fps, like the existing samples) straight into the brand's Overlays."
+    ],
+    [
+     "Request: please confirm.",
+     "(1) Create, convert and export run only on the PC version; the browser version keeps Upload and shows the new buttons disabled. (2) Source formats to support first: ProRes 4444 .mov, then HEVC alpha .mov, then VP9 .webm, then PNG sequences. Should the converter also run on Mac? (3) Fonts in text layers come from the brand and are locked. (4) Which model separates the PNG elements, does it run on the PC or use account credits, and what happens with a PNG that has no transparent background? (5) Animation stays limited to ready-made effects, with no keyframe editing."
+    ]
+   ],
+   "promptTemplate": null,
+   "images": [
+    "assets/img/tracker/l5-1.jpg",
+    "assets/img/tracker/l5-2.jpg"
+   ],
+   "files": [
+    {
+     "url": "assets/files/overlay-tool-mockup.html",
+     "label": "Download the Overlay tool mockup (.html)"
+    }
+   ]
+  },
+  {
    "id": "N1",
    "status": "Not fixed",
    "priority": "P2",
