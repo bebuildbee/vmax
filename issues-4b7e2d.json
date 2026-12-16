@@ -1,6 +1,6 @@
 {
  "name": "VMax issue tracker",
- "updated": "Tue 15 Dec 2026",
+ "updated": "Wed 16 Dec 2026",
  "statuses": {
   "solved": "Fixed",
   "pending": "Not fixed",
@@ -919,10 +919,10 @@
   },
   {
    "id": "D8",
-   "status": "Not fixed",
-   "priority": "P1",
+   "status": "Fixed",
+   "priority": null,
    "manualPriority": false,
-   "score": 21,
+   "score": null,
    "severity": 4,
    "reach": 4,
    "ease": 5,
@@ -1455,10 +1455,10 @@
   },
   {
    "id": "D12",
-   "status": "Not fixed",
-   "priority": "P1",
-   "manualPriority": true,
-   "score": 15,
+   "status": "Fixed",
+   "priority": null,
+   "manualPriority": false,
+   "score": null,
    "severity": 4,
    "reach": 3,
    "ease": 3,
